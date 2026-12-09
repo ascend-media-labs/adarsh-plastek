@@ -91,18 +91,8 @@ export function Footer({ onNavigate, onSelectProductCategory }: FooterProps) {
               {COMPANY_INFO.shortAbout}
             </p>
 
-            {/* Quick Contact & Original Brand Social Icons */}
+            {/* Original Brand Social Icons */}
             <div className="flex items-center gap-3 pt-1">
-              {/* Phone */}
-              <a
-                href={`tel:${COMPANY_INFO.contact.phoneHref}`}
-                aria-label="Call ADARSH PLASTEK"
-                title="Call ADARSH PLASTEK"
-                className="w-9 h-9 rounded-full bg-[#FF6200] border border-[#FF6200] flex items-center justify-center text-white shadow-[0_4px_12px_rgba(255,98,0,0.35)] transition-transform duration-150 hover:scale-105"
-              >
-                <Phone className="w-4 h-4" aria-hidden="true" />
-              </a>
-
               {/* Original WhatsApp Icon */}
               <a
                 href={`https://wa.me/${COMPANY_INFO.contact.whatsappNumber}`}
@@ -123,19 +113,51 @@ export function Footer({ onNavigate, onSelectProductCategory }: FooterProps) {
                 </svg>
               </a>
 
-              {/* Original Gmail Icon */}
+              {/* Original YouTube Icon */}
               <a
-                href={`mailto:${COMPANY_INFO.contact.email}`}
-                aria-label="Email ADARSH PLASTEK"
-                title="Email via Gmail"
-                className="w-9 h-9 rounded-full bg-white border border-white/80 flex items-center justify-center shadow-sm transition-transform duration-150 hover:scale-105"
+                href="#contact"
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate('contact');
+                }}
+                aria-label="YouTube"
+                title="YouTube"
+                className="w-9 h-9 rounded-full bg-[#FF0000] border border-[#FF0000] flex items-center justify-center text-white shadow-[0_4px_12px_rgba(255,0,0,0.35)] transition-transform duration-150 hover:scale-105"
               >
-                <svg viewBox="0 0 24 24" className="w-4.5 h-4.5" aria-hidden="true">
-                  <path fill="#4285F4" d="M2 6.5V18a1.5 1.5 0 0 0 1.5 1.5H6V11l6 4.5L18 11v8.5h2.5A1.5 1.5 0 0 0 22 18V6.5a2 2 0 0 0-3.2-1.6L12 10 5.2 4.9A2 2 0 0 0 2 6.5Z" />
-                  <path fill="#34A853" d="M18 11v8.5h2.5A1.5 1.5 0 0 0 22 18V8l-4 3Z" />
-                  <path fill="#FBBC05" d="M18 11V5.5l.8-.6A2 2 0 0 1 22 6.5V8l-4 3Z" />
-                  <path fill="#EA4335" d="M6 11V5.5L12 10l6-4.5V11l-6 4.5L6 11Z" />
-                  <path fill="#C5221F" d="M2 6.5V8l4 3V5.5l-.8-.6A2 2 0 0 0 2 6.5Z" />
+                <svg viewBox="0 0 24 24" className="w-4.5 h-4.5 fill-current" aria-hidden="true">
+                  <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
+                </svg>
+              </a>
+
+              {/* Original Instagram Icon */}
+              <a
+                href="#contact"
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate('contact');
+                }}
+                aria-label="Instagram"
+                title="Instagram"
+                className="w-9 h-9 rounded-full bg-gradient-to-tr from-[#F58529] via-[#DD2A7B] to-[#8134AF] border border-white/20 flex items-center justify-center text-white shadow-[0_4px_12px_rgba(221,42,123,0.35)] transition-transform duration-150 hover:scale-105"
+              >
+                <svg viewBox="0 0 24 24" className="w-4.5 h-4.5 fill-current" aria-hidden="true">
+                  <path d="M7.75 2h8.5A5.75 5.75 0 0 1 22 7.75v8.5A5.75 5.75 0 0 1 16.25 22h-8.5A5.75 5.75 0 0 1 2 16.25v-8.5A5.75 5.75 0 0 1 7.75 2Zm0 1.8A3.95 3.95 0 0 0 3.8 7.75v8.5a3.95 3.95 0 0 0 3.95 3.95h8.5a3.95 3.95 0 0 0 3.95-3.95v-8.5a3.95 3.95 0 0 0-3.95-3.95h-8.5Zm9.05 1.9a1.15 1.15 0 1 1 0 2.3 1.15 1.15 0 0 1 0-2.3ZM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 1.8a3.2 3.2 0 1 0 0 6.4 3.2 3.2 0 0 0 0-6.4Z" />
+                </svg>
+              </a>
+
+              {/* Original X Icon */}
+              <a
+                href="#contact"
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate('contact');
+                }}
+                aria-label="X (formerly Twitter)"
+                title="X"
+                className="w-9 h-9 rounded-full bg-black border border-white/25 flex items-center justify-center text-white shadow-sm transition-transform duration-150 hover:scale-105"
+              >
+                <svg viewBox="0 0 24 24" className="w-4 h-4 fill-current" aria-hidden="true">
+                  <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
                 </svg>
               </a>
 
