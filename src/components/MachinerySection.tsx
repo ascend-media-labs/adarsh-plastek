@@ -180,7 +180,7 @@ export function MachinerySection({
       className={
         showExtended
           ? 'bg-white'
-          : 'py-5 sm:py-7 bg-gradient-to-br from-[#FFFFFF] via-[#F9FBFE] to-[#EFF5FC] border-b border-slate-200/70 text-[#0F223A]'
+          : 'py-4 sm:py-5 bg-gradient-to-br from-[#FFFFFF] via-[#F9FBFE] to-[#EFF5FC] border-b border-slate-200/70 text-[#0F223A]'
       }
     >
       {showExtended && (

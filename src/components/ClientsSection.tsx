@@ -186,7 +186,7 @@ export function ClientsSection() {
     <section
       id="clients"
       aria-label="Our Clients"
-      className="relative w-full bg-gradient-to-br from-[#FFFFFF] via-[#F9FBFE] to-[#EFF5FC] border-b border-slate-200/70 overflow-hidden py-7 sm:py-9"
+      className="relative w-full bg-gradient-to-br from-[#FFFFFF] via-[#F9FBFE] to-[#EFF5FC] border-b border-slate-200/70 overflow-hidden py-4 sm:py-5"
     >
       {/* Subtle decorative glows */}
       <div

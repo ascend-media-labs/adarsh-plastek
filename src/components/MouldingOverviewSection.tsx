@@ -40,7 +40,7 @@ export function MouldingOverviewSection() {
   return (
     <section
       aria-label="Capabilities overview"
-      className="relative py-7 sm:py-9 lg:py-10 bg-gradient-to-b from-[#F5F8FC] to-[#EEF3F9] border-b border-slate-200/80 overflow-hidden"
+      className="relative py-5 sm:py-6 bg-gradient-to-b from-[#F5F8FC] to-[#EEF3F9] border-b border-slate-200/80 overflow-hidden"
     >
       {/* Top-Right Decorative Machinery Backdrop with Curved Orange Arc */}
       <div

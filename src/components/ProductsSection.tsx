@@ -67,7 +67,7 @@ export function ProductsSection({
   return (
       <section id="products" className="w-full bg-white">
         {/* Dark-Navy Products Showcase Band (Full-Width) */}
-        <div className="relative w-full bg-gradient-to-br from-[#0D1B2E] via-[#12243B] to-[#091422] border-b border-white/10 overflow-hidden px-4 sm:px-6 lg:px-8 xl:px-10 py-7 sm:py-9">
+        <div className="relative w-full bg-gradient-to-br from-[#0D1B2E] via-[#12243B] to-[#091422] border-b border-white/10 overflow-hidden px-4 sm:px-6 lg:px-8 xl:px-10 py-5 sm:py-6">
                 {/* Subtle Architectural Grid Texture */}
                 <div
                   aria-hidden="true"

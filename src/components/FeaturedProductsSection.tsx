@@ -63,7 +63,7 @@ export function FeaturedProductsSection({
   return (
     <section
       aria-label="Featured products"
-      className="relative w-full bg-gradient-to-br from-[#0D1B2E] via-[#12243B] to-[#091422] border-b border-white/10 overflow-hidden py-7 sm:py-9"
+      className="relative w-full bg-gradient-to-br from-[#0D1B2E] via-[#12243B] to-[#091422] border-b border-white/10 overflow-hidden py-5 sm:py-6"
     >
           {/* Subtle Architectural Grid Texture */}
           <div
