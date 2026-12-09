@@ -505,7 +505,7 @@ export function CapabilitiesSection({
       </motion.div>
 
       {/* PRODUCTION WORKFLOW, MATERIAL PROCESSING & QUALITY INSPECTION (Full-Width Band) */}
-      <div className="relative w-full bg-gradient-to-br from-[#FFFFFF] via-[#F9FBFE] to-[#EFF5FC] border-b border-slate-200/70 overflow-hidden px-4 sm:px-6 lg:px-8 xl:px-10 py-7 sm:py-9">
+      <div className="relative w-full bg-gradient-to-br from-[#FFFFFF] via-[#F9FBFE] to-[#EFF5FC] border-b border-slate-200/70 overflow-hidden px-4 sm:px-6 lg:px-8 xl:px-10 py-5 sm:py-6">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute -left-20 -bottom-20 w-64 h-64 rounded-full bg-[#DCE9F8]/50 blur-3xl"
@@ -515,40 +515,42 @@ export function CapabilitiesSection({
           className="pointer-events-none absolute -right-16 -top-16 w-64 h-64 rounded-full bg-[#FFEAD8]/40 blur-3xl"
         />
 
-        <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-9 items-start">
+        <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-7 items-stretch">
           {/* Left Column: PRODUCTION WORKFLOW — 01 to 07 */}
           <motion.div
             initial={{ opacity: 0, y: 12 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: '-40px' }}
             transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-            className="lg:col-span-6"
+            className="lg:col-span-6 flex flex-col justify-between"
           >
-            <div className="inline-flex items-center gap-2 mb-1.5">
-              <span className="w-6 h-1 rounded-full bg-[#FF6200]" />
-              <p className="text-xs font-bold tracking-[0.14em] uppercase text-[#C8530A]">
-                Production Workflow
-              </p>
+            <div>
+              <div className="inline-flex items-center gap-2 mb-1">
+                <span className="w-6 h-1 rounded-full bg-[#FF6200]" />
+                <p className="text-[11px] font-bold tracking-[0.14em] uppercase text-[#C8530A]">
+                  Production Workflow
+                </p>
+              </div>
+              <h2 className="font-display text-2xl sm:text-[26px] font-bold tracking-tight text-[#0F223A] leading-tight mb-3">
+                From your drawing{' '}
+                <span className="text-[#FF6200]">to your door</span>
+              </h2>
             </div>
-            <h2 className="font-display text-2xl sm:text-[28px] font-bold tracking-tight text-[#0F223A] leading-tight mb-5">
-              From your drawing{' '}
-              <span className="text-[#FF6200]">to your door</span>
-            </h2>
 
-            <div className="divide-y divide-slate-200/80 border-b border-slate-200/80">
+            <div className="divide-y divide-slate-200/80 border-b border-slate-200/80 flex-1 flex flex-col justify-between">
               {WORKFLOW_STEPS.map((step) => (
                 <div
                   key={step.number}
-                  className="py-3.5 flex items-start gap-3.5"
+                  className="py-2 flex items-start gap-3"
                 >
-                  <span className="w-9 h-9 rounded-xl bg-[#0F223A] text-white font-mono text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">
+                  <span className="w-8 h-8 rounded-lg bg-[#0F223A] text-white font-mono text-[11px] font-bold flex items-center justify-center shrink-0 mt-0.5">
                     {step.number}
                   </span>
                   <div className="min-w-0">
-                    <h3 className="font-display text-sm font-bold text-[#0F223A] leading-snug">
+                    <h3 className="font-display text-[13.5px] font-bold text-[#0F223A] leading-snug">
                       {step.title}
                     </h3>
-                    <p className="text-xs sm:text-[13px] text-[#475569] leading-relaxed mt-0.5">
+                    <p className="text-xs text-[#475569] leading-snug mt-0.5">
                       {step.description}
                     </p>
                   </div>
@@ -563,42 +565,42 @@ export function CapabilitiesSection({
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: '-40px' }}
             transition={{ duration: 0.4, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
-            className="lg:col-span-6 space-y-4"
+            className="lg:col-span-6 flex flex-col gap-3"
           >
             {/* Card A: MATERIAL PROCESSING */}
-            <div className="bg-white rounded-2xl border border-slate-200/85 p-5 sm:p-6 shadow-xs">
-              <div className="inline-flex items-center gap-2 mb-1.5">
+            <div className="bg-white rounded-2xl border border-slate-200/85 p-4 shadow-xs">
+              <div className="inline-flex items-center gap-2 mb-1">
                 <span className="w-5 h-1 rounded-full bg-[#FF6200]" />
                 <p className="text-[11px] font-bold tracking-[0.14em] uppercase text-[#C8530A]">
                   Material Processing
                 </p>
               </div>
-              <h3 className="font-display text-lg font-bold text-[#0F223A] mb-2">
+              <h3 className="font-display text-base sm:text-[17px] font-bold text-[#0F223A] mb-1">
                 Dried, controlled, consistent
               </h3>
-              <p className="text-xs sm:text-[13px] text-[#475569] leading-relaxed">
+              <p className="text-xs text-[#475569] leading-relaxed">
                 Engineering plastics like Nylon and POM absorb moisture, which causes defects if moulded wet. We dry material before moulding and control mould temperature with a chiller, so dimensions stay consistent through the run.
               </p>
             </div>
 
             {/* Card B: QUALITY INSPECTION */}
-            <div className="bg-white rounded-2xl border border-slate-200/85 p-5 sm:p-6 shadow-xs">
-              <div className="inline-flex items-center gap-2 mb-1.5">
+            <div className="bg-white rounded-2xl border border-slate-200/85 p-4 shadow-xs">
+              <div className="inline-flex items-center gap-2 mb-1">
                 <span className="w-5 h-1 rounded-full bg-[#FF6200]" />
                 <p className="text-[11px] font-bold tracking-[0.14em] uppercase text-[#C8530A]">
                   Quality Inspection
                 </p>
               </div>
-              <h3 className="font-display text-lg font-bold text-[#0F223A] mb-3.5">
+              <h3 className="font-display text-base sm:text-[17px] font-bold text-[#0F223A] mb-2">
                 Three checks on every run
               </h3>
-              <ul className="space-y-2.5">
+              <ul className="space-y-1.5">
                 {QUALITY_CHECKS.map((check) => (
                   <li key={check} className="flex items-start gap-2.5">
-                    <span className="w-5 h-5 rounded-full bg-[#FF6200] text-white flex items-center justify-center shrink-0 mt-0.5 shadow-xs">
-                      <Check className="w-3 h-3" strokeWidth={3} aria-hidden="true" />
+                    <span className="w-4.5 h-4.5 rounded-full bg-[#FF6200] text-white flex items-center justify-center shrink-0 mt-0.5 shadow-xs">
+                      <Check className="w-2.5 h-2.5" strokeWidth={3} aria-hidden="true" />
                     </span>
-                    <span className="text-xs sm:text-[13px] font-medium text-[#1E293B] leading-relaxed">
+                    <span className="text-xs font-medium text-[#1E293B] leading-snug">
                       {check}
                     </span>
                   </li>
@@ -607,7 +609,7 @@ export function CapabilitiesSection({
             </div>
 
             {/* Card C: Inspection Photo */}
-            <div className="group relative h-52 sm:h-60 rounded-2xl overflow-hidden border border-slate-200/85 bg-[#0F223A] shadow-[0_10px_28px_rgba(15,23,42,0.10)]">
+            <div className="group relative flex-1 min-h-[150px] lg:max-h-[185px] rounded-2xl overflow-hidden border border-slate-200/85 bg-[#0F223A] shadow-[0_10px_28px_rgba(15,23,42,0.10)]">
               <ImageWithFallback
                 src="/src/assets/images/quality_inspection_lab_1796705663937.jpg"
                 alt="Dimensional inspection with gauges and a digital vernier"
@@ -618,7 +620,7 @@ export function CapabilitiesSection({
                 aria-hidden="true"
                 className="absolute inset-0 bg-gradient-to-t from-[#0B1726]/75 via-transparent to-transparent"
               />
-              <span className="absolute bottom-3 left-3 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#0B1726]/80 backdrop-blur-md border border-white/15 text-xs font-medium text-white">
+              <span className="absolute bottom-3 left-3 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#0B1726]/80 backdrop-blur-md border border-white/15 text-xs font-medium text-white">
                 <Camera className="w-3.5 h-3.5 text-[#FF8A3D]" aria-hidden="true" />
                 <span>Inspection with a digital vernier</span>
               </span>

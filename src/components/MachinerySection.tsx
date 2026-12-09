@@ -177,7 +177,11 @@ export function MachinerySection({
   return (
     <section
       id="machinery"
-      className={showExtended ? 'bg-white' : 'py-3 sm:py-4 bg-[#142331] text-white'}
+      className={
+        showExtended
+          ? 'bg-white'
+          : 'py-5 sm:py-7 bg-gradient-to-br from-[#FFFFFF] via-[#F9FBFE] to-[#EFF5FC] border-b border-slate-200/70 text-[#0F223A]'
+      }
     >
       {showExtended && (
         <>
@@ -497,7 +501,13 @@ export function MachinerySection({
         </>
       )}
 
-      <div className={showExtended ? 'py-6 sm:py-8 bg-[#142331] text-white' : ''}>
+      <div
+        className={
+          showExtended
+            ? 'py-6 sm:py-8 bg-gradient-to-br from-[#FFFFFF] via-[#F9FBFE] to-[#EFF5FC] border-t border-slate-200/70 text-[#0F223A]'
+            : ''
+        }
+      >
         <div className="w-full px-4 sm:px-6 lg:px-8 xl:px-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-8 items-center">
           {/* Left Column: Narrative, Fleet Table & CTA */}
@@ -508,25 +518,28 @@ export function MachinerySection({
             transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
             className="lg:col-span-6"
           >
-            <p className="text-xs font-semibold tracking-[0.12em] uppercase text-[#F59E6C] mb-1">
-              Machinery
-            </p>
-            <h2 className="font-display text-lg sm:text-xl xl:text-[26px] lg:whitespace-nowrap font-bold tracking-tight text-white leading-tight mb-2">
+            <div className="inline-flex items-center gap-2 mb-1">
+              <span className="w-6 h-1 rounded-full bg-[#FF6200]" />
+              <p className="text-xs font-bold tracking-[0.14em] uppercase text-[#C8530A]">
+                Machinery
+              </p>
+            </div>
+            <h2 className="font-display text-lg sm:text-xl xl:text-[26px] lg:whitespace-nowrap font-bold tracking-tight text-[#0F223A] leading-tight mb-2">
               Built for consistent, high-volume runs
             </h2>
-            <p className="text-xs sm:text-sm text-slate-300 leading-relaxed mb-4">
+            <p className="text-xs sm:text-sm text-[#475569] leading-relaxed mb-4">
               Four injection moulding machines run across two shifts a day, supported by a material dryer, chiller and regrind equipment.
             </p>
 
             {/* Fleet Specification Table */}
             <div className="w-full mb-5">
-              <div className="grid grid-cols-12 gap-3 pb-2 border-b border-[#D9570B] text-[11px] font-semibold tracking-[0.1em] uppercase text-slate-400">
+              <div className="grid grid-cols-12 gap-3 pb-2 border-b border-[#FF6200] text-[11px] font-semibold tracking-[0.1em] uppercase text-[#64748B]">
                 <span className="col-span-3">Machine</span>
                 <span className="col-span-7">Type</span>
                 <span className="col-span-2 text-right">Qty</span>
               </div>
 
-              <div className="divide-y divide-white/10 border-b border-white/10">
+              <div className="divide-y divide-slate-200/80 border-b border-slate-200/80">
                 {MACHINE_FLEET_ROWS.map((row, index) => {
                   const isSelected = index === activeFleetIndex;
                   return (
@@ -534,17 +547,17 @@ export function MachinerySection({
                       key={row.id}
                       type="button"
                       onClick={() => setActiveFleetIndex(index)}
-                      className={`w-full grid grid-cols-12 gap-3 py-2.5 text-left text-xs sm:text-sm transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-[#D9570B] ${
+                      className={`w-full grid grid-cols-12 gap-3 py-2.5 text-left text-xs sm:text-sm transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-[#FF6200] ${
                         isSelected
-                          ? 'bg-white/[0.06] px-2 -mx-2 rounded-sm'
-                          : 'hover:bg-white/[0.03] px-2 -mx-2 rounded-sm'
+                          ? 'bg-[#FFF3EA] px-2 -mx-2 rounded-sm'
+                          : 'hover:bg-slate-100/70 px-2 -mx-2 rounded-sm'
                       }`}
                     >
-                      <span className="col-span-3 font-semibold text-white tabular-nums">
+                      <span className="col-span-3 font-semibold text-[#0F223A] tabular-nums">
                         {row.tonnage}
                       </span>
-                      <span className="col-span-7 text-slate-200">{row.type}</span>
-                      <span className="col-span-2 text-right font-medium text-slate-200 tabular-nums">
+                      <span className="col-span-7 text-[#334155]">{row.type}</span>
+                      <span className="col-span-2 text-right font-semibold text-[#0F223A] tabular-nums">
                         {row.qty}
                       </span>
                     </button>
@@ -556,7 +569,7 @@ export function MachinerySection({
             <button
               type="button"
               onClick={() => setFleetModalOpen(true)}
-              className="inline-flex items-center gap-2 px-4 py-2 text-xs sm:text-sm font-semibold text-white border border-white/25 hover:border-[#D9570B] hover:bg-[#D9570B] rounded-md transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+              className="inline-flex items-center gap-2 px-4 py-2 text-xs sm:text-sm font-semibold text-[#0F223A] bg-white border border-slate-300 hover:border-[#FF6200] hover:bg-[#FF6200] hover:text-white rounded-md shadow-xs transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF6200]"
             >
               View our machines
               <ArrowRight className="w-4 h-4" aria-hidden="true" />
@@ -571,7 +584,7 @@ export function MachinerySection({
             transition={{ duration: 0.4, delay: 0.06, ease: [0.16, 1, 0.3, 1] }}
             className="lg:col-span-6"
           >
-            <div className="relative aspect-[16/10] lg:aspect-auto lg:h-[350px] xl:h-[380px] w-full rounded-lg overflow-hidden border border-white/10 bg-[#1B2C3B] shadow-lg">
+            <div className="relative aspect-[16/10] lg:aspect-auto lg:h-[350px] xl:h-[380px] w-full rounded-xl overflow-hidden border border-slate-200/85 bg-[#0F223A] shadow-[0_14px_34px_rgba(15,23,42,0.12)]">
               <ImageWithFallback
                 src={activeFleet.image}
                 alt={activeFleet.alt}

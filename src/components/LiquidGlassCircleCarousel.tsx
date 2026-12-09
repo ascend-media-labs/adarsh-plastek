@@ -36,7 +36,7 @@ export function LiquidGlassCircleCarousel({
 
   useEffect(() => {
     if (!isPlaying || items.length <= 1) return;
-    const timer = window.setInterval(goToNext, 3400);
+    const timer = window.setInterval(goToNext, 2400);
     return () => window.clearInterval(timer);
   }, [isPlaying, items.length, goToNext]);
 
