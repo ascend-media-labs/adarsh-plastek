@@ -47,18 +47,18 @@ export function LiquidGlassCircleCarousel({
 
   return (
     <div
-      className="relative rounded-3xl bg-gradient-to-br from-[#0D1B2E] via-[#12243B] to-[#091422] border border-white/10 shadow-[0_20px_50px_rgba(9,20,34,0.26)] overflow-hidden px-4 py-6 sm:px-6 sm:py-8 mb-6"
+      className="relative w-full bg-transparent overflow-hidden px-4 sm:px-6 lg:px-8 xl:px-10 pb-7 sm:pb-9"
       onMouseEnter={() => setIsPlaying(false)}
       onMouseLeave={() => setIsPlaying(true)}
     >
-      {/* Ambient Liquid-Glass Orbs */}
+      {/* Subtle Light Ambient Orbs */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -left-16 -top-16 w-64 h-64 rounded-full bg-[#38BDF8]/12 blur-[90px]"
+        className="pointer-events-none absolute -left-16 -top-16 w-64 h-64 rounded-full bg-[#DCE9F8]/45 blur-[90px]"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -right-16 -bottom-16 w-72 h-72 rounded-full bg-[#FF6200]/16 blur-[100px]"
+        className="pointer-events-none absolute -right-16 -bottom-16 w-72 h-72 rounded-full bg-[#FFEAD8]/45 blur-[100px]"
       />
 
       {/* Orbital Stage */}
@@ -113,8 +113,8 @@ export function LiquidGlassCircleCarousel({
               }
               className={`group absolute w-[280px] sm:w-[400px] lg:w-[500px] xl:w-[560px] aspect-[16/10] rounded-3xl p-2 backdrop-blur-xl transition-shadow duration-300 focus-visible:outline-2 focus-visible:outline-[#FF6200] ${
                 isCenter
-                  ? 'bg-white/20 border border-white/40 shadow-[0_24px_60px_rgba(0,0,0,0.5),0_0_28px_rgba(255,98,0,0.28)] cursor-pointer'
-                  : 'bg-white/10 border border-white/20 shadow-[0_14px_34px_rgba(0,0,0,0.35)] cursor-pointer hover:bg-white/15'
+                  ? 'bg-white/85 border border-white shadow-[0_24px_60px_rgba(15,23,42,0.18),0_0_28px_rgba(255,98,0,0.20)] cursor-pointer'
+                  : 'bg-white/65 border border-slate-200/80 shadow-[0_14px_34px_rgba(15,23,42,0.12)] cursor-pointer hover:bg-white/80'
               } ${!isVisible ? 'pointer-events-none' : ''}`}
             >
               <div className="relative w-full h-full rounded-[20px] overflow-hidden bg-[#0B1726]">
@@ -153,25 +153,25 @@ export function LiquidGlassCircleCarousel({
       </div>
 
       {/* Liquid-Glass Orbital Controls */}
-      <div className="relative z-40 mt-4 flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-white/10">
+      <div className="relative z-40 mt-4 flex flex-wrap items-center justify-between gap-3 pt-3.5 border-t border-slate-200/80">
         <div className="min-w-0">
-          <p className="text-xs sm:text-sm font-semibold text-white truncate">
+          <p className="text-xs sm:text-sm font-semibold text-[#0F223A] truncate">
             {activeItem.title}
           </p>
-          <p className="text-[11px] text-slate-300 truncate">
+          <p className="text-[11px] text-[#475569] truncate">
             {activeItem.caption}
           </p>
         </div>
 
         <div className="flex items-center gap-2 shrink-0">
-          <span className="font-mono text-xs text-slate-300 tabular-nums mr-1">
+          <span className="font-mono text-xs text-[#475569] tabular-nums mr-1">
             {String(safeIndex + 1).padStart(2, '0')} / {String(items.length).padStart(2, '0')}
           </span>
           <button
             type="button"
             onClick={() => setIsPlaying((prev) => !prev)}
             aria-label={isPlaying ? 'Pause orbital carousel' : 'Play orbital carousel'}
-            className="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 backdrop-blur-md text-white inline-flex items-center justify-center transition-colors"
+            className="w-9 h-9 rounded-full bg-white hover:bg-slate-50 border border-slate-200/90 shadow-xs text-[#0F223A] inline-flex items-center justify-center transition-colors"
           >
             {isPlaying ? (
               <Pause className="w-3.5 h-3.5" aria-hidden="true" />
@@ -183,7 +183,7 @@ export function LiquidGlassCircleCarousel({
             type="button"
             onClick={goToPrev}
             aria-label="Previous photo"
-            className="w-9 h-9 rounded-full bg-white/10 hover:bg-[#FF6200] border border-white/20 hover:border-[#FF6200] backdrop-blur-md text-white inline-flex items-center justify-center transition-colors"
+            className="w-9 h-9 rounded-full bg-white hover:bg-[#FF6200] border border-slate-200/90 hover:border-[#FF6200] shadow-xs text-[#0F223A] hover:text-white inline-flex items-center justify-center transition-colors"
           >
             <ChevronLeft className="w-4 h-4" aria-hidden="true" />
           </button>
@@ -191,7 +191,7 @@ export function LiquidGlassCircleCarousel({
             type="button"
             onClick={goToNext}
             aria-label="Next photo"
-            className="w-9 h-9 rounded-full bg-white/10 hover:bg-[#FF6200] border border-white/20 hover:border-[#FF6200] backdrop-blur-md text-white inline-flex items-center justify-center transition-colors"
+            className="w-9 h-9 rounded-full bg-white hover:bg-[#FF6200] border border-slate-200/90 hover:border-[#FF6200] shadow-xs text-[#0F223A] hover:text-white inline-flex items-center justify-center transition-colors"
           >
             <ChevronRight className="w-4 h-4" aria-hidden="true" />
           </button>

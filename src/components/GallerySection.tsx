@@ -1,13 +1,12 @@
 import { useCallback, useEffect, useState } from 'react';
 import { motion } from 'motion/react';
-import { ArrowLeft, Camera, ChevronLeft, ChevronRight, Expand, X } from 'lucide-react';
+import { ArrowLeft, ChevronLeft, ChevronRight, X } from 'lucide-react';
 import {
   GALLERY_CATEGORIES,
   GALLERY_ITEMS,
   GalleryCategory,
   GalleryItem,
 } from '../data/companyData';
-import { FlipReveal, FlipRevealItem } from './FlipReveal';
 import { ImageWithFallback } from './ImageWithFallback';
 import { LiquidGlassCircleCarousel } from './LiquidGlassCircleCarousel';
 
@@ -146,13 +145,13 @@ export function GallerySection({
       )}
 
       {/* Full-Width Gallery Section */}
-      <div className="relative w-full bg-gradient-to-br from-[#FFFFFF] via-[#F9FBFE] to-[#EFF5FC] border-b border-slate-200/70 overflow-hidden px-4 sm:px-6 lg:px-8 xl:px-10 py-7 sm:py-9">
+      <div className="relative w-full bg-gradient-to-br from-[#FFFFFF] via-[#F9FBFE] to-[#EFF5FC] border-b border-slate-200/70 overflow-hidden">
           <div
             aria-hidden="true"
             className="pointer-events-none absolute -right-20 -top-20 w-72 h-72 rounded-full bg-[#DCE9F8]/50 blur-3xl"
           />
 
-          <div className="relative z-10">
+          <div className="relative z-10 px-4 sm:px-6 lg:px-8 xl:px-10 pt-7 sm:pt-9 pb-5">
             {!showExtended && (
               <div className="mb-4">
                 <div className="inline-flex items-center gap-2 mb-1">
@@ -171,7 +170,7 @@ export function GallerySection({
             <div
               role="tablist"
               aria-label="Gallery category filters"
-              className="flex flex-wrap gap-2 mb-5 sm:mb-6"
+              className="flex flex-wrap gap-2"
             >
               {GALLERY_CATEGORIES.map((category) => {
                 const isActive = activeCategory === category;
@@ -202,71 +201,13 @@ export function GallerySection({
                 );
               })}
             </div>
-
-            {/* Liquid-Glass Orbital Circle Carousel */}
-            <LiquidGlassCircleCarousel
-              items={filteredItems}
-              onOpenLightbox={(idx) => setLightboxIndex(idx)}
-            />
-
-            {/* Bento Gallery Grid with GSAP FlipReveal */}
-            <FlipReveal
-              keys={[activeCategory]}
-              showClass="block"
-              hideClass="hidden"
-              className="relative grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"
-            >
-              {GALLERY_ITEMS.map((item) => {
-                const filteredIdx = filteredItems.findIndex((f) => f.id === item.id);
-                let spanClass = '';
-                if (activeCategory === 'All') {
-                  spanClass = item.wide ? 'sm:col-span-2 lg:col-span-2' : '';
-                } else if (filteredItems.length === 1) {
-                  spanClass = 'sm:col-span-2 lg:col-span-4';
-                } else if (filteredItems.length === 2) {
-                  spanClass = 'sm:col-span-1 lg:col-span-2';
-                } else if (filteredItems.length === 3 && filteredIdx === 0) {
-                  spanClass = 'sm:col-span-2 lg:col-span-2';
-                }
-
-                return (
-                  <FlipRevealItem
-                    key={item.id}
-                    flipKey={item.category}
-                    className={spanClass}
-                  >
-                    <button
-                      type="button"
-                      onClick={() => {
-                        if (filteredIdx !== -1) {
-                          setLightboxIndex(filteredIdx);
-                        }
-                      }}
-                      className="group relative w-full text-left rounded-2xl overflow-hidden border border-slate-200/85 bg-[#0F223A] shadow-sm hover:shadow-[0_14px_32px_rgba(15,23,42,0.18)] hover:-translate-y-1 transition-all duration-200 focus-visible:outline-2 focus-visible:outline-[#FF6200] h-56 sm:h-64 lg:h-72"
-                    >
-                      <ImageWithFallback
-                        src={item.image}
-                        alt={item.alt}
-                        className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
-                        fallbackTitle={item.title}
-                      />
-                      <div
-                        aria-hidden="true"
-                        className="absolute inset-0 bg-gradient-to-t from-[#0B1726]/80 via-[#0B1726]/10 to-transparent"
-                      />
-                      <span className="absolute top-3 right-3 w-8 h-8 rounded-full bg-white/90 text-[#0F223A] opacity-0 group-hover:opacity-100 inline-flex items-center justify-center transition-opacity duration-200 shadow-sm">
-                        <Expand className="w-4 h-4" aria-hidden="true" />
-                      </span>
-                      <span className="absolute bottom-3 left-3 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#0B1726]/80 backdrop-blur-md border border-white/15 text-[11px] font-medium text-white max-w-[calc(100%-1.5rem)]">
-                        <Camera className="w-3 h-3 text-[#FF8A3D] shrink-0" aria-hidden="true" />
-                        <span className="truncate">{item.title}</span>
-                      </span>
-                    </button>
-                  </FlipRevealItem>
-                );
-              })}
-            </FlipReveal>
           </div>
+
+          {/* Full-Width Edge-to-Edge Liquid-Glass Orbital Circle Carousel */}
+          <LiquidGlassCircleCarousel
+            items={filteredItems}
+            onOpenLightbox={(idx) => setLightboxIndex(idx)}
+          />
         </div>
 
       {/* Lightbox Modal */}
