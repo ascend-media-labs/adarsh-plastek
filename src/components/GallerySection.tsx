@@ -216,34 +216,34 @@ export function GallerySection({
           role="dialog"
           aria-modal="true"
           aria-label={activeLightboxItem.title}
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#0B1726]/90 backdrop-blur-xs"
+          className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 bg-[#0B1726]/90 backdrop-blur-xs"
           onClick={() => setLightboxIndex(null)}
         >
           <div
-            className="relative max-w-4xl w-full bg-[#0F223A] border border-white/15 rounded-2xl overflow-hidden shadow-2xl"
+            className="relative max-w-4xl w-full max-h-[90vh] flex flex-col bg-[#0F223A] border border-white/15 rounded-2xl overflow-hidden shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="relative aspect-[16/10] bg-black">
+            <div className="relative flex-1 min-h-0 h-[56vh] sm:h-[64vh] bg-[#08111D] flex items-center justify-center">
               <ImageWithFallback
                 src={activeLightboxItem.image}
                 alt={activeLightboxItem.alt}
-                className="w-full h-full object-cover"
+                className="w-full h-full object-contain"
               />
 
               <button
                 type="button"
                 onClick={() => setLightboxIndex(null)}
                 aria-label="Close gallery viewer"
-                className="absolute top-3 right-3 w-10 h-10 rounded-full bg-[#0B1726]/80 text-white hover:bg-[#FF6200] inline-flex items-center justify-center transition-colors"
+                className="absolute top-3 right-3 w-9 h-9 rounded-full bg-[#0B1726]/85 border border-white/20 text-white hover:bg-[#FF6200] hover:border-[#FF6200] inline-flex items-center justify-center transition-colors z-10"
               >
-                <X className="w-5 h-5" aria-hidden="true" />
+                <X className="w-4.5 h-4.5" aria-hidden="true" />
               </button>
 
               <button
                 type="button"
                 onClick={handlePrev}
                 aria-label="Previous image"
-                className="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-[#0B1726]/80 text-white hover:bg-[#FF6200] inline-flex items-center justify-center transition-colors"
+                className="absolute left-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-[#0B1726]/85 border border-white/20 text-white hover:bg-[#FF6200] hover:border-[#FF6200] inline-flex items-center justify-center transition-colors z-10"
               >
                 <ChevronLeft className="w-5 h-5" aria-hidden="true" />
               </button>
@@ -252,25 +252,25 @@ export function GallerySection({
                 type="button"
                 onClick={handleNext}
                 aria-label="Next image"
-                className="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-[#0B1726]/80 text-white hover:bg-[#FF6200] inline-flex items-center justify-center transition-colors"
+                className="absolute right-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-[#0B1726]/85 border border-white/20 text-white hover:bg-[#FF6200] hover:border-[#FF6200] inline-flex items-center justify-center transition-colors z-10"
               >
                 <ChevronRight className="w-5 h-5" aria-hidden="true" />
               </button>
             </div>
 
-            <div className="p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-[#0F223A] text-white">
+            <div className="shrink-0 px-5 py-3.5 sm:px-6 sm:py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2 bg-[#0F223A] border-t border-white/10 text-white">
               <div>
                 <p className="text-xs font-medium text-[#FF8A3D]">
                   {activeLightboxItem.category}
                 </p>
-                <h3 className="font-display text-lg font-bold mt-0.5">
+                <h3 className="font-display text-base sm:text-lg font-bold mt-0.5">
                   {activeLightboxItem.title}
                 </h3>
-                <p className="text-sm text-slate-300 mt-1">
+                <p className="text-xs sm:text-sm text-slate-300 mt-0.5">
                   {activeLightboxItem.caption}
                 </p>
               </div>
-              <span className="font-mono text-xs text-slate-400 tabular-nums shrink-0">
+              <span className="font-mono text-xs text-slate-300 tabular-nums shrink-0">
                 {lightboxIndex + 1} / {filteredItems.length}
               </span>
             </div>

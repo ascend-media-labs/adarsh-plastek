@@ -402,10 +402,14 @@ export function CapabilitiesSection({
                 ].map((item, idx) => (
                   <motion.div
                     key={item.step}
-                    initial={{ opacity: 0, y: 14 }}
+                    initial={{ opacity: 0, y: -18 }}
                     whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true, margin: '-40px' }}
-                    transition={{ duration: 0.38, delay: item.delay, ease: [0.22, 1, 0.36, 1] }}
+                    viewport={{ once: false, amount: 0.25 }}
+                    transition={{
+                      duration: 0.24,
+                      delay: idx * 0.08,
+                      ease: [0.22, 1, 0.36, 1],
+                    }}
                     className="relative flex flex-col items-center"
                   >
                     {/* 3D Raised Pedestal Block */}
@@ -417,11 +421,21 @@ export function CapabilitiesSection({
                           aria-hidden="true"
                           className="w-16 h-2.5 rounded-t-full bg-[#F2D2B4]/75 translate-y-1"
                         />
-                        {/* 3D Object sitting on top of the pedestal */}
+                        {/* 3D Object dropping down onto the pedestal one by one */}
                         <div className="absolute -top-11 left-1/2 -translate-x-1/2 w-24 h-24 flex items-center justify-center pointer-events-none">
-                          <img
+                          <motion.img
                             src={item.image}
                             alt={item.alt}
+                            initial={{ opacity: 0, y: -52, scale: 0.86 }}
+                            whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                            viewport={{ once: false, amount: 0.25 }}
+                            transition={{
+                              type: 'spring',
+                              stiffness: 420,
+                              damping: 22,
+                              mass: 0.65,
+                              delay: 0.06 + idx * 0.11,
+                            }}
                             className="w-22 h-22 object-contain drop-shadow-[0_8px_12px_rgba(120,60,20,0.18)] transition-transform duration-300 group-hover:scale-105"
                           />
                         </div>
