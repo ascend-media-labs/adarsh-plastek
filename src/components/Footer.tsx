@@ -1,4 +1,4 @@
-import { ArrowRight, Clock, Mail, MapPin, MessageCircle, Phone } from 'lucide-react';
+import { ArrowRight, Clock, Mail, MapPin, Phone } from 'lucide-react';
 import { COMPANY_INFO, PRODUCT_CATEGORIES } from '../data/companyData';
 import { AdarshPlastekLogo } from './AdarshPlastekLogo';
 
@@ -91,33 +91,68 @@ export function Footer({ onNavigate, onSelectProductCategory }: FooterProps) {
               {COMPANY_INFO.shortAbout}
             </p>
 
-            {/* Quick Contact Pills */}
-            <div className="flex items-center gap-2.5 pt-1">
+            {/* Quick Contact & Original Brand Social Icons */}
+            <div className="flex items-center gap-3 pt-1">
+              {/* Phone */}
               <a
                 href={`tel:${COMPANY_INFO.contact.phoneHref}`}
                 aria-label="Call ADARSH PLASTEK"
                 title="Call ADARSH PLASTEK"
-                className="w-9 h-9 rounded-full bg-white/[0.06] border border-white/10 flex items-center justify-center text-slate-300 hover:bg-[#FF6200] hover:border-[#FF6200] hover:text-white transition-colors"
+                className="w-9 h-9 rounded-full bg-[#FF6200] border border-[#FF6200] flex items-center justify-center text-white shadow-[0_4px_12px_rgba(255,98,0,0.35)] transition-transform duration-150 hover:scale-105"
               >
                 <Phone className="w-4 h-4" aria-hidden="true" />
               </a>
+
+              {/* Original WhatsApp Icon */}
               <a
                 href={`https://wa.me/${COMPANY_INFO.contact.whatsappNumber}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Chat on WhatsApp"
                 title="WhatsApp"
-                className="w-9 h-9 rounded-full bg-white/[0.06] border border-white/10 flex items-center justify-center text-slate-300 hover:bg-[#25D366] hover:border-[#25D366] hover:text-white transition-colors"
+                className="w-9 h-9 rounded-full bg-[#25D366] border border-[#25D366] flex items-center justify-center text-white shadow-[0_4px_12px_rgba(37,211,102,0.35)] transition-transform duration-150 hover:scale-105"
               >
-                <MessageCircle className="w-4 h-4" aria-hidden="true" />
+                <svg
+                  viewBox="0 0 32 32"
+                  className="w-5 h-5 fill-current"
+                  fillRule="evenodd"
+                  clipRule="evenodd"
+                  aria-hidden="true"
+                >
+                  <path d="M16.004 2.667C8.64 2.667 2.667 8.64 2.667 16.004c0 2.352.616 4.648 1.787 6.672L2.56 29.44l6.923-1.816a13.28 13.28 0 0 0 6.52 1.712h.006c7.363 0 13.336-5.973 13.336-13.336 0-3.562-1.387-6.91-3.905-9.429A13.248 13.248 0 0 0 16.004 2.667zm7.808 18.88c-.328.923-1.912 1.765-2.648 1.872-.68.101-1.541.144-2.488-.157-.573-.182-1.309-.425-2.253-.832-3.963-1.712-6.55-5.702-6.747-5.965-.197-.264-1.613-2.144-1.613-4.091s1.021-2.904 1.384-3.3c.363-.397.792-.496 1.056-.496.264 0 .528.003.757.013.243.011.568-.093.888.677.328.792 1.117 2.728 1.216 2.925.099.197.165.427.032.691-.133.264-.199.427-.397.659-.197.232-.416.517-.595.693-.197.197-.403.411-.173.805.232.395 1.027 1.693 2.205 2.744 1.515 1.352 2.792 1.771 3.187 1.968.395.197.624.165.856-.099.232-.264.987-1.152 1.251-1.549.264-.395.528-.331.888-.197.363.133 2.299 1.085 2.693 1.283.395.197.659.296.757.461.099.165.099.957-.229 1.88z" />
+                </svg>
               </a>
+
+              {/* Original Gmail Icon */}
               <a
                 href={`mailto:${COMPANY_INFO.contact.email}`}
                 aria-label="Email ADARSH PLASTEK"
-                title="Email"
-                className="w-9 h-9 rounded-full bg-white/[0.06] border border-white/10 flex items-center justify-center text-slate-300 hover:bg-[#FF6200] hover:border-[#FF6200] hover:text-white transition-colors"
+                title="Email via Gmail"
+                className="w-9 h-9 rounded-full bg-white border border-white/80 flex items-center justify-center shadow-sm transition-transform duration-150 hover:scale-105"
               >
-                <Mail className="w-4 h-4" aria-hidden="true" />
+                <svg viewBox="0 0 24 24" className="w-4.5 h-4.5" aria-hidden="true">
+                  <path fill="#4285F4" d="M2 6.5V18a1.5 1.5 0 0 0 1.5 1.5H6V11l6 4.5L18 11v8.5h2.5A1.5 1.5 0 0 0 22 18V6.5a2 2 0 0 0-3.2-1.6L12 10 5.2 4.9A2 2 0 0 0 2 6.5Z" />
+                  <path fill="#34A853" d="M18 11v8.5h2.5A1.5 1.5 0 0 0 22 18V8l-4 3Z" />
+                  <path fill="#FBBC05" d="M18 11V5.5l.8-.6A2 2 0 0 1 22 6.5V8l-4 3Z" />
+                  <path fill="#EA4335" d="M6 11V5.5L12 10l6-4.5V11l-6 4.5L6 11Z" />
+                  <path fill="#C5221F" d="M2 6.5V8l4 3V5.5l-.8-.6A2 2 0 0 0 2 6.5Z" />
+                </svg>
+              </a>
+
+              {/* Original LinkedIn Icon */}
+              <a
+                href="#contact"
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate('contact');
+                }}
+                aria-label="Connect on LinkedIn"
+                title="LinkedIn"
+                className="w-9 h-9 rounded-full bg-[#0A66C2] border border-[#0A66C2] flex items-center justify-center text-white shadow-[0_4px_12px_rgba(10,102,194,0.35)] transition-transform duration-150 hover:scale-105"
+              >
+                <svg viewBox="0 0 24 24" className="w-4 h-4 fill-current" aria-hidden="true">
+                  <path d="M6.94 8.5H3.56V19.5H6.94V8.5ZM5.25 3.5C4.14 3.5 3.25 4.39 3.25 5.5C3.25 6.6 4.14 7.5 5.25 7.5C6.35 7.5 7.25 6.6 7.25 5.5C7.25 4.39 6.35 3.5 5.25 3.5ZM20.44 13.02C20.44 9.88 18.76 8.22 16.16 8.22C14.37 8.22 13.48 9.2 13.02 9.93V8.5H9.65C9.7 9.48 9.65 19.5 9.65 19.5H13.02V13.36C13.02 13.02 13.05 12.69 13.15 12.45C13.42 11.78 14.03 11.09 15.07 11.09C16.41 11.09 17.06 12.11 17.06 13.6V19.5H20.44V13.02Z" />
+                </svg>
               </a>
             </div>
           </div>
