@@ -83,48 +83,142 @@ export function ContactQuoteSection({
     }
   }, [prefilledRequirement]);
 
+  const validateField = (
+    name: keyof FormState,
+    values: FormState
+  ): string | undefined => {
+    switch (name) {
+      case 'fullName': {
+        const trimmed = values.fullName.trim();
+        if (!trimmed || trimmed.length < 2) {
+          return 'Please enter your name (at least 2 characters).';
+        }
+        if (!/^[A-Za-z\s.'-]+$/.test(trimmed)) {
+          return 'Name should contain letters only (no numbers or symbols).';
+        }
+        return undefined;
+      }
+      case 'phone': {
+        const digitsOnly = values.phone.replace(/\D/g, '');
+        if (digitsOnly.length < 10 || digitsOnly.length > 15) {
+          return 'Enter a valid 10-digit phone number (e.g. +91 98765 43210).';
+        }
+        if (digitsOnly.length === 10 && !/^[6-9]\d{9}$/.test(digitsOnly)) {
+          return 'Enter a valid 10-digit mobile number starting with 6–9.';
+        }
+        if (
+          digitsOnly.length === 12 &&
+          digitsOnly.startsWith('91') &&
+          !/^91[6-9]\d{9}$/.test(digitsOnly)
+        ) {
+          return 'Enter a valid Indian mobile number after +91.';
+        }
+        return undefined;
+      }
+      case 'email': {
+        const trimmed = values.email.trim();
+        if (!trimmed) return undefined;
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(trimmed)) {
+          return 'Enter a valid email address (e.g. name@company.com).';
+        }
+        return undefined;
+      }
+      case 'requirement': {
+        if (!values.requirement.trim()) {
+          return 'Please select a product or part required.';
+        }
+        return undefined;
+      }
+      case 'estimatedQuantity': {
+        const digitsOnly = values.estimatedQuantity.replace(/\D/g, '');
+        if (!digitsOnly) {
+          return 'Please enter quantity required (min. 3,000).';
+        }
+        const qty = Number.parseInt(digitsOnly, 10);
+        if (Number.isNaN(qty) || qty < 3000) {
+          return 'Minimum order quantity is 3,000 pieces.';
+        }
+        return undefined;
+      }
+      default:
+        return undefined;
+    }
+  };
+
   const validate = (values: FormState): FormErrors => {
     const nextErrors: FormErrors = {};
-
-    if (!values.fullName.trim() || values.fullName.trim().length < 2) {
-      nextErrors.fullName = 'Please enter your name.';
-    }
-    const digitsOnly = values.phone.replace(/\D/g, '');
-    if (digitsOnly.length < 7 || digitsOnly.length > 15) {
-      nextErrors.phone = 'Please enter a valid phone number.';
-    }
-    if (values.email.trim()) {
-      const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-      if (!emailPattern.test(values.email.trim())) {
-        nextErrors.email = 'Please enter a valid email address.';
+    (['fullName', 'phone', 'email', 'requirement', 'estimatedQuantity'] as (keyof FormState)[]).forEach(
+      (field) => {
+        const err = validateField(field, values);
+        if (err) nextErrors[field] = err;
       }
-    }
-    if (!values.requirement.trim()) {
-      nextErrors.requirement = 'Please select a product or part required.';
-    }
-    if (!values.estimatedQuantity.trim()) {
-      nextErrors.estimatedQuantity = 'Please enter quantity required (min. 3,000).';
-    }
-
+    );
     return nextErrors;
   };
 
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>
   ) => {
-    const { name, value } = e.target;
-    setForm((prev) => ({ ...prev, [name]: value }));
-    if (errors[name as keyof FormState]) {
-      setErrors((prev) => ({ ...prev, [name]: undefined }));
+    const { name } = e.target;
+    let { value } = e.target;
+
+    if (name === 'phone') {
+      value = value.replace(/[^\d+\s-]/g, '');
+    } else if (name === 'estimatedQuantity') {
+      value = value.replace(/[^\d,]/g, '');
     }
+
+    const updatedForm = { ...form, [name]: value };
+    setForm(updatedForm);
+
+    const fieldKey = name as keyof FormState;
+    if (errors[fieldKey]) {
+      const nextErr = validateField(fieldKey, updatedForm);
+      setErrors((prev) => ({ ...prev, [fieldKey]: nextErr }));
+    }
+  };
+
+  const handleBlur = (
+    e: React.FocusEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>
+  ) => {
+    const fieldKey = e.target.name as keyof FormState;
+    const err = validateField(fieldKey, form);
+    setErrors((prev) => ({ ...prev, [fieldKey]: err }));
   };
 
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
-    setForm((prev) => ({
-      ...prev,
-      drawingFileName: file ? file.name : '',
-    }));
+    if (!file) {
+      setForm((prev) => ({ ...prev, drawingFileName: '' }));
+      setErrors((prev) => ({ ...prev, drawingFileName: undefined }));
+      return;
+    }
+
+    const allowedExtensions = /\.(pdf|png|jpe?g)$/i;
+    const maxBytes = 10 * 1024 * 1024; // 10 MB
+
+    if (!allowedExtensions.test(file.name)) {
+      setForm((prev) => ({ ...prev, drawingFileName: '' }));
+      setErrors((prev) => ({
+        ...prev,
+        drawingFileName: 'Only PDF, JPG, or PNG files are allowed.',
+      }));
+      e.target.value = '';
+      return;
+    }
+
+    if (file.size > maxBytes) {
+      setForm((prev) => ({ ...prev, drawingFileName: '' }));
+      setErrors((prev) => ({
+        ...prev,
+        drawingFileName: 'File size must be under 10 MB.',
+      }));
+      e.target.value = '';
+      return;
+    }
+
+    setErrors((prev) => ({ ...prev, drawingFileName: undefined }));
+    setForm((prev) => ({ ...prev, drawingFileName: file.name }));
   };
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -162,11 +256,7 @@ export function ContactQuoteSection({
   return (
     <section
       id="contact"
-      className={
-        showExtended
-          ? 'bg-white border-b border-slate-100'
-          : 'py-3 sm:py-4 bg-white border-b border-slate-100'
-      }
+      className="bg-gradient-to-br from-[#FFFFFF] via-[#F9FBFE] to-[#EFF5FC] border-b border-slate-100"
     >
       {showExtended && (
         <motion.div
@@ -252,24 +342,18 @@ export function ContactQuoteSection({
         </motion.div>
       )}
 
-      <div
-        className={`w-full px-4 sm:px-6 lg:px-8 xl:px-10 space-y-4 ${
-          showExtended ? 'py-4 sm:py-5' : ''
-        }`}
-      >
+      {/* Full-Width Contact Content */}
+      <div className="relative w-full overflow-hidden px-4 sm:px-6 lg:px-8 xl:px-10 py-6 sm:py-8">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -left-20 -bottom-20 w-72 h-72 rounded-full bg-[#DCE9F8]/50 blur-3xl"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -right-16 -top-16 w-72 h-72 rounded-full bg-[#FFEAD8]/40 blur-3xl"
+        />
 
-        {/* Main Contact Card */}
-        <div className="relative rounded-3xl bg-gradient-to-br from-[#FFFFFF] via-[#F9FBFE] to-[#EFF5FC] border border-slate-200/80 shadow-[0_14px_42px_rgba(15,23,42,0.06)] overflow-hidden p-4 sm:p-5 lg:p-6">
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute -left-20 -bottom-20 w-72 h-72 rounded-full bg-[#DCE9F8]/50 blur-3xl"
-          />
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute -right-16 -top-16 w-72 h-72 rounded-full bg-[#FFEAD8]/40 blur-3xl"
-          />
-
-          <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
+        <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-center">
             {/* Left Column: GET IN TOUCH — Talk to us directly */}
             <div className="lg:col-span-5">
               <div className="inline-flex items-center gap-2 mb-1">
@@ -423,6 +507,7 @@ export function ContactQuoteSection({
                       type="text"
                       value={form.fullName}
                       onChange={handleChange}
+                      onBlur={handleBlur}
                       placeholder="Your name"
                       className={`${inputBaseClass} ${
                         errors.fullName ? 'border-red-500' : 'border-slate-200'
@@ -467,9 +552,11 @@ export function ContactQuoteSection({
                       id="contact-phone"
                       name="phone"
                       type="tel"
+                      inputMode="tel"
                       value={form.phone}
                       onChange={handleChange}
-                      placeholder="+91"
+                      onBlur={handleBlur}
+                      placeholder="+91 98765 43210"
                       className={`${inputBaseClass} ${
                         errors.phone ? 'border-red-500' : 'border-slate-200'
                       }`}
@@ -495,6 +582,7 @@ export function ContactQuoteSection({
                       type="email"
                       value={form.email}
                       onChange={handleChange}
+                      onBlur={handleBlur}
                       placeholder="you@company.com"
                       className={`${inputBaseClass} ${
                         errors.email ? 'border-red-500' : 'border-slate-200'
@@ -571,8 +659,10 @@ export function ContactQuoteSection({
                       id="contact-estimatedQuantity"
                       name="estimatedQuantity"
                       type="text"
+                      inputMode="numeric"
                       value={form.estimatedQuantity}
                       onChange={handleChange}
+                      onBlur={handleBlur}
                       placeholder="e.g. 10,000"
                       className={`${inputBaseClass} ${
                         errors.estimatedQuantity
@@ -597,7 +687,9 @@ export function ContactQuoteSection({
                     </label>
                     <label
                       htmlFor="contact-drawing"
-                      className="w-full px-3 py-2 text-xs sm:text-sm bg-white border border-slate-200 hover:border-[#FF6200] rounded-xl text-slate-500 cursor-pointer flex items-center justify-center gap-2 transition-colors truncate"
+                      className={`w-full px-3 py-2 text-xs sm:text-sm bg-white border hover:border-[#FF6200] rounded-xl text-slate-500 cursor-pointer flex items-center justify-center gap-2 transition-colors truncate ${
+                        errors.drawingFileName ? 'border-red-500' : 'border-slate-200'
+                      }`}
                     >
                       <Upload className="w-4 h-4 text-[#FF6200] shrink-0" aria-hidden="true" />
                       <span className="truncate">
@@ -611,6 +703,12 @@ export function ContactQuoteSection({
                         className="sr-only"
                       />
                     </label>
+                    {errors.drawingFileName && (
+                      <p className="mt-1 text-xs text-red-600 flex items-center gap-1">
+                        <AlertCircle className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                        {errors.drawingFileName}
+                      </p>
+                    )}
                   </div>
                 </div>
 
@@ -683,7 +781,6 @@ export function ContactQuoteSection({
             </div>
           </div>
         </div>
-      </div>
     </section>
   );
 }
