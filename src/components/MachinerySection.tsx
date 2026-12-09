@@ -265,10 +265,8 @@ export function MachinerySection({
             </div>
           </motion.div>
 
-          <div className="w-full px-4 sm:px-6 lg:px-8 xl:px-10 py-5 sm:py-6 space-y-6">
-
-          {/* Machine-wise Overview Card */}
-          <div className="relative rounded-3xl bg-gradient-to-br from-[#FFFFFF] via-[#F9FBFE] to-[#EFF5FC] border border-slate-200/80 shadow-[0_14px_42px_rgba(15,23,42,0.06)] overflow-hidden p-5 sm:p-6 lg:p-8">
+          {/* Machine-wise Overview (Full-Width Band) */}
+          <div className="relative w-full bg-gradient-to-br from-[#FFFFFF] via-[#F9FBFE] to-[#EFF5FC] border-b border-slate-200/70 overflow-hidden px-4 sm:px-6 lg:px-8 xl:px-10 py-7 sm:py-9">
             <div
               aria-hidden="true"
               className="pointer-events-none absolute -right-20 -top-20 w-72 h-72 rounded-full bg-[#DCE9F8]/50 blur-3xl"
@@ -356,8 +354,8 @@ export function MachinerySection({
             </div>
           </div>
 
-          {/* Technical Capabilities & Supporting Equipment Card */}
-          <div className="relative rounded-3xl bg-gradient-to-br from-[#FFFFFF] via-[#F9FBFE] to-[#EFF5FC] border border-slate-200/80 shadow-[0_14px_42px_rgba(15,23,42,0.06)] overflow-hidden p-5 sm:p-6 lg:p-8">
+          {/* Technical Capabilities & Supporting Equipment (Full-Width Band) */}
+          <div className="relative w-full bg-gradient-to-br from-[#FFFFFF] via-[#F9FBFE] to-[#EFF5FC] border-b border-slate-200/70 overflow-hidden px-4 sm:px-6 lg:px-8 xl:px-10 py-7 sm:py-9">
             <div
               aria-hidden="true"
               className="pointer-events-none absolute -left-20 -bottom-20 w-64 h-64 rounded-full bg-[#DCE9F8]/50 blur-3xl"
@@ -450,8 +448,8 @@ export function MachinerySection({
             </div>
           </div>
 
-          {/* Equipment Gallery — On the shop floor */}
-          <div className="relative rounded-3xl bg-gradient-to-br from-[#FFFFFF] via-[#F9FBFE] to-[#EFF5FC] border border-slate-200/80 shadow-[0_14px_42px_rgba(15,23,42,0.06)] overflow-hidden p-5 sm:p-6 lg:p-8">
+          {/* Equipment Gallery — On the shop floor (Full-Width Band) */}
+          <div className="relative w-full bg-gradient-to-br from-[#FFFFFF] via-[#F9FBFE] to-[#EFF5FC] border-b border-slate-200/70 overflow-hidden px-4 sm:px-6 lg:px-8 xl:px-10 py-7 sm:py-9">
             <div className="relative z-10 mb-5 sm:mb-6">
               <div className="inline-flex items-center gap-2 mb-1">
                 <span className="w-6 h-1 rounded-full bg-[#FF6200]" />
@@ -496,7 +494,6 @@ export function MachinerySection({
               ))}
             </div>
           </div>
-        </div>
         </>
       )}
 

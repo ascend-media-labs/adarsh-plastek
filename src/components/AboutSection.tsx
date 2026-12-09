@@ -122,11 +122,7 @@ export function AboutSection({
   return (
     <section
       id="about"
-      className={
-        showExtended
-          ? 'bg-white border-b border-slate-100'
-          : 'py-4 sm:py-5 lg:py-6 bg-white border-b border-slate-100'
-      }
+      className="w-full bg-white"
     >
       {showExtended && (
         <motion.div
@@ -212,13 +208,7 @@ export function AboutSection({
         </motion.div>
       )}
 
-      <div
-        className={`w-full px-4 sm:px-6 lg:px-8 xl:px-10 ${
-          showExtended ? 'py-5 sm:py-6' : ''
-        }`}
-      >
-
-        <div className="relative rounded-3xl bg-gradient-to-br from-[#FFFFFF] via-[#F9FBFE] to-[#EFF5FC] border border-slate-200/80 shadow-[0_14px_42px_rgba(15,23,42,0.06)] overflow-hidden p-4 sm:p-5 lg:p-6">
+        <div className="relative w-full bg-gradient-to-br from-[#FFFFFF] via-[#F9FBFE] to-[#EFF5FC] border-b border-slate-200/70 overflow-hidden px-4 sm:px-6 lg:px-8 xl:px-10 py-6 sm:py-8">
           {/* Subtle decorative background glow */}
           <div
             aria-hidden="true"
@@ -418,10 +408,10 @@ export function AboutSection({
 
         {showExtended && (
           <>
-            {/* Second Card: WHO WE ARE — Exact Same Card Design */}
+            {/* Second Band: WHO WE ARE — Full-Width */}
             <div
               id="who-we-are"
-              className="relative mt-5 sm:mt-6 rounded-3xl bg-gradient-to-br from-[#FFFFFF] via-[#F9FBFE] to-[#EFF5FC] border border-slate-200/80 shadow-[0_14px_42px_rgba(15,23,42,0.06)] overflow-hidden p-4 sm:p-5 lg:p-6"
+              className="relative w-full bg-gradient-to-br from-[#FFFFFF] via-[#F9FBFE] to-[#EFF5FC] border-b border-slate-200/70 overflow-hidden px-4 sm:px-6 lg:px-8 xl:px-10 py-6 sm:py-8"
             >
           {/* Subtle decorative background glow */}
           <div
@@ -571,15 +561,15 @@ export function AboutSection({
           </div>
         </div>
 
-        {/* Third Row: OUR VISION & OUR MISSION — Matching Light & Dark Theme Cards */}
-        <div className="mt-5 sm:mt-6 grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
+        {/* Third Row: OUR VISION & OUR MISSION — Full-Width Band */}
+        <div className="w-full bg-white border-b border-slate-200/70 px-4 sm:px-6 lg:px-8 xl:px-10 py-6 sm:py-8 grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
           {/* Left Card: OUR VISION */}
           <motion.div
             initial={{ opacity: 0, y: 14 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: '-40px' }}
             transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-            className="relative rounded-3xl bg-gradient-to-br from-[#FFFFFF] via-[#F9FBFE] to-[#EFF5FC] border border-slate-200/80 shadow-[0_14px_42px_rgba(15,23,42,0.06)] overflow-hidden p-6 sm:p-8 flex flex-col justify-between"
+            className="relative rounded-2xl bg-gradient-to-br from-[#FFFFFF] via-[#F9FBFE] to-[#EFF5FC] border border-slate-200/80 shadow-[0_10px_30px_rgba(15,23,42,0.06)] overflow-hidden p-6 sm:p-8 flex flex-col justify-between"
           >
             <div
               aria-hidden="true"
@@ -607,7 +597,7 @@ export function AboutSection({
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: '-40px' }}
             transition={{ duration: 0.45, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
-            className="relative rounded-3xl bg-gradient-to-br from-[#0D1B2E] via-[#12243B] to-[#091422] border border-white/10 shadow-[0_18px_46px_rgba(9,20,34,0.24)] overflow-hidden p-6 sm:p-8 flex flex-col justify-between"
+            className="relative rounded-2xl bg-gradient-to-br from-[#0D1B2E] via-[#12243B] to-[#091422] border border-white/10 shadow-[0_14px_34px_rgba(9,20,34,0.22)] overflow-hidden p-6 sm:p-8 flex flex-col justify-between"
           >
             <div
               aria-hidden="true"
@@ -630,8 +620,8 @@ export function AboutSection({
           </motion.div>
         </div>
 
-        {/* Fourth Card: INFRASTRUCTURE — Our works and facilities */}
-        <div className="relative mt-5 sm:mt-6 rounded-3xl bg-gradient-to-br from-[#FFFFFF] via-[#F9FBFE] to-[#EFF5FC] border border-slate-200/80 shadow-[0_14px_42px_rgba(15,23,42,0.06)] overflow-hidden p-5 sm:p-6 lg:p-8">
+        {/* Fourth Band: INFRASTRUCTURE — Our works and facilities */}
+        <div className="relative w-full bg-gradient-to-br from-[#FFFFFF] via-[#F9FBFE] to-[#EFF5FC] border-b border-slate-200/70 overflow-hidden px-4 sm:px-6 lg:px-8 xl:px-10 py-7 sm:py-9">
           <div
             aria-hidden="true"
             className="pointer-events-none absolute -right-20 -top-20 w-72 h-72 rounded-full bg-[#DCE9F8]/50 blur-3xl"
@@ -721,13 +711,13 @@ export function AboutSection({
           </div>
         </div>
 
-        {/* Fifth Card: Dark Navy Production Metrics Strip */}
+        {/* Fifth Band: Dark Navy Production Metrics Strip */}
         <motion.div
           initial={{ opacity: 0, y: 14 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-40px' }}
           transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-          className="relative mt-5 sm:mt-6 rounded-3xl bg-gradient-to-br from-[#0D1B2E] via-[#12243B] to-[#091422] border border-white/10 shadow-[0_18px_46px_rgba(9,20,34,0.24)] overflow-hidden p-6 sm:p-8"
+          className="relative w-full bg-gradient-to-br from-[#0D1B2E] via-[#12243B] to-[#091422] border-b border-white/10 overflow-hidden px-4 sm:px-6 lg:px-8 xl:px-10 py-7 sm:py-9"
         >
           <div
             aria-hidden="true"
@@ -748,8 +738,8 @@ export function AboutSection({
           </div>
         </motion.div>
 
-        {/* Sixth Card: INDUSTRIES SERVED & ACHIEVEMENTS */}
-        <div className="relative mt-5 sm:mt-6 rounded-3xl bg-gradient-to-br from-[#FFFFFF] via-[#F9FBFE] to-[#EFF5FC] border border-slate-200/80 shadow-[0_14px_42px_rgba(15,23,42,0.06)] overflow-hidden p-5 sm:p-6 lg:p-8">
+        {/* Sixth Band: INDUSTRIES SERVED & ACHIEVEMENTS */}
+        <div className="relative w-full bg-gradient-to-br from-[#FFFFFF] via-[#F9FBFE] to-[#EFF5FC] border-b border-slate-200/70 overflow-hidden px-4 sm:px-6 lg:px-8 xl:px-10 py-7 sm:py-9">
           <div
             aria-hidden="true"
             className="pointer-events-none absolute -left-20 -bottom-20 w-64 h-64 rounded-full bg-[#DCE9F8]/50 blur-3xl"
@@ -844,7 +834,6 @@ export function AboutSection({
         </div>
           </>
         )}
-      </div>
     </section>
   );
 }

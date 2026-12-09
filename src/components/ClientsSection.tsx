@@ -26,10 +26,8 @@ export function ClientsSection() {
     <section
       id="clients"
       aria-label="Our Clients"
-      className="py-5 sm:py-6 bg-white border-b border-slate-100"
+      className="relative w-full bg-gradient-to-br from-[#FFFFFF] via-[#F9FBFE] to-[#EFF5FC] border-b border-slate-200/70 overflow-hidden py-7 sm:py-9"
     >
-      <div className="w-full px-4 sm:px-6 lg:px-8 xl:px-10">
-        <div className="relative rounded-3xl bg-gradient-to-br from-[#FFFFFF] via-[#F9FBFE] to-[#EFF5FC] border border-slate-200/80 shadow-[0_14px_42px_rgba(15,23,42,0.06)] overflow-hidden p-5 sm:p-7 lg:p-8">
           {/* Subtle decorative glows */}
           <div
             aria-hidden="true"
@@ -40,7 +38,7 @@ export function ClientsSection() {
             className="pointer-events-none absolute -left-16 -bottom-16 w-64 h-64 rounded-full bg-[#FFEAD8]/40 blur-3xl"
           />
 
-          <div className="relative z-10">
+          <div className="relative z-10 w-full px-4 sm:px-6 lg:px-8 xl:px-10">
             {/* Section Header */}
             <div className="mb-5 sm:mb-6">
               <div className="inline-flex items-center gap-2 mb-1">
@@ -94,8 +92,6 @@ export function ClientsSection() {
               ))}
             </div>
           </div>
-        </div>
-      </div>
     </section>
   );
 }

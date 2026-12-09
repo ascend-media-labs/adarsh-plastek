@@ -65,10 +65,9 @@ export function ProductsSection({
   }, [externalSelectedId, onClearExternalSelected]);
 
   return (
-      <section id="products" className="py-5 sm:py-6 bg-white border-b border-slate-100">
-        <div className="w-full px-4 sm:px-6 lg:px-8 xl:px-10">
-              {/* Dark-Navy Products Showcase Card (Matching Home Page Theme) */}
-              <div className="relative rounded-3xl bg-gradient-to-br from-[#0D1B2E] via-[#12243B] to-[#091422] border border-white/10 shadow-[0_22px_60px_rgba(9,20,34,0.32)] overflow-hidden p-5 sm:p-7 lg:p-8">
+      <section id="products" className="w-full bg-white">
+        {/* Dark-Navy Products Showcase Band (Full-Width) */}
+        <div className="relative w-full bg-gradient-to-br from-[#0D1B2E] via-[#12243B] to-[#091422] border-b border-white/10 overflow-hidden px-4 sm:px-6 lg:px-8 xl:px-10 py-7 sm:py-9">
                 {/* Subtle Architectural Grid Texture */}
                 <div
                   aria-hidden="true"
@@ -202,13 +201,13 @@ export function ProductsSection({
                       </div>
                     </div>
 
-        {/* MATERIAL GUIDE — Choosing the right plastic */ }
+        {/* MATERIAL GUIDE — Choosing the right plastic (Full-Width) */ }
                   <motion.div
                     initial={{ opacity: 0, y: 12 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true, margin: '-40px' }}
                     transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-                    className="relative mt-6 sm:mt-8 rounded-3xl bg-gradient-to-br from-[#FFFFFF] via-[#F9FBFE] to-[#EFF5FC] border border-slate-200/80 shadow-[0_14px_42px_rgba(15,23,42,0.06)] overflow-hidden p-5 sm:p-6 lg:p-8"
+                    className="relative w-full bg-gradient-to-br from-[#FFFFFF] via-[#F9FBFE] to-[#EFF5FC] border-b border-slate-200/70 overflow-hidden px-4 sm:px-6 lg:px-8 xl:px-10 py-7 sm:py-9"
                   >
                     <div
                       aria-hidden="true"
@@ -267,7 +266,6 @@ export function ProductsSection({
                       </table>
                     </div>
                   </motion.div>
-      </div>
 
               {/* Product Category Detail Modal */}
               {selectedProduct && (

@@ -63,10 +63,8 @@ export function FeaturedProductsSection({
   return (
     <section
       aria-label="Featured products"
-      className="py-6 sm:py-8 bg-white border-b border-slate-100"
+      className="relative w-full bg-gradient-to-br from-[#0D1B2E] via-[#12243B] to-[#091422] border-b border-white/10 overflow-hidden py-7 sm:py-9"
     >
-      <div className="w-full px-4 sm:px-6 lg:px-8 xl:px-10">
-        <div className="relative rounded-3xl bg-gradient-to-br from-[#0D1B2E] via-[#12243B] to-[#091422] border border-white/10 shadow-[0_22px_60px_rgba(9,20,34,0.32)] overflow-hidden p-5 sm:p-7 lg:p-8">
           {/* Subtle Architectural Grid Texture */}
           <div
             aria-hidden="true"
@@ -102,7 +100,7 @@ export function FeaturedProductsSection({
             className="pointer-events-none absolute left-1/3 -top-24 w-72 h-72 rounded-full bg-[#38BDF8]/10 blur-[90px]"
           />
 
-          <div className="relative z-10 flex flex-col gap-6">
+          <div className="relative z-10 w-full px-4 sm:px-6 lg:px-8 xl:px-10 flex flex-col gap-6">
             {/* Top Single-Row Header: Text Left + View All CTA Right */}
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-1">
               <div className="min-w-0">
@@ -191,8 +189,6 @@ export function FeaturedProductsSection({
               })}
             </div>
           </div>
-        </div>
-      </div>
     </section>
   );
 }

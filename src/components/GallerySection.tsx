@@ -59,11 +59,7 @@ export function GallerySection({
   return (
     <section
       id="gallery"
-      className={
-        showExtended
-          ? 'bg-white border-b border-slate-100'
-          : 'py-5 sm:py-6 bg-white border-b border-slate-100'
-      }
+      className="w-full bg-white"
     >
       {showExtended && (
         <motion.div
@@ -149,13 +145,8 @@ export function GallerySection({
         </motion.div>
       )}
 
-      <div
-        className={`w-full px-4 sm:px-6 lg:px-8 xl:px-10 space-y-6 ${showExtended ? 'py-5 sm:py-6' : ''
-          }`}
-      >
-
-        {/* Main Gallery Card */}
-        <div className="relative rounded-3xl bg-gradient-to-br from-[#FFFFFF] via-[#F9FBFE] to-[#EFF5FC] border border-slate-200/80 shadow-[0_14px_42px_rgba(15,23,42,0.06)] overflow-hidden p-5 sm:p-7 lg:p-8">
+      {/* Full-Width Gallery Section */}
+      <div className="relative w-full bg-gradient-to-br from-[#FFFFFF] via-[#F9FBFE] to-[#EFF5FC] border-b border-slate-200/70 overflow-hidden px-4 sm:px-6 lg:px-8 xl:px-10 py-7 sm:py-9">
           <div
             aria-hidden="true"
             className="pointer-events-none absolute -right-20 -top-20 w-72 h-72 rounded-full bg-[#DCE9F8]/50 blur-3xl"
@@ -277,7 +268,6 @@ export function GallerySection({
             </FlipReveal>
           </div>
         </div>
-      </div>
 
       {/* Lightbox Modal */}
       {activeLightboxItem && lightboxIndex !== null && (

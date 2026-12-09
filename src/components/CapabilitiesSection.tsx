@@ -76,11 +76,7 @@ export function CapabilitiesSection({
   return (
     <section
       id="capabilities"
-      className={
-        showExtended
-          ? 'bg-white border-b border-slate-100'
-          : 'py-5 sm:py-6 bg-white border-b border-slate-100'
-      }
+      className="w-full bg-white"
     >
       {showExtended && (
         <motion.div
@@ -172,14 +168,8 @@ export function CapabilitiesSection({
         </motion.div>
       )}
 
-      <div
-        className={`w-full px-4 sm:px-6 lg:px-8 xl:px-10 space-y-6 ${
-          showExtended ? 'py-5 sm:py-6' : ''
-        }`}
-      >
-
-        {/* THE PROCESS — How injection moulding works */}
-        <div className="relative rounded-3xl bg-gradient-to-br from-[#FFFFFF] via-[#F9FBFE] to-[#EFF5FC] border border-slate-200/80 shadow-[0_14px_42px_rgba(15,23,42,0.06)] overflow-hidden p-5 sm:p-7 lg:p-8">
+      {/* THE PROCESS — How injection moulding works (Full-Width Band) */}
+      <div className="relative w-full bg-gradient-to-br from-[#FFFFFF] via-[#F9FBFE] to-[#EFF5FC] border-b border-slate-200/70 overflow-hidden px-4 sm:px-6 lg:px-8 xl:px-10 py-7 sm:py-9">
           <div
             aria-hidden="true"
             className="pointer-events-none absolute -left-20 -bottom-20 w-64 h-64 rounded-full bg-[#DCE9F8]/50 blur-3xl"
@@ -248,13 +238,13 @@ export function CapabilitiesSection({
           </div>
         </div>
 
-        {/* AT A GLANCE — What we can do */}
+        {/* AT A GLANCE — What we can do (Full-Width Dark Band) */}
         <motion.div
           initial={{ opacity: 0, y: 14 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-40px' }}
           transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-          className="relative rounded-3xl bg-gradient-to-br from-[#0D1B2E] via-[#12243B] to-[#091422] border border-white/10 shadow-[0_18px_46px_rgba(9,20,34,0.24)] overflow-hidden p-6 sm:p-8 lg:p-10"
+          className="relative w-full bg-gradient-to-br from-[#0D1B2E] via-[#12243B] to-[#091422] border-b border-white/10 overflow-hidden px-4 sm:px-6 lg:px-8 xl:px-10 py-7 sm:py-9"
         >
           <div
             aria-hidden="true"
@@ -288,8 +278,8 @@ export function CapabilitiesSection({
           </div>
         </motion.div>
 
-        {/* PRODUCTION WORKFLOW, MATERIAL PROCESSING & QUALITY INSPECTION */}
-        <div className="relative rounded-3xl bg-gradient-to-br from-[#FFFFFF] via-[#F9FBFE] to-[#EFF5FC] border border-slate-200/80 shadow-[0_14px_42px_rgba(15,23,42,0.06)] overflow-hidden p-5 sm:p-7 lg:p-8">
+        {/* PRODUCTION WORKFLOW, MATERIAL PROCESSING & QUALITY INSPECTION (Full-Width Band) */}
+        <div className="relative w-full bg-gradient-to-br from-[#FFFFFF] via-[#F9FBFE] to-[#EFF5FC] border-b border-slate-200/70 overflow-hidden px-4 sm:px-6 lg:px-8 xl:px-10 py-7 sm:py-9">
           <div
             aria-hidden="true"
             className="pointer-events-none absolute -left-20 -bottom-20 w-64 h-64 rounded-full bg-[#DCE9F8]/50 blur-3xl"
@@ -410,7 +400,6 @@ export function CapabilitiesSection({
             </motion.div>
           </div>
         </div>
-      </div>
     </section>
   );
 }
