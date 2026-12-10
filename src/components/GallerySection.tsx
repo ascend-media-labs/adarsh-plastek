@@ -81,7 +81,7 @@ export function GallerySection({
           {/* Ambient Warm Glow */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute right-10 top-1/2 -translate-y-1/2 w-64 h-64 rounded-full bg-[#FF6200]/14 blur-[90px]"
+            className="pointer-events-none absolute right-10 top-1/2 -translate-y-1/2 w-64 h-64 rounded-full bg-[#CF2514]/14 blur-[90px]"
           />
 
           <div className="relative z-10 w-full px-4 sm:px-6 lg:px-8 xl:px-10 py-8 sm:py-10 lg:py-12 flex flex-col md:flex-row md:items-center justify-between gap-6">
@@ -94,12 +94,12 @@ export function GallerySection({
                   <button
                     type="button"
                     onClick={onBackHome}
-                    className="hover:text-white transition-colors focus-visible:outline-2 focus-visible:outline-[#FF6200] rounded-xs"
+                    className="hover:text-white transition-colors focus-visible:outline-2 focus-visible:outline-[#CF2514] rounded-xs"
                   >
                     Home
                   </button>
                   <span aria-hidden="true">/</span>
-                  <span className="text-[#FF8A3D] font-semibold">Gallery</span>
+                  <span className="text-[#E64838] font-semibold">Gallery</span>
                 </nav>
 
                 {onBackHome && (
@@ -155,13 +155,13 @@ export function GallerySection({
             {!showExtended && (
               <div className="mb-4">
                 <div className="inline-flex items-center gap-2 mb-1">
-                  <span className="w-6 h-1 rounded-full bg-[#FF6200]" />
-                  <p className="text-xs font-bold tracking-[0.14em] uppercase text-[#C8530A]">
+                  <span className="w-6 h-1 rounded-full bg-[#CF2514]" />
+                  <p className="text-xs font-bold tracking-[0.14em] uppercase text-[#CF2514]">
                     Facility &amp; Operations Gallery
                   </p>
                 </div>
                 <h2 className="font-display text-2xl sm:text-[28px] font-bold tracking-tight text-[#0F223A]">
-                  Inside Our <span className="text-[#FF6200]">Manufacturing Environment</span>
+                  Inside Our <span className="text-[#CF2514]">Manufacturing Environment</span>
                 </h2>
               </div>
             )}
@@ -184,9 +184,9 @@ export function GallerySection({
                       setActiveCategory(category);
                       setLightboxIndex(null);
                     }}
-                    className={`relative z-10 px-4 py-1.5 text-xs sm:text-[13px] font-semibold rounded-full transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-[#FF6200] ${isActive
+                    className={`relative z-10 px-4 py-1.5 text-xs sm:text-[13px] font-semibold rounded-full transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-[#CF2514] ${isActive
                       ? 'text-white'
-                      : 'bg-[#FFF0E5] text-[#C8530A] hover:bg-[#FFE0C7]'
+                      : 'bg-[#FFF0E5] text-[#CF2514] hover:bg-[#FFE0C7]'
                       }`}
                   >
                     {isActive && (
@@ -234,7 +234,7 @@ export function GallerySection({
                 type="button"
                 onClick={() => setLightboxIndex(null)}
                 aria-label="Close gallery viewer"
-                className="absolute top-3 right-3 w-9 h-9 rounded-full bg-[#0B1726]/85 border border-white/20 text-white hover:bg-[#FF6200] hover:border-[#FF6200] inline-flex items-center justify-center transition-colors z-10"
+                className="absolute top-3 right-3 w-9 h-9 rounded-full bg-[#0B1726]/85 border border-white/20 text-white hover:bg-[#CF2514] hover:border-[#CF2514] inline-flex items-center justify-center transition-colors z-10"
               >
                 <X className="w-4.5 h-4.5" aria-hidden="true" />
               </button>
@@ -243,7 +243,7 @@ export function GallerySection({
                 type="button"
                 onClick={handlePrev}
                 aria-label="Previous image"
-                className="absolute left-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-[#0B1726]/85 border border-white/20 text-white hover:bg-[#FF6200] hover:border-[#FF6200] inline-flex items-center justify-center transition-colors z-10"
+                className="absolute left-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-[#0B1726]/85 border border-white/20 text-white hover:bg-[#CF2514] hover:border-[#CF2514] inline-flex items-center justify-center transition-colors z-10"
               >
                 <ChevronLeft className="w-5 h-5" aria-hidden="true" />
               </button>
@@ -252,7 +252,7 @@ export function GallerySection({
                 type="button"
                 onClick={handleNext}
                 aria-label="Next image"
-                className="absolute right-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-[#0B1726]/85 border border-white/20 text-white hover:bg-[#FF6200] hover:border-[#FF6200] inline-flex items-center justify-center transition-colors z-10"
+                className="absolute right-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-[#0B1726]/85 border border-white/20 text-white hover:bg-[#CF2514] hover:border-[#CF2514] inline-flex items-center justify-center transition-colors z-10"
               >
                 <ChevronRight className="w-5 h-5" aria-hidden="true" />
               </button>
@@ -260,7 +260,7 @@ export function GallerySection({
 
             <div className="shrink-0 px-5 py-3.5 sm:px-6 sm:py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2 bg-[#0F223A] border-t border-white/10 text-white">
               <div>
-                <p className="text-xs font-medium text-[#FF8A3D]">
+                <p className="text-xs font-medium text-[#E64838]">
                   {activeLightboxItem.category}
                 </p>
                 <h3 className="font-display text-base sm:text-lg font-bold mt-0.5">

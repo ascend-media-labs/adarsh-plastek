@@ -96,7 +96,7 @@ export function ProductsSection({
               {/* Ambient Glows */}
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute -right-16 -bottom-20 w-80 h-80 rounded-full bg-[#FF6200]/14 blur-[100px]"
+                className="pointer-events-none absolute -right-16 -bottom-20 w-80 h-80 rounded-full bg-[#CF2514]/14 blur-[100px]"
               />
               <div
                 aria-hidden="true"
@@ -108,11 +108,11 @@ export function ProductsSection({
                               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-1">
                                 <div className="min-w-0">
                                   <div className="inline-flex items-center gap-2.5 mb-1.5">
-                                    <span className="w-2 h-2 rounded-full bg-[#FF6200]" />
-                                    <p className="text-xs font-semibold tracking-[0.16em] uppercase text-[#FF8A3D]">
+                                    <span className="w-2 h-2 rounded-full bg-[#CF2514]" />
+                                    <p className="text-xs font-semibold tracking-[0.16em] uppercase text-[#E64838]">
                                       Product Portfolio
                                     </p>
-                                    <span className="w-10 h-[2px] rounded-full bg-gradient-to-r from-[#FF6200] to-transparent" />
+                                    <span className="w-10 h-[2px] rounded-full bg-gradient-to-r from-[#CF2514] to-transparent" />
                                   </div>
 
                 <h2 className="font-display text-2xl sm:text-[28px] font-bold tracking-tight text-white leading-tight">
@@ -127,7 +127,7 @@ export function ProductsSection({
                                     <button
                                       type="button"
                                       onClick={onBackHome}
-                                      className="inline-flex items-center gap-1.5 px-4 py-2 text-xs sm:text-sm font-semibold text-white bg-white/[0.08] hover:bg-[#FF6200] border border-white/20 hover:border-[#FF6200] rounded-full transition-colors whitespace-nowrap shrink-0 w-fit focus-visible:outline-2 focus-visible:outline-white"
+                                      className="inline-flex items-center gap-1.5 px-4 py-2 text-xs sm:text-sm font-semibold text-white bg-white/[0.08] hover:bg-[#CF2514] border border-white/20 hover:border-[#CF2514] rounded-full transition-colors whitespace-nowrap shrink-0 w-fit focus-visible:outline-2 focus-visible:outline-white"
                                     >
                                       <ArrowLeft className="w-4 h-4" aria-hidden="true" />
                                       Back to Home
@@ -154,15 +154,15 @@ export function ProductsSection({
                                               aria-hidden="true"
                                               className="absolute inset-0 bg-gradient-to-t from-[#0B1726]/65 via-transparent to-transparent"
                                             />
-                                            <span className="absolute top-3 left-3 px-2.5 py-0.5 rounded-full bg-[#0B1726]/80 backdrop-blur-md border border-white/20 text-[10px] font-semibold tracking-wide text-[#FDBA8C]">
+                                            <span className="absolute top-3 left-3 px-2.5 py-0.5 rounded-full bg-[#0B1726]/80 backdrop-blur-md border border-white/20 text-[10px] font-semibold tracking-wide text-[#F59E95]">
                                               {product.categoryType}
                                             </span>
                                           </div>
 
                                           {/* Icon + Title + Description */}
                                           <div className="relative z-10 p-5 pb-4 flex items-start gap-3">
-                                            <div className="w-9 h-9 rounded-lg bg-[#FF6200]/12 border border-[#FF6200]/25 group-hover:bg-[#FF6200]/20 group-hover:border-[#FF6200]/55 flex items-center justify-center shrink-0 mt-0.5 transition-colors duration-200">
-                                              <Icon className="w-4.5 h-4.5 text-[#FF8A3D]" strokeWidth={1.8} aria-hidden="true" />
+                                            <div className="w-9 h-9 rounded-lg bg-[#CF2514]/12 border border-[#CF2514]/25 group-hover:bg-[#CF2514]/20 group-hover:border-[#CF2514]/55 flex items-center justify-center shrink-0 mt-0.5 transition-colors duration-200">
+                                              <Icon className="w-4.5 h-4.5 text-[#E64838]" strokeWidth={1.8} aria-hidden="true" />
                                             </div>
                                             <div className="min-w-0">
                                               <h3 className="font-display text-sm sm:text-[15px] font-bold text-white leading-snug mb-1 group-hover:text-[#FFE4D1] transition-colors duration-200">
@@ -180,7 +180,7 @@ export function ProductsSection({
                                           <button
                                             type="button"
                                             onClick={() => setSelectedProduct(product)}
-                                            className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#FF8A3D] hover:text-white transition-colors whitespace-nowrap focus-visible:outline-2 focus-visible:outline-[#FF6200]"
+                                            className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#E64838] hover:text-white transition-colors whitespace-nowrap focus-visible:outline-2 focus-visible:outline-[#CF2514]"
                                           >
                                             <span>Explore More</span>
                                             <ArrowRight className="w-3.5 h-3.5 transition-transform duration-150 group-hover:translate-x-0.5" aria-hidden="true" />
@@ -189,7 +189,7 @@ export function ProductsSection({
                                           <button
                                             type="button"
                                             onClick={() => onRequestQuote(product.title)}
-                                            className="px-3.5 py-1.5 rounded-full bg-[#FF6200] hover:bg-[#E55800] text-xs font-semibold text-white shadow-[0_4px_14px_rgba(255,98,0,0.35)] transition-all duration-200 whitespace-nowrap focus-visible:outline-2 focus-visible:outline-white"
+                                            className="px-3.5 py-1.5 rounded-full bg-[#CF2514] hover:bg-[#B01E10] text-xs font-semibold text-white shadow-[0_4px_14px_rgba(207, 37, 20,0.35)] transition-all duration-200 whitespace-nowrap focus-visible:outline-2 focus-visible:outline-white"
                                           >
                                             Quote
                                           </button>
@@ -220,13 +220,13 @@ export function ProductsSection({
 
                     <div className="relative z-10 mb-5">
                       <div className="inline-flex items-center gap-2 mb-1">
-                        <span className="w-6 h-1 rounded-full bg-[#FF6200]" />
-                        <p className="text-xs font-bold tracking-[0.14em] uppercase text-[#C8530A]">
+                        <span className="w-6 h-1 rounded-full bg-[#CF2514]" />
+                        <p className="text-xs font-bold tracking-[0.14em] uppercase text-[#CF2514]">
                           Material Guide
                         </p>
                       </div>
                       <h2 className="font-display text-xl sm:text-2xl xl:text-[26px] font-bold tracking-tight text-[#0F223A]">
-                        Choosing the <span className="text-[#FF6200]">right plastic</span>
+                        Choosing the <span className="text-[#CF2514]">right plastic</span>
                       </h2>
                     </div>
 
@@ -278,8 +278,8 @@ export function ProductsSection({
                   {/* Full-Width Top Bar */}
                   <div className="shrink-0 w-full bg-[#0D1B2E] text-white border-b border-white/10 px-4 sm:px-6 lg:px-10 py-2.5 flex items-center justify-between gap-4">
                     <div className="flex items-center gap-2.5 min-w-0">
-                      <span className="w-2 h-2 rounded-full bg-[#FF6200] shrink-0" />
-                      <span className="text-[11px] sm:text-xs font-bold tracking-[0.14em] uppercase text-[#FF8A3D] truncate">
+                      <span className="w-2 h-2 rounded-full bg-[#CF2514] shrink-0" />
+                      <span className="text-[11px] sm:text-xs font-bold tracking-[0.14em] uppercase text-[#E64838] truncate">
                         {selectedProduct.categoryType}
                       </span>
                     </div>
@@ -287,7 +287,7 @@ export function ProductsSection({
                       type="button"
                       onClick={() => setSelectedProduct(null)}
                       aria-label="Close product category details"
-                      className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 hover:bg-[#FF6200] border border-white/20 hover:border-[#FF6200] text-xs font-semibold text-white transition-colors shrink-0 focus-visible:outline-2 focus-visible:outline-white"
+                      className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 hover:bg-[#CF2514] border border-white/20 hover:border-[#CF2514] text-xs font-semibold text-white transition-colors shrink-0 focus-visible:outline-2 focus-visible:outline-white"
                     >
                       <X className="w-3.5 h-3.5" aria-hidden="true" />
                       <span>Close</span>
@@ -316,8 +316,8 @@ export function ProductsSection({
                     <div className="lg:col-span-6 flex-1 bg-gradient-to-br from-[#FFFFFF] via-[#F9FBFE] to-[#EFF5FC] p-4 sm:p-6 lg:px-10 lg:py-6 flex flex-col justify-between lg:justify-center lg:overflow-y-auto">
                       <div>
                         <div className="inline-flex items-center gap-2 mb-1">
-                          <span className="w-5 h-1 rounded-full bg-[#FF6200]" />
-                          <p className="text-[11px] sm:text-xs font-bold tracking-[0.14em] uppercase text-[#C8530A]">
+                          <span className="w-5 h-1 rounded-full bg-[#CF2514]" />
+                          <p className="text-[11px] sm:text-xs font-bold tracking-[0.14em] uppercase text-[#CF2514]">
                             {selectedProduct.categoryType}
                           </p>
                         </div>
@@ -367,7 +367,7 @@ export function ProductsSection({
                             setSelectedProduct(null);
                             onRequestQuote(title);
                           }}
-                          className="flex-1 sm:flex-initial px-4 sm:px-5 py-2.5 text-xs sm:text-sm font-semibold text-white bg-[#FF6200] hover:bg-[#E55800] rounded-full shadow-[0_6px_20px_rgba(255,98,0,0.3)] transition-colors text-center"
+                          className="flex-1 sm:flex-initial px-4 sm:px-5 py-2.5 text-xs sm:text-sm font-semibold text-white bg-[#CF2514] hover:bg-[#B01E10] rounded-full shadow-[0_6px_20px_rgba(207, 37, 20,0.3)] transition-colors text-center"
                         >
                           Get a Quote for This Category
                         </button>

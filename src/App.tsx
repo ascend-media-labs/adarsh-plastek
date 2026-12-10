@@ -196,7 +196,7 @@ export default function App() {
           <button
             type="button"
             onClick={() => navigateToSection('hero')}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs sm:text-sm font-semibold text-[#142331] bg-slate-100 hover:bg-[#142331] hover:text-white rounded-full transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-[#FF6200]"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs sm:text-sm font-semibold text-[#142331] bg-slate-100 hover:bg-[#142331] hover:text-white rounded-full transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-[#CF2514]"
           >
             <ArrowLeft className="w-4 h-4" aria-hidden="true" />
             Back to Home

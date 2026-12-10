@@ -251,7 +251,7 @@ export function ContactQuoteSection({
   };
 
   const inputBaseClass =
-    'w-full px-3 py-2 text-xs sm:text-sm bg-white border rounded-xl text-[#0F223A] placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#FF6200]/25 focus:border-[#FF6200] transition-colors';
+    'w-full px-3 py-2 text-xs sm:text-sm bg-white border rounded-xl text-[#0F223A] placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#CF2514]/25 focus:border-[#CF2514] transition-colors';
 
   return (
     <section
@@ -279,7 +279,7 @@ export function ContactQuoteSection({
           {/* Ambient Warm Glow */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute right-10 top-1/2 -translate-y-1/2 w-64 h-64 rounded-full bg-[#FF6200]/14 blur-[90px]"
+            className="pointer-events-none absolute right-10 top-1/2 -translate-y-1/2 w-64 h-64 rounded-full bg-[#CF2514]/14 blur-[90px]"
           />
 
           <div className="relative z-10 w-full px-4 sm:px-6 lg:px-8 xl:px-10 py-6 sm:py-7 lg:py-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
@@ -292,12 +292,12 @@ export function ContactQuoteSection({
                   <button
                     type="button"
                     onClick={onBackHome}
-                    className="hover:text-white transition-colors focus-visible:outline-2 focus-visible:outline-[#FF6200] rounded-xs"
+                    className="hover:text-white transition-colors focus-visible:outline-2 focus-visible:outline-[#CF2514] rounded-xs"
                   >
                     Home
                   </button>
                   <span aria-hidden="true">/</span>
-                  <span className="text-[#FF8A3D] font-semibold">Contact</span>
+                  <span className="text-[#E64838] font-semibold">Contact</span>
                 </nav>
 
                 {onBackHome && (
@@ -357,19 +357,19 @@ export function ContactQuoteSection({
             {/* Left Column: GET IN TOUCH — Talk to us directly */}
             <div className="lg:col-span-5">
               <div className="inline-flex items-center gap-2 mb-1">
-                <span className="w-6 h-1 rounded-full bg-[#FF6200]" />
-                <p className="text-xs font-bold tracking-[0.14em] uppercase text-[#C8530A]">
+                <span className="w-6 h-1 rounded-full bg-[#CF2514]" />
+                <p className="text-xs font-bold tracking-[0.14em] uppercase text-[#CF2514]">
                   Get in Touch
                 </p>
               </div>
               <h2 className="font-display text-xl sm:text-2xl font-bold tracking-tight text-[#0F223A] leading-tight mb-4">
-                Talk to us <span className="text-[#FF6200]">directly</span>
+                Talk to us <span className="text-[#CF2514]">directly</span>
               </h2>
 
               <div className="space-y-2.5">
                 <div className="flex items-start gap-3">
                   <div className="w-8 h-8 rounded-lg bg-[#FFF0E5] border border-[#FFE0C7] flex items-center justify-center shrink-0 mt-0.5">
-                    <MapPin className="w-4 h-4 text-[#FF6200]" aria-hidden="true" />
+                    <MapPin className="w-4 h-4 text-[#CF2514]" aria-hidden="true" />
                   </div>
                   <div className="min-w-0">
                     <p className="text-[11px] font-medium text-[#64748B]">
@@ -383,7 +383,7 @@ export function ContactQuoteSection({
 
                 <div className="flex items-start gap-3">
                   <div className="w-8 h-8 rounded-lg bg-[#FFF0E5] border border-[#FFE0C7] flex items-center justify-center shrink-0 mt-0.5">
-                    <Navigation className="w-4 h-4 text-[#FF6200]" aria-hidden="true" />
+                    <Navigation className="w-4 h-4 text-[#CF2514]" aria-hidden="true" />
                   </div>
                   <div className="min-w-0">
                     <p className="text-[11px] font-medium text-[#64748B]">
@@ -397,18 +397,18 @@ export function ContactQuoteSection({
 
                 <div className="flex items-start gap-3">
                   <div className="w-8 h-8 rounded-lg bg-[#FFF0E5] border border-[#FFE0C7] flex items-center justify-center shrink-0 mt-0.5">
-                    <Phone className="w-4 h-4 text-[#FF6200]" aria-hidden="true" />
+                    <Phone className="w-4 h-4 text-[#CF2514]" aria-hidden="true" />
                   </div>
                   <div className="min-w-0">
                     <p className="text-[11px] font-medium text-[#64748B]">
                       Phone
                     </p>
                     <p className="text-xs font-semibold text-[#0F223A] mt-0.5 tabular-nums">
-                      <a href={PRIMARY_PHONE_HREF} className="hover:text-[#FF6200] transition-colors">
+                      <a href={PRIMARY_PHONE_HREF} className="hover:text-[#CF2514] transition-colors">
                         94944 40571
                       </a>
                       {' · '}
-                      <a href="tel:+919676892363" className="hover:text-[#FF6200] transition-colors">
+                      <a href="tel:+919676892363" className="hover:text-[#CF2514] transition-colors">
                         96768 92363
                       </a>
                     </p>
@@ -417,7 +417,7 @@ export function ContactQuoteSection({
 
                 <div className="flex items-start gap-3">
                   <div className="w-8 h-8 rounded-lg bg-[#FFF0E5] border border-[#FFE0C7] flex items-center justify-center shrink-0 mt-0.5">
-                    <MessageCircle className="w-4 h-4 text-[#FF6200]" aria-hidden="true" />
+                    <MessageCircle className="w-4 h-4 text-[#CF2514]" aria-hidden="true" />
                   </div>
                   <div className="min-w-0">
                     <p className="text-[11px] font-medium text-[#64748B]">
@@ -431,7 +431,7 @@ export function ContactQuoteSection({
 
                 <div className="flex items-start gap-3">
                   <div className="w-8 h-8 rounded-lg bg-[#FFF0E5] border border-[#FFE0C7] flex items-center justify-center shrink-0 mt-0.5">
-                    <Mail className="w-4 h-4 text-[#FF6200]" aria-hidden="true" />
+                    <Mail className="w-4 h-4 text-[#CF2514]" aria-hidden="true" />
                   </div>
                   <div className="min-w-0">
                     <p className="text-[11px] font-medium text-[#64748B]">
@@ -439,7 +439,7 @@ export function ContactQuoteSection({
                     </p>
                     <a
                       href={`mailto:${CONTACT_EMAIL}`}
-                      className="text-xs font-semibold text-[#0F223A] hover:text-[#FF6200] transition-colors mt-0.5 inline-block break-all"
+                      className="text-xs font-semibold text-[#0F223A] hover:text-[#CF2514] transition-colors mt-0.5 inline-block break-all"
                     >
                       {CONTACT_EMAIL}
                     </a>
@@ -448,7 +448,7 @@ export function ContactQuoteSection({
 
                 <div className="flex items-start gap-3">
                   <div className="w-8 h-8 rounded-lg bg-[#FFF0E5] border border-[#FFE0C7] flex items-center justify-center shrink-0 mt-0.5">
-                    <Clock className="w-4 h-4 text-[#FF6200]" aria-hidden="true" />
+                    <Clock className="w-4 h-4 text-[#CF2514]" aria-hidden="true" />
                   </div>
                   <div className="min-w-0">
                     <p className="text-[11px] font-medium text-[#64748B]">
@@ -464,7 +464,7 @@ export function ContactQuoteSection({
               <div className="flex flex-wrap items-center gap-3 mt-4">
                 <a
                   href={PRIMARY_PHONE_HREF}
-                  className="inline-flex items-center justify-center gap-2 px-4 py-2 text-xs sm:text-sm font-semibold text-white bg-[#FF6200] hover:bg-[#E55800] rounded-xl shadow-[0_6px_18px_rgba(255,98,0,0.28)] transition-all duration-150"
+                  className="inline-flex items-center justify-center gap-2 px-4 py-2 text-xs sm:text-sm font-semibold text-white bg-[#CF2514] hover:bg-[#B01E10] rounded-xl shadow-[0_6px_18px_rgba(207, 37, 20,0.28)] transition-all duration-150"
                 >
                   <Phone className="w-4 h-4" aria-hidden="true" />
                   Call Now
@@ -687,11 +687,11 @@ export function ContactQuoteSection({
                     </label>
                     <label
                       htmlFor="contact-drawing"
-                      className={`w-full px-3 py-2 text-xs sm:text-sm bg-white border hover:border-[#FF6200] rounded-xl text-slate-500 cursor-pointer flex items-center justify-center gap-2 transition-colors truncate ${
+                      className={`w-full px-3 py-2 text-xs sm:text-sm bg-white border hover:border-[#CF2514] rounded-xl text-slate-500 cursor-pointer flex items-center justify-center gap-2 transition-colors truncate ${
                         errors.drawingFileName ? 'border-red-500' : 'border-slate-200'
                       }`}
                     >
-                      <Upload className="w-4 h-4 text-[#FF6200] shrink-0" aria-hidden="true" />
+                      <Upload className="w-4 h-4 text-[#CF2514] shrink-0" aria-hidden="true" />
                       <span className="truncate">
                         {form.drawingFileName || 'Upload PDF, JPG or PNG'}
                       </span>
@@ -732,7 +732,7 @@ export function ContactQuoteSection({
 
                 <button
                   type="submit"
-                  className="w-full py-2.5 px-5 inline-flex items-center justify-center gap-2 text-sm font-semibold text-white bg-[#FF6200] hover:bg-[#E55800] rounded-xl shadow-[0_6px_18px_rgba(255,98,0,0.28)] transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0F223A]"
+                  className="w-full py-2.5 px-5 inline-flex items-center justify-center gap-2 text-sm font-semibold text-white bg-[#CF2514] hover:bg-[#B01E10] rounded-xl shadow-[0_6px_18px_rgba(207, 37, 20,0.28)] transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0F223A]"
                 >
                   <Send className="w-4 h-4" aria-hidden="true" />
                   Send Enquiry

@@ -248,7 +248,7 @@ export function CapabilitiesSection({
           {/* Ambient Warm Glow */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute right-10 top-1/2 -translate-y-1/2 w-64 h-64 rounded-full bg-[#FF6200]/14 blur-[90px]"
+            className="pointer-events-none absolute right-10 top-1/2 -translate-y-1/2 w-64 h-64 rounded-full bg-[#CF2514]/14 blur-[90px]"
           />
 
           <div className="relative z-10 w-full px-4 sm:px-6 lg:px-8 xl:px-10 py-8 sm:py-10 lg:py-12 flex flex-col md:flex-row md:items-center justify-between gap-6">
@@ -261,12 +261,12 @@ export function CapabilitiesSection({
                   <button
                     type="button"
                     onClick={onBackHome}
-                    className="hover:text-white transition-colors focus-visible:outline-2 focus-visible:outline-[#FF6200] rounded-xs"
+                    className="hover:text-white transition-colors focus-visible:outline-2 focus-visible:outline-[#CF2514] rounded-xs"
                   >
                     Home
                   </button>
                   <span aria-hidden="true">/</span>
-                  <span className="text-[#FF8A3D] font-semibold">
+                  <span className="text-[#E64838] font-semibold">
                     Capabilities
                   </span>
                 </nav>
@@ -379,15 +379,15 @@ export function CapabilitiesSection({
               className="lg:col-span-4"
             >
               <div className="inline-flex items-center gap-3 mb-2">
-                <p className="text-xs font-bold tracking-[0.16em] uppercase text-[#D9570B]">
+                <p className="text-xs font-bold tracking-[0.16em] uppercase text-[#CF2514]">
                   The Process
                 </p>
-                <span className="w-10 h-[1.5px] bg-[#FF6200]/70 rounded-full" />
+                <span className="w-10 h-[1.5px] bg-[#CF2514]/70 rounded-full" />
               </div>
 
               <h2 className="font-display text-2xl sm:text-[30px] font-bold tracking-tight text-[#0F223A] leading-[1.12] mb-3.5">
                 How injection{' '}
-                <span className="text-[#FF6200]">moulding works</span>
+                <span className="text-[#CF2514]">moulding works</span>
               </h2>
 
               <p className="text-xs sm:text-[13px] text-[#475569] leading-relaxed">
@@ -477,7 +477,7 @@ export function CapabilitiesSection({
 
                       {/* Front Face Content */}
                       <div className="relative z-10 px-3.5 pt-2 pb-5 flex flex-col items-center flex-1">
-                        <span className="-mt-4 w-6 h-6 rounded-full bg-[#FF6200] text-white text-xs font-bold flex items-center justify-center shadow-[0_3px_8px_rgba(255,98,0,0.35)] ring-2 ring-[#FFF8F1] mb-2">
+                        <span className="-mt-4 w-6 h-6 rounded-full bg-[#CF2514] text-white text-xs font-bold flex items-center justify-center shadow-[0_3px_8px_rgba(207, 37, 20,0.35)] ring-2 ring-[#FFF8F1] mb-2">
                           {item.step}
                         </span>
                         <h3 className="font-display text-sm font-bold text-[#0F223A]">
@@ -491,7 +491,7 @@ export function CapabilitiesSection({
 
                     {idx < 3 && (
                       <ChevronRight
-                        className="hidden xl:block absolute -right-4.5 top-[58%] -translate-y-1/2 w-4 h-4 text-[#FF6200] z-10"
+                        className="hidden xl:block absolute -right-4.5 top-[58%] -translate-y-1/2 w-4 h-4 text-[#CF2514] z-10"
                         strokeWidth={2.5}
                         aria-hidden="true"
                       />
@@ -502,7 +502,7 @@ export function CapabilitiesSection({
 
               {/* Bottom Summary Pill */}
               <div className="mt-5 inline-flex items-center gap-2.5 px-5 py-2 rounded-full bg-white/85 border border-[#F3C5A2] shadow-xs">
-                <span className="w-5 h-5 rounded-full bg-[#FF6200] text-white flex items-center justify-center shrink-0">
+                <span className="w-5 h-5 rounded-full bg-[#CF2514] text-white flex items-center justify-center shrink-0">
                   <Check className="w-3 h-3" strokeWidth={3} aria-hidden="true" />
                 </span>
                 <span className="text-xs sm:text-[13px] font-medium text-[#0F223A]">
@@ -524,13 +524,13 @@ export function CapabilitiesSection({
       >
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -right-16 -bottom-16 w-72 h-72 rounded-full bg-[#FF6200]/14 blur-3xl"
+          className="pointer-events-none absolute -right-16 -bottom-16 w-72 h-72 rounded-full bg-[#CF2514]/14 blur-3xl"
         />
 
         <div className="relative z-10 mb-6 sm:mb-8">
           <div className="inline-flex items-center gap-2 mb-1.5">
-            <span className="w-6 h-1 rounded-full bg-[#FF6200]" />
-            <p className="text-xs font-bold tracking-[0.14em] uppercase text-[#FF8A3D]">
+            <span className="w-6 h-1 rounded-full bg-[#CF2514]" />
+            <p className="text-xs font-bold tracking-[0.14em] uppercase text-[#E64838]">
               At a Glance
             </p>
           </div>
@@ -542,7 +542,7 @@ export function CapabilitiesSection({
         <div className="relative z-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-7">
           {AT_A_GLANCE_METRICS.map((metric) => (
             <div key={`${metric.display}-${metric.description}`} className="flex flex-col">
-              <span className="w-full h-[2px] rounded-full bg-gradient-to-r from-[#FF6200] to-[#FF8A3D]/40 mb-4" />
+              <span className="w-full h-[2px] rounded-full bg-gradient-to-r from-[#CF2514] to-[#E64838]/40 mb-4" />
               <AnimatedMetricValue metric={metric} />
               <p className="text-xs sm:text-[13px] text-slate-300 leading-relaxed">
                 {metric.description}
@@ -574,14 +574,14 @@ export function CapabilitiesSection({
           >
             <div>
               <div className="inline-flex items-center gap-2 mb-1">
-                <span className="w-6 h-1 rounded-full bg-[#FF6200]" />
-                <p className="text-[11px] font-bold tracking-[0.14em] uppercase text-[#C8530A]">
+                <span className="w-6 h-1 rounded-full bg-[#CF2514]" />
+                <p className="text-[11px] font-bold tracking-[0.14em] uppercase text-[#CF2514]">
                   Production Workflow
                 </p>
               </div>
               <h2 className="font-display text-2xl sm:text-[26px] font-bold tracking-tight text-[#0F223A] leading-tight mb-3">
                 From your drawing{' '}
-                <span className="text-[#FF6200]">to your door</span>
+                <span className="text-[#CF2514]">to your door</span>
               </h2>
             </div>
 
@@ -596,7 +596,7 @@ export function CapabilitiesSection({
               >
                 <motion.div
                   style={{ scaleY: smoothWorkflowProgress }}
-                  className="w-full h-full origin-top rounded-full bg-gradient-to-b from-[#FF6200] via-[#FF8A3D] to-[#FF6200] shadow-[0_0_10px_rgba(255,98,0,0.45)]"
+                  className="w-full h-full origin-top rounded-full bg-gradient-to-b from-[#CF2514] via-[#E64838] to-[#CF2514] shadow-[0_0_10px_rgba(207, 37, 20,0.45)]"
                 />
               </div>
 
@@ -608,7 +608,7 @@ export function CapabilitiesSection({
                   rotate: objectRotate,
                   scale: objectScale,
                 }}
-                className="pointer-events-none absolute left-0 sm:left-0.5 z-20 -translate-y-1/2 w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-white/95 border border-[#FF6200]/50 shadow-[0_6px_18px_rgba(255,98,0,0.32)] flex items-center justify-center p-1"
+                className="pointer-events-none absolute left-0 sm:left-0.5 z-20 -translate-y-1/2 w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-white/95 border border-[#CF2514]/50 shadow-[0_6px_18px_rgba(207, 37, 20,0.32)] flex items-center justify-center p-1"
               >
                 <img
                   src="/src/assets/images/process_step4_eject.png"
@@ -628,9 +628,9 @@ export function CapabilitiesSection({
                     <span
                       className={`w-8 h-8 rounded-lg font-mono text-[11px] font-bold flex items-center justify-center shrink-0 mt-0.5 transition-all duration-300 ${
                         isCurrent
-                          ? 'bg-[#FF6200] text-white shadow-[0_4px_12px_rgba(255,98,0,0.35)] scale-105'
+                          ? 'bg-[#CF2514] text-white shadow-[0_4px_12px_rgba(207, 37, 20,0.35)] scale-105'
                           : isReached
-                            ? 'bg-[#0F223A] text-[#FF8A3D] ring-1 ring-[#FF6200]/45'
+                            ? 'bg-[#0F223A] text-[#E64838] ring-1 ring-[#CF2514]/45'
                             : 'bg-[#0F223A] text-white'
                       }`}
                     >
@@ -661,8 +661,8 @@ export function CapabilitiesSection({
             {/* Card A: MATERIAL PROCESSING */}
             <div className="bg-white rounded-2xl border border-slate-200/85 p-4 shadow-xs">
               <div className="inline-flex items-center gap-2 mb-1">
-                <span className="w-5 h-1 rounded-full bg-[#FF6200]" />
-                <p className="text-[11px] font-bold tracking-[0.14em] uppercase text-[#C8530A]">
+                <span className="w-5 h-1 rounded-full bg-[#CF2514]" />
+                <p className="text-[11px] font-bold tracking-[0.14em] uppercase text-[#CF2514]">
                   Material Processing
                 </p>
               </div>
@@ -677,8 +677,8 @@ export function CapabilitiesSection({
             {/* Card B: QUALITY INSPECTION */}
             <div className="bg-white rounded-2xl border border-slate-200/85 p-4 shadow-xs">
               <div className="inline-flex items-center gap-2 mb-1">
-                <span className="w-5 h-1 rounded-full bg-[#FF6200]" />
-                <p className="text-[11px] font-bold tracking-[0.14em] uppercase text-[#C8530A]">
+                <span className="w-5 h-1 rounded-full bg-[#CF2514]" />
+                <p className="text-[11px] font-bold tracking-[0.14em] uppercase text-[#CF2514]">
                   Quality Inspection
                 </p>
               </div>
@@ -688,7 +688,7 @@ export function CapabilitiesSection({
               <ul className="space-y-1.5">
                 {QUALITY_CHECKS.map((check) => (
                   <li key={check} className="flex items-start gap-2.5">
-                    <span className="w-4.5 h-4.5 rounded-full bg-[#FF6200] text-white flex items-center justify-center shrink-0 mt-0.5 shadow-xs">
+                    <span className="w-4.5 h-4.5 rounded-full bg-[#CF2514] text-white flex items-center justify-center shrink-0 mt-0.5 shadow-xs">
                       <Check className="w-2.5 h-2.5" strokeWidth={3} aria-hidden="true" />
                     </span>
                     <span className="text-xs font-medium text-[#1E293B] leading-snug">
@@ -712,7 +712,7 @@ export function CapabilitiesSection({
                 className="absolute inset-0 bg-gradient-to-t from-[#0B1726]/75 via-transparent to-transparent"
               />
               <span className="absolute bottom-3 left-3 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#0B1726]/80 backdrop-blur-md border border-white/15 text-xs font-medium text-white">
-                <Camera className="w-3.5 h-3.5 text-[#FF8A3D]" aria-hidden="true" />
+                <Camera className="w-3.5 h-3.5 text-[#E64838]" aria-hidden="true" />
                 <span>Inspection with a digital vernier</span>
               </span>
             </div>

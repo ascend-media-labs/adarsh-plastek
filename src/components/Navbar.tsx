@@ -92,7 +92,7 @@ export function Navbar({
               e.preventDefault();
               handleNavClick('hero');
             }}
-            className="focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FF6200] rounded-sm shrink-0"
+            className="focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#CF2514] rounded-sm shrink-0"
             aria-label="ADARSH PLASTEK Home"
           >
             <AdarshPlastekLogo variant="navbar" />
@@ -113,10 +113,10 @@ export function Navbar({
                     e.preventDefault();
                     handleNavClick(link.id);
                   }}
-                  className={`relative z-10 inline-flex items-center justify-center rounded-full text-sm transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF6200] ${
+                  className={`relative z-10 inline-flex items-center justify-center rounded-full text-sm transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#CF2514] ${
                     isActive
-                      ? 'text-[#FF6200] font-semibold px-5 py-2'
-                      : 'text-[#142331] hover:text-[#FF6200] font-medium px-3.5 py-2'
+                      ? 'text-[#CF2514] font-semibold px-5 py-2'
+                      : 'text-[#142331] hover:text-[#CF2514] font-medium px-3.5 py-2'
                   }`}
                 >
                   {isActive && (
@@ -140,7 +140,7 @@ export function Navbar({
                 e.preventDefault();
                 handleNavClick('contact');
               }}
-              className="hidden sm:inline-flex items-center justify-center gap-2 px-6 py-2.5 text-sm font-semibold text-white bg-[#FF6200] hover:bg-[#E55800] rounded-full shadow-[0_4px_14px_rgba(255,98,0,0.25)] transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#142331]"
+              className="hidden sm:inline-flex items-center justify-center gap-2 px-6 py-2.5 text-sm font-semibold text-white bg-[#CF2514] hover:bg-[#B01E10] rounded-full shadow-[0_4px_14px_rgba(207, 37, 20,0.25)] transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#142331]"
             >
               <span>Get a Quote</span>
               <ArrowRight className="w-4 h-4" aria-hidden="true" />
@@ -151,7 +151,7 @@ export function Navbar({
               onClick={() => setMobileMenuOpen((prev) => !prev)}
               aria-expanded={mobileMenuOpen}
               aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
-              className="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded-full text-[#142331] hover:bg-white/80 transition-colors focus-visible:outline-2 focus-visible:outline-[#FF6200]"
+              className="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded-full text-[#142331] hover:bg-white/80 transition-colors focus-visible:outline-2 focus-visible:outline-[#CF2514]"
             >
               {mobileMenuOpen ? (
                 <X className="w-6 h-6" aria-hidden="true" />
@@ -180,7 +180,7 @@ export function Navbar({
                   className={`w-full text-left px-4 py-3 text-base font-medium rounded-xl transition-colors ${
                     (item.id === 'hero' && (activeSection === 'hero' || activeSection === 'home')) ||
                     activeSection === item.id
-                      ? 'bg-orange-50 text-[#FF6200]'
+                      ? 'bg-orange-50 text-[#CF2514]'
                       : 'text-[#142331] hover:bg-slate-50'
                   }`}
                 >
@@ -191,7 +191,7 @@ export function Navbar({
                 <button
                   type="button"
                   onClick={() => handleNavClick('contact')}
-                  className="w-full py-3 px-4 inline-flex items-center justify-center gap-2 text-base font-semibold text-white bg-[#FF6200] hover:bg-[#E55800] rounded-full transition-colors"
+                  className="w-full py-3 px-4 inline-flex items-center justify-center gap-2 text-base font-semibold text-white bg-[#CF2514] hover:bg-[#B01E10] rounded-full transition-colors"
                 >
                   <span>Get a Quote</span>
                   <ArrowRight className="w-4 h-4" aria-hidden="true" />

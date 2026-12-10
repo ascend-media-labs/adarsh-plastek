@@ -168,7 +168,7 @@ export function HeroCarousel({ onNavigate }: HeroCarouselProps) {
             {/* Vibrant Orange Curved Ribbon */}
             <path
               d="M 0 0 L 784 0 C 734 225, 696 425, 608 600 L 0 600 Z"
-              fill="#FF6200"
+              fill="#CF2514"
             />
           </motion.g>
 
@@ -213,7 +213,7 @@ export function HeroCarousel({ onNavigate }: HeroCarouselProps) {
               cy="120"
               r="255"
               fill="none"
-              stroke="#FF6200"
+              stroke="#CF2514"
               strokeWidth="1"
               strokeOpacity="0.09"
             />
@@ -246,7 +246,7 @@ export function HeroCarousel({ onNavigate }: HeroCarouselProps) {
                   <span className="text-[11px] sm:text-xs font-semibold tracking-[0.18em] text-[#2A3F57] uppercase">
                     {COMPANY_INFO.tagline}
                   </span>
-                  <span className="hidden sm:inline-block w-10 h-[2px] bg-[#FF6200] rounded-full" />
+                  <span className="hidden sm:inline-block w-10 h-[2px] bg-[#CF2514] rounded-full" />
                 </motion.div>
 
                 {/* 2. Main Heading Line-by-Line Slide-Up */}
@@ -270,7 +270,7 @@ export function HeroCarousel({ onNavigate }: HeroCarouselProps) {
                         initial={{ opacity: 0, y: '100%' }}
                         animate={{ opacity: 1, y: '0%' }}
                         transition={{ duration: 0.45, delay: 0.28, ease: EASE_PREMIUM }}
-                        className="block text-[#FF6200]"
+                        className="block text-[#CF2514]"
                       >
                         {headlineSecond}
                       </motion.span>
@@ -301,7 +301,7 @@ export function HeroCarousel({ onNavigate }: HeroCarouselProps) {
                       e.preventDefault();
                       onNavigate('capabilities');
                     }}
-                    className="group inline-flex items-center gap-2.5 px-6 py-3 sm:px-7 sm:py-3.5 text-sm sm:text-base font-semibold text-white bg-[#FF6200] hover:bg-[#E55800] rounded-full shadow-[0_8px_22px_rgba(255,98,0,0.28)] transition-all duration-200 hover:-translate-y-0.5 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0F223A]"
+                    className="group inline-flex items-center gap-2.5 px-6 py-3 sm:px-7 sm:py-3.5 text-sm sm:text-base font-semibold text-white bg-[#CF2514] hover:bg-[#B01E10] rounded-full shadow-[0_8px_22px_rgba(207, 37, 20,0.28)] transition-all duration-200 hover:-translate-y-0.5 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0F223A]"
                   >
                     <span>Explore Our Capabilities</span>
                     <ArrowRight
@@ -316,7 +316,7 @@ export function HeroCarousel({ onNavigate }: HeroCarouselProps) {
                       e.preventDefault();
                       onNavigate('contact');
                     }}
-                    className="inline-flex items-center justify-center px-6 py-3 sm:px-7 sm:py-3.5 text-sm sm:text-base font-semibold text-[#0F223A] bg-white/80 hover:bg-white border border-slate-300/80 hover:border-[#0F223A]/40 rounded-full shadow-xs transition-all duration-200 hover:-translate-y-0.5 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF6200]"
+                    className="inline-flex items-center justify-center px-6 py-3 sm:px-7 sm:py-3.5 text-sm sm:text-base font-semibold text-[#0F223A] bg-white/80 hover:bg-white border border-slate-300/80 hover:border-[#CF2514]/70 hover:text-[#CF2514] rounded-full shadow-xs transition-all duration-200 hover:-translate-y-0.5 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#CF2514]"
                   >
                     Get a Quote
                   </a>
@@ -339,7 +339,7 @@ export function HeroCarousel({ onNavigate }: HeroCarouselProps) {
                   aria-selected={isActive}
                   aria-label={`View slide ${index + 1}: ${slide.captionLabel}`}
                   onClick={() => goToSlide(index)}
-                  className={`relative h-2 rounded-full overflow-hidden transition-all duration-300 focus-visible:outline-2 focus-visible:outline-[#FF6200] ${isActive ? 'w-10 bg-slate-300' : 'w-2.5 bg-slate-300/80 hover:bg-slate-400'
+                  className={`relative h-2 rounded-full overflow-hidden transition-all duration-300 focus-visible:outline-2 focus-visible:outline-[#CF2514] ${isActive ? 'w-10 bg-slate-300' : 'w-2.5 bg-slate-300/80 hover:bg-slate-400'
                     }`}
                 >
                   {isActive && (
@@ -351,7 +351,7 @@ export function HeroCarousel({ onNavigate }: HeroCarouselProps) {
                         duration: isPaused ? 0.3 : SLIDE_DURATION_MS / 1000,
                         ease: 'linear',
                       }}
-                      className="absolute inset-y-0 left-0 bg-[#FF6200] rounded-full"
+                      className="absolute inset-y-0 left-0 bg-[#CF2514] rounded-full"
                     />
                   )}
                 </button>
@@ -369,7 +369,7 @@ export function HeroCarousel({ onNavigate }: HeroCarouselProps) {
               onClick={() => setIsPaused((prev) => !prev)}
               aria-label={isPaused ? 'Resume slideshow' : 'Pause slideshow'}
               title={isPaused ? 'Resume slideshow' : 'Pause slideshow'}
-              className="w-8 h-8 inline-flex items-center justify-center rounded-full border border-slate-300/90 bg-white/80 text-[#0F223A] hover:bg-white transition-colors focus-visible:outline-2 focus-visible:outline-[#FF6200]"
+              className="w-8 h-8 inline-flex items-center justify-center rounded-full border border-slate-300/90 bg-white/80 text-[#0F223A] hover:bg-white transition-colors focus-visible:outline-2 focus-visible:outline-[#CF2514]"
             >
               {isPaused ? (
                 <Play className="w-3.5 h-3.5 fill-current" aria-hidden="true" />
@@ -381,7 +381,7 @@ export function HeroCarousel({ onNavigate }: HeroCarouselProps) {
               type="button"
               onClick={goToPrev}
               aria-label="Previous slide"
-              className="w-8 h-8 inline-flex items-center justify-center rounded-full border border-slate-300/90 bg-white/80 text-[#0F223A] hover:bg-[#FF6200] hover:border-[#FF6200] hover:text-white transition-colors focus-visible:outline-2 focus-visible:outline-[#FF6200]"
+              className="w-8 h-8 inline-flex items-center justify-center rounded-full border border-slate-300/90 bg-white/80 text-[#0F223A] hover:bg-[#CF2514] hover:border-[#CF2514] hover:text-white transition-colors focus-visible:outline-2 focus-visible:outline-[#CF2514]"
             >
               <ChevronLeft className="w-4 h-4" aria-hidden="true" />
             </button>
@@ -389,7 +389,7 @@ export function HeroCarousel({ onNavigate }: HeroCarouselProps) {
               type="button"
               onClick={goToNext}
               aria-label="Next slide"
-              className="w-8 h-8 inline-flex items-center justify-center rounded-full border border-slate-300/90 bg-white/80 text-[#0F223A] hover:bg-[#FF6200] hover:border-[#FF6200] hover:text-white transition-colors focus-visible:outline-2 focus-visible:outline-[#FF6200]"
+              className="w-8 h-8 inline-flex items-center justify-center rounded-full border border-slate-300/90 bg-white/80 text-[#0F223A] hover:bg-[#CF2514] hover:border-[#CF2514] hover:text-white transition-colors focus-visible:outline-2 focus-visible:outline-[#CF2514]"
             >
               <ChevronRight className="w-4 h-4" aria-hidden="true" />
             </button>

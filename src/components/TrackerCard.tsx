@@ -27,8 +27,8 @@ export function TrackerCard({
   const rotateX = useSpring(rotateXRaw, springConfig);
   const rotateY = useSpring(rotateYRaw, springConfig);
 
-  const borderSpotlight = useMotionTemplate`radial-gradient(280px circle at ${mouseX}px ${mouseY}px, rgba(255, 98, 0, 0.95), rgba(255, 160, 92, 0.45) 45%, transparent 75%)`;
-  const innerSpotlight = useMotionTemplate`radial-gradient(320px circle at ${mouseX}px ${mouseY}px, rgba(255, 98, 0, 0.18), transparent 70%)`;
+  const borderSpotlight = useMotionTemplate`radial-gradient(280px circle at ${mouseX}px ${mouseY}px, rgba(207, 37, 20, 0.95), rgba(255, 160, 92, 0.45) 45%, transparent 75%)`;
+  const innerSpotlight = useMotionTemplate`radial-gradient(320px circle at ${mouseX}px ${mouseY}px, rgba(207, 37, 20, 0.18), transparent 70%)`;
 
   const handleMouseMove = (e: React.MouseEvent<HTMLElement>) => {
     const el = cardRef.current;
@@ -72,12 +72,12 @@ export function TrackerCard({
           rotateY,
           transformStyle: 'preserve-3d',
         }}
-        className={`group relative h-full rounded-2xl p-[1.5px] bg-gradient-to-b from-white/20 via-white/10 to-[#FF6200]/25 transition-shadow duration-300 ${className}`}
+        className={`group relative h-full rounded-2xl p-[1.5px] bg-gradient-to-b from-white/20 via-white/10 to-[#CF2514]/25 transition-shadow duration-300 ${className}`}
       >
         {/* Outer Blurred Hover Aura */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -inset-[1px] rounded-2xl bg-gradient-to-r from-[#FF6200] via-[#FF9B57] to-[#FF6200] opacity-0 group-hover:opacity-55 blur-md transition-opacity duration-300"
+          className="pointer-events-none absolute -inset-[1px] rounded-2xl bg-gradient-to-r from-[#CF2514] via-[#FF9B57] to-[#CF2514] opacity-0 group-hover:opacity-55 blur-md transition-opacity duration-300"
         />
 
         {/* Cursor-Tracking Border Spotlight */}

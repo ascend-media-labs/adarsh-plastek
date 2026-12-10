@@ -13,7 +13,7 @@ export function WhatsAppFloat() {
         href={`tel:${COMPANY_INFO.contact.phoneHref}`}
         aria-label="Call ADARSH PLASTEK"
         title="Call ADARSH PLASTEK"
-        className="w-12 h-12 sm:w-13 sm:h-13 rounded-full bg-[#FF6200] hover:bg-[#E55800] text-white shadow-lg flex items-center justify-center transition-transform duration-150 hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#142331]"
+        className="w-12 h-12 sm:w-13 sm:h-13 rounded-full bg-[#CF2514] hover:bg-[#B01E10] text-white shadow-lg flex items-center justify-center transition-transform duration-150 hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#142331]"
       >
         <Phone className="w-5 h-5" aria-hidden="true" />
       </a>

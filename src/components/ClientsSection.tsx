@@ -26,7 +26,7 @@ const CLIENTS_LIST: ClientEntry[] = [
         {/* Precision Valve Emblem */}
         <g transform="translate(4, 6)">
           <rect x="0" y="0" width="52" height="52" rx="12" fill="#0F223A" />
-          <circle cx="26" cy="26" r="16" fill="none" stroke="#FF6200" strokeWidth="3" />
+          <circle cx="26" cy="26" r="16" fill="none" stroke="#CF2514" strokeWidth="3" />
           <circle cx="26" cy="26" r="5" fill="#FFFFFF" />
           <line x1="26" y1="10" x2="26" y2="21" stroke="#FFFFFF" strokeWidth="2.6" strokeLinecap="round" />
           <line x1="26" y1="31" x2="26" y2="42" stroke="#FFFFFF" strokeWidth="2.6" strokeLinecap="round" />
@@ -45,7 +45,7 @@ const CLIENTS_LIST: ClientEntry[] = [
         >
           TRANS VALVES
         </text>
-        <rect x="68" y="34" width="28" height="2.5" rx="1.25" fill="#FF6200" />
+        <rect x="68" y="34" width="28" height="2.5" rx="1.25" fill="#CF2514" />
         <text
           x="68"
           y="48"
@@ -81,7 +81,7 @@ const CLIENTS_LIST: ClientEntry[] = [
           />
           <path
             d="M26 19C26 19 31.5 24.5 31.5 29.2C31.5 32.4 29 35 26 35C23 35 20.5 32.4 20.5 29.2C20.5 24.5 26 19 26 19Z"
-            fill="#FF6200"
+            fill="#CF2514"
           />
           <rect x="17" y="42" width="18" height="3" rx="1.5" fill="#0F223A" />
         </g>
@@ -97,7 +97,7 @@ const CLIENTS_LIST: ClientEntry[] = [
         >
           KABSONS
         </text>
-        <rect x="68" y="34" width="32" height="2.5" rx="1.25" fill="#FF6200" />
+        <rect x="68" y="34" width="32" height="2.5" rx="1.25" fill="#CF2514" />
         <text
           x="68"
           y="48"
@@ -140,7 +140,7 @@ const CLIENTS_LIST: ClientEntry[] = [
           <path
             d="M14 27H38"
             fill="none"
-            stroke="#FF6200"
+            stroke="#CF2514"
             strokeWidth="3"
             strokeLinecap="round"
           />
@@ -164,7 +164,7 @@ const CLIENTS_LIST: ClientEntry[] = [
         >
           HEMAIR
         </text>
-        <rect x="68" y="34" width="30" height="2.5" rx="1.25" fill="#FF6200" />
+        <rect x="68" y="34" width="30" height="2.5" rx="1.25" fill="#CF2514" />
         <text
           x="68"
           y="48"
@@ -202,14 +202,14 @@ export function ClientsSection() {
         {/* Section Header */}
         <div className="mb-5 sm:mb-6">
           <div className="inline-flex items-center gap-2 mb-1">
-            <span className="w-6 h-1 rounded-full bg-[#FF6200]" />
-            <p className="text-xs font-bold tracking-[0.14em] uppercase text-[#C8530A]">
+            <span className="w-6 h-1 rounded-full bg-[#CF2514]" />
+            <p className="text-xs font-bold tracking-[0.14em] uppercase text-[#CF2514]">
               Our Clients
             </p>
           </div>
           <h2 className="font-display text-2xl sm:text-[28px] font-bold tracking-tight text-[#0F223A] leading-tight">
             Trusted by established{' '}
-            <span className="text-[#FF6200]">industrial manufacturers</span>
+            <span className="text-[#CF2514]">industrial manufacturers</span>
           </h2>
           <p className="text-xs sm:text-sm text-[#475569] mt-1">
             Regular polymer component supply partner for leading valve and gas equipment makers.
@@ -229,12 +229,12 @@ export function ClientsSection() {
                 delay: Math.min(index * 0.06, 0.2),
                 ease: [0.22, 1, 0.36, 1],
               }}
-              className="group relative bg-white rounded-2xl border border-slate-200/85 p-5 shadow-[0_8px_24px_rgba(15,23,42,0.05)] hover:shadow-[0_14px_34px_rgba(15,23,42,0.10)] hover:border-[#FF6200]/55 transition-all duration-200 flex flex-col justify-between"
+              className="group relative bg-white rounded-2xl border border-slate-200/85 p-5 shadow-[0_8px_24px_rgba(15,23,42,0.05)] hover:shadow-[0_14px_34px_rgba(15,23,42,0.10)] hover:border-[#CF2514]/55 transition-all duration-200 flex flex-col justify-between"
             >
               <div>
                 <div className="flex items-center justify-between gap-2 mb-3.5">
-                  <div className="w-12 h-1 rounded-full bg-gradient-to-r from-[#FF6200] to-[#FF8A3D] group-hover:w-20 transition-all duration-300" />
-                  <span className="text-[10px] font-bold uppercase tracking-wider text-[#C8530A] bg-[#FFF4EB] border border-[#FFE0C7] px-2.5 py-0.5 rounded-full">
+                  <div className="w-12 h-1 rounded-full bg-gradient-to-r from-[#CF2514] to-[#E64838] group-hover:w-20 transition-all duration-300" />
+                  <span className="text-[10px] font-bold uppercase tracking-wider text-[#CF2514] bg-[#FFF4EB] border border-[#FFE0C7] px-2.5 py-0.5 rounded-full">
                     {client.sector}
                   </span>
                 </div>
@@ -248,7 +248,7 @@ export function ClientsSection() {
               {/* Location Footer */}
               <div className="mt-3.5 pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
                 <div className="inline-flex items-center gap-1.5 text-xs sm:text-[13px] text-[#475569]">
-                  <MapPin className="w-3.5 h-3.5 text-[#FF6200] shrink-0" aria-hidden="true" />
+                  <MapPin className="w-3.5 h-3.5 text-[#CF2514] shrink-0" aria-hidden="true" />
                   <span>{client.location}</span>
                 </div>
                 <span className="text-[11px] font-semibold text-[#0F223A]/60">

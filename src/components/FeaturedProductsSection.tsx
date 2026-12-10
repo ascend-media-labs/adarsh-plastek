@@ -93,7 +93,7 @@ export function FeaturedProductsSection({
           {/* Ambient Glows */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute -right-16 -bottom-20 w-80 h-80 rounded-full bg-[#FF6200]/14 blur-[100px]"
+            className="pointer-events-none absolute -right-16 -bottom-20 w-80 h-80 rounded-full bg-[#CF2514]/14 blur-[100px]"
           />
           <div
             aria-hidden="true"
@@ -105,11 +105,11 @@ export function FeaturedProductsSection({
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-1">
               <div className="min-w-0">
                 <div className="inline-flex items-center gap-2.5 mb-1.5">
-                  <span className="w-2 h-2 rounded-full bg-[#FF6200]" />
-                  <p className="text-xs font-semibold tracking-[0.16em] uppercase text-[#FF8A3D]">
+                  <span className="w-2 h-2 rounded-full bg-[#CF2514]" />
+                  <p className="text-xs font-semibold tracking-[0.16em] uppercase text-[#E64838]">
                     Products
                   </p>
-                  <span className="w-10 h-[2px] rounded-full bg-gradient-to-r from-[#FF6200] to-transparent" />
+                  <span className="w-10 h-[2px] rounded-full bg-gradient-to-r from-[#CF2514] to-transparent" />
                 </div>
 
                 <div className="flex flex-col lg:flex-row lg:items-baseline lg:gap-4">
@@ -125,7 +125,7 @@ export function FeaturedProductsSection({
               <button
                 type="button"
                 onClick={onViewAll}
-                className="group inline-flex items-center justify-center gap-2 px-6 py-2.5 text-xs sm:text-sm font-semibold text-white bg-gradient-to-r from-[#FF6200] to-[#FF7A26] hover:from-[#E55800] hover:to-[#FF6200] rounded-full shadow-[0_6px_22px_rgba(255,98,0,0.38)] transition-all duration-200 hover:-translate-y-0.5 whitespace-nowrap shrink-0 w-fit focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                className="group inline-flex items-center justify-center gap-2 px-6 py-2.5 text-xs sm:text-sm font-semibold text-white bg-gradient-to-r from-[#CF2514] to-[#E03A29] hover:from-[#B01E10] hover:to-[#CF2514] rounded-full shadow-[0_6px_22px_rgba(207, 37, 20,0.38)] transition-all duration-200 hover:-translate-y-0.5 whitespace-nowrap shrink-0 w-fit focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
               >
                 <span>View all products</span>
                 <ArrowRight
@@ -153,7 +153,7 @@ export function FeaturedProductsSection({
                         aria-hidden="true"
                         className="absolute inset-0 bg-gradient-to-t from-[#0B1726]/65 via-transparent to-transparent"
                       />
-                      <span className="absolute top-3 left-3 px-2.5 py-0.5 rounded-full bg-[#0B1726]/80 backdrop-blur-md border border-white/20 text-[10px] font-semibold tracking-wide text-[#FDBA8C]">
+                      <span className="absolute top-3 left-3 px-2.5 py-0.5 rounded-full bg-[#0B1726]/80 backdrop-blur-md border border-white/20 text-[10px] font-semibold tracking-wide text-[#F59E95]">
                         {product.tag}
                       </span>
                     </div>
@@ -161,8 +161,8 @@ export function FeaturedProductsSection({
                     {/* Bottom Card Info + Circular Orange Action */}
                     <div className="relative z-10 p-5 sm:p-6 flex items-center justify-between gap-3 flex-1 min-h-[144px]">
                       <div className="flex items-start gap-3 min-w-0 flex-1">
-                        <div className="w-9 h-9 rounded-lg bg-[#FF6200]/12 border border-[#FF6200]/25 group-hover:bg-[#FF6200]/20 group-hover:border-[#FF6200]/55 flex items-center justify-center shrink-0 mt-0.5 transition-colors duration-200">
-                          <Icon className="w-4.5 h-4.5 text-[#FF8A3D]" strokeWidth={1.8} aria-hidden="true" />
+                        <div className="w-9 h-9 rounded-lg bg-[#CF2514]/12 border border-[#CF2514]/25 group-hover:bg-[#CF2514]/20 group-hover:border-[#CF2514]/55 flex items-center justify-center shrink-0 mt-0.5 transition-colors duration-200">
+                          <Icon className="w-4.5 h-4.5 text-[#E64838]" strokeWidth={1.8} aria-hidden="true" />
                         </div>
                         <div className="min-w-0">
                           <h3 className="font-display text-sm sm:text-[15px] font-bold text-white leading-snug mb-1 group-hover:text-[#FFE4D1] transition-colors duration-200">
@@ -179,7 +179,7 @@ export function FeaturedProductsSection({
                         onClick={() => onEnquire(product.title)}
                         aria-label={`Enquire about ${product.title}`}
                         title={`Enquire about ${product.title}`}
-                        className="w-9 h-9 rounded-full bg-[#FF6200] hover:bg-[#E55800] text-white flex items-center justify-center shrink-0 shadow-[0_4px_14px_rgba(255,98,0,0.4)] group-hover:shadow-[0_0_20px_rgba(255,98,0,0.65)] transition-all duration-200 group-hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                        className="w-9 h-9 rounded-full bg-[#CF2514] hover:bg-[#B01E10] text-white flex items-center justify-center shrink-0 shadow-[0_4px_14px_rgba(207, 37, 20,0.4)] group-hover:shadow-[0_0_20px_rgba(207, 37, 20,0.65)] transition-all duration-200 group-hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
                       >
                         <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden="true" />
                       </button>

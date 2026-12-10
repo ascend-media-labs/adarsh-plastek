@@ -41,7 +41,7 @@ function OrangeCheckBadge() {
   return (
     <span
       aria-hidden="true"
-      className="w-[18px] h-[18px] rounded-full bg-[#D9570B] text-white inline-flex items-center justify-center shrink-0 mt-0.5"
+      className="w-[18px] h-[18px] rounded-full bg-[#CF2514] text-white inline-flex items-center justify-center shrink-0 mt-0.5"
     >
       <Check className="w-3 h-3 stroke-[2.75]" />
     </span>
@@ -63,7 +63,7 @@ export function WhyChooseSection() {
             viewport={{ once: true, margin: '-40px' }}
             transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
           >
-            <p className="text-xs font-semibold tracking-[0.12em] uppercase text-[#D9570B] mb-1">
+            <p className="text-xs font-semibold tracking-[0.12em] uppercase text-[#CF2514] mb-1">
               Why Choose Us
             </p>
             <h2 className="font-display text-lg sm:text-xl xl:text-[25px] font-bold tracking-tight text-[#142331] leading-tight mb-3">
@@ -93,7 +93,7 @@ export function WhyChooseSection() {
             transition={{ duration: 0.4, delay: 0.06, ease: [0.16, 1, 0.3, 1] }}
           >
             <div className="bg-[#F4F3F0] border border-slate-200/80 rounded-xl p-5 sm:p-6">
-              <p className="text-xs font-semibold tracking-[0.12em] uppercase text-[#D9570B] mb-1">
+              <p className="text-xs font-semibold tracking-[0.12em] uppercase text-[#CF2514] mb-1">
                 Quality
               </p>
               <h3 className="font-display text-lg sm:text-xl xl:text-2xl font-bold tracking-tight text-[#142331] mb-3">

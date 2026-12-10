@@ -147,7 +147,7 @@ export function Footer({ onNavigate, onSelectProductCategory }: FooterProps) {
           {/* Quick Links */}
           <div className="lg:col-span-2">
             <div className="inline-flex items-center gap-2 mb-4">
-              <span className="w-[3px] h-4 rounded-full bg-[#FF6200]" />
+              <span className="w-[3px] h-4 rounded-full bg-[#CF2514]" />
               <h3 className="font-display text-sm font-bold text-white tracking-wide">
                 Quick Links
               </h3>
@@ -169,10 +169,10 @@ export function Footer({ onNavigate, onSelectProductCategory }: FooterProps) {
                       e.preventDefault();
                       onNavigate(link.id);
                     }}
-                    className="group hover:text-[#FF8A3D] transition-colors inline-flex items-center gap-1.5"
+                    className="group hover:text-[#E64838] transition-colors inline-flex items-center gap-1.5"
                   >
                     <ChevronRight
-                      className="w-3.5 h-3.5 text-[#FF6200] shrink-0 transition-transform duration-150 group-hover:translate-x-0.5"
+                      className="w-3.5 h-3.5 text-[#CF2514] shrink-0 transition-transform duration-150 group-hover:translate-x-0.5"
                       aria-hidden="true"
                     />
                     <span>{link.label}</span>
@@ -185,7 +185,7 @@ export function Footer({ onNavigate, onSelectProductCategory }: FooterProps) {
           {/* Products */}
           <div className="lg:col-span-3">
             <div className="inline-flex items-center gap-2 mb-4">
-              <span className="w-[3px] h-4 rounded-full bg-[#FF6200]" />
+              <span className="w-[3px] h-4 rounded-full bg-[#CF2514]" />
               <h3 className="font-display text-sm font-bold text-white tracking-wide">
                 Products
               </h3>
@@ -199,10 +199,10 @@ export function Footer({ onNavigate, onSelectProductCategory }: FooterProps) {
                       onNavigate('products');
                       onSelectProductCategory(category.id);
                     }}
-                    className="group text-left hover:text-[#FF8A3D] transition-colors inline-flex items-center gap-1.5"
+                    className="group text-left hover:text-[#E64838] transition-colors inline-flex items-center gap-1.5"
                   >
                     <ChevronRight
-                      className="w-3.5 h-3.5 text-[#FF6200] shrink-0 transition-transform duration-150 group-hover:translate-x-0.5"
+                      className="w-3.5 h-3.5 text-[#CF2514] shrink-0 transition-transform duration-150 group-hover:translate-x-0.5"
                       aria-hidden="true"
                     />
                     <span>{category.title}</span>
@@ -215,33 +215,33 @@ export function Footer({ onNavigate, onSelectProductCategory }: FooterProps) {
           {/* Works & Contact */}
           <div className="lg:col-span-3">
             <div className="inline-flex items-center gap-2 mb-4">
-              <span className="w-[3px] h-4 rounded-full bg-[#FF6200]" />
+              <span className="w-[3px] h-4 rounded-full bg-[#CF2514]" />
               <h3 className="font-display text-sm font-bold text-white tracking-wide">
                 Works &amp; Contact
               </h3>
             </div>
             <ul className="space-y-2.5 text-xs sm:text-[13px] text-slate-300">
               <li className="flex items-start gap-2.5">
-                <MapPin className="w-4 h-4 text-[#FF6200] shrink-0 mt-0.5" aria-hidden="true" />
+                <MapPin className="w-4 h-4 text-[#CF2514] shrink-0 mt-0.5" aria-hidden="true" />
                 <span className="leading-relaxed">
                   {COMPANY_INFO.contact.addressLine1} {COMPANY_INFO.contact.addressLine2}
                 </span>
               </li>
               <li className="flex items-center gap-2.5 tabular-nums">
-                <Phone className="w-4 h-4 text-[#FF6200] shrink-0" aria-hidden="true" />
+                <Phone className="w-4 h-4 text-[#CF2514] shrink-0" aria-hidden="true" />
                 <span>{COMPANY_INFO.contact.phoneDisplay}</span>
               </li>
               <li className="flex items-center gap-2.5">
-                <Mail className="w-4 h-4 text-[#FF6200] shrink-0" aria-hidden="true" />
+                <Mail className="w-4 h-4 text-[#CF2514] shrink-0" aria-hidden="true" />
                 <a
                   href={`mailto:${COMPANY_INFO.contact.email}`}
-                  className="hover:text-[#FF8A3D] transition-colors break-all"
+                  className="hover:text-[#E64838] transition-colors break-all"
                 >
                   {COMPANY_INFO.contact.email}
                 </a>
               </li>
               <li className="flex items-center gap-2.5">
-                <Clock className="w-4 h-4 text-[#FF6200] shrink-0" aria-hidden="true" />
+                <Clock className="w-4 h-4 text-[#CF2514] shrink-0" aria-hidden="true" />
                 <span>{COMPANY_INFO.contact.businessHours}</span>
               </li>
             </ul>
@@ -250,16 +250,16 @@ export function Footer({ onNavigate, onSelectProductCategory }: FooterProps) {
       </div>
 
       {/* Bottom Orange Divider + Copyright Bar */}
-      <div className="relative z-10 border-t border-[#FF6200]/75">
+      <div className="relative z-10 border-t border-[#CF2514]/75">
         <div className="w-full px-4 sm:px-6 lg:px-8 xl:px-10 py-3.5 pr-16 sm:pr-20 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs text-slate-400">
           <p className="tabular-nums">
             &copy; {currentYear}{' '}
-            <span className="text-[#FF6200] font-semibold">{COMPANY_INFO.name}.</span>{' '}
+            <span className="text-[#CF2514] font-semibold">{COMPANY_INFO.name}.</span>{' '}
             All rights reserved.
           </p>
 
           <div className="flex items-center gap-4">
-            <p className="text-[#FF6200] font-semibold tracking-wider text-[11px] sm:text-xs">
+            <p className="text-[#CF2514] font-semibold tracking-wider text-[11px] sm:text-xs">
               {COMPANY_INFO.tagline}
             </p>
             <button
@@ -267,7 +267,7 @@ export function Footer({ onNavigate, onSelectProductCategory }: FooterProps) {
               onClick={scrollToTop}
               aria-label="Scroll to top"
               title="Back to top"
-              className="w-7 h-7 rounded-md bg-white/[0.06] hover:bg-[#FF6200] border border-white/25 hover:border-[#FF6200] text-white inline-flex items-center justify-center transition-colors shrink-0"
+              className="w-7 h-7 rounded-md bg-white/[0.06] hover:bg-[#CF2514] border border-white/25 hover:border-[#CF2514] text-white inline-flex items-center justify-center transition-colors shrink-0"
             >
               <ArrowUp className="w-3.5 h-3.5" aria-hidden="true" />
             </button>

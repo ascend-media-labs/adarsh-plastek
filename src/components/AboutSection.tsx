@@ -145,7 +145,7 @@ export function AboutSection({
           {/* Ambient Warm Glow */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute right-10 top-1/2 -translate-y-1/2 w-64 h-64 rounded-full bg-[#FF6200]/14 blur-[90px]"
+            className="pointer-events-none absolute right-10 top-1/2 -translate-y-1/2 w-64 h-64 rounded-full bg-[#CF2514]/14 blur-[90px]"
           />
 
           <div className="relative z-10 w-full px-4 sm:px-6 lg:px-8 xl:px-10 py-8 sm:py-10 lg:py-12 flex flex-col md:flex-row md:items-center justify-between gap-6">
@@ -158,12 +158,12 @@ export function AboutSection({
                   <button
                     type="button"
                     onClick={onBackHome}
-                    className="hover:text-white transition-colors focus-visible:outline-2 focus-visible:outline-[#FF6200] rounded-xs"
+                    className="hover:text-white transition-colors focus-visible:outline-2 focus-visible:outline-[#CF2514] rounded-xs"
                   >
                     Home
                   </button>
                   <span aria-hidden="true">/</span>
-                  <span className="text-[#FF8A3D] font-semibold">About</span>
+                  <span className="text-[#E64838] font-semibold">About</span>
                 </nav>
 
                 {onBackHome && (
@@ -222,7 +222,7 @@ export function AboutSection({
           {/* Top-Left Section Header */}
           <div className="relative z-10 mb-4 sm:mb-5">
             <div className="inline-flex items-center gap-2 mb-1">
-              <span className="w-6 h-1 rounded-full bg-[#FF6200]" />
+              <span className="w-6 h-1 rounded-full bg-[#CF2514]" />
               <p className="text-xs font-bold tracking-wide uppercase text-[#0F223A]">
                 About Us
               </p>
@@ -230,7 +230,7 @@ export function AboutSection({
 
             <h2 className="font-display text-lg sm:text-xl xl:text-[24px] font-bold tracking-tight leading-tight text-[#0F223A]">
               A Hyderabad moulding unit{' '}
-              <span className="text-[#FF6200]">trusted by LPG equipment makers</span>
+              <span className="text-[#CF2514]">trusted by LPG equipment makers</span>
             </h2>
           </div>
 
@@ -247,7 +247,7 @@ export function AboutSection({
                 {/* Curved Orange & Navy Accent Backdrop */}
                 <div
                   aria-hidden="true"
-                  className="absolute inset-1 sm:inset-1.5 rounded-3xl border-2 border-[#FF6200]/75 -rotate-2 pointer-events-none"
+                  className="absolute inset-1 sm:inset-1.5 rounded-3xl border-2 border-[#CF2514]/75 -rotate-2 pointer-events-none"
                 />
                 <div
                   aria-hidden="true"
@@ -314,9 +314,9 @@ export function AboutSection({
                         role="tab"
                         aria-selected={isActive}
                         onClick={() => setActiveTabId(tab.id)}
-                        className={`relative z-10 px-2.5 py-1 text-[11px] font-medium rounded-full transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-[#FF6200] ${
+                        className={`relative z-10 px-2.5 py-1 text-[11px] font-medium rounded-full transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-[#CF2514] ${
                           isActive
-                            ? 'text-[#FF6200] font-semibold'
+                            ? 'text-[#CF2514] font-semibold'
                             : 'text-[#334155] hover:text-[#0F223A]'
                         }`}
                       >
@@ -363,7 +363,7 @@ export function AboutSection({
                 <button
                   type="button"
                   onClick={handleDiscoverMore}
-                  className="group inline-flex items-center gap-2 px-5 py-2 text-xs sm:text-sm font-semibold text-white bg-[#FF6200] hover:bg-[#E55800] rounded-full shadow-[0_6px_16px_rgba(255,98,0,0.26)] transition-all duration-200 hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0F223A]"
+                  className="group inline-flex items-center gap-2 px-5 py-2 text-xs sm:text-sm font-semibold text-white bg-[#CF2514] hover:bg-[#B01E10] rounded-full shadow-[0_6px_16px_rgba(207, 37, 20,0.26)] transition-all duration-200 hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0F223A]"
                 >
                   <span>More about us</span>
                   <ArrowRight
@@ -388,7 +388,7 @@ export function AboutSection({
                   return (
                     <div key={item.label} className="flex items-center gap-3">
                       <div className="w-9 h-9 rounded-full bg-white border border-slate-100 shadow-[0_4px_12px_rgba(15,23,42,0.08)] flex items-center justify-center shrink-0">
-                        <Icon className="w-4 h-4 text-[#FF6200]" aria-hidden="true" />
+                        <Icon className="w-4 h-4 text-[#CF2514]" aria-hidden="true" />
                       </div>
                       <div className="min-w-0">
                         <p className="text-[11px] font-medium text-[#64748B] leading-tight">
@@ -426,7 +426,7 @@ export function AboutSection({
           {/* Top-Left Section Header */}
           <div className="relative z-10 mb-4 sm:mb-5">
             <div className="inline-flex items-center gap-2 mb-1">
-              <span className="w-6 h-1 rounded-full bg-[#FF6200]" />
+              <span className="w-6 h-1 rounded-full bg-[#CF2514]" />
               <p className="text-xs font-bold tracking-wide uppercase text-[#0F223A]">
                 Who We Are
               </p>
@@ -434,7 +434,7 @@ export function AboutSection({
 
             <h2 className="font-display text-lg sm:text-xl xl:text-[24px] font-bold tracking-tight leading-tight text-[#0F223A]">
               A proprietor-run moulding{' '}
-              <span className="text-[#FF6200]">unit in Quthbullapur</span>
+              <span className="text-[#CF2514]">unit in Quthbullapur</span>
             </h2>
           </div>
 
@@ -459,7 +459,7 @@ export function AboutSection({
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5 pt-4 mt-4 border-t border-slate-200/80">
                 <div className="flex items-center gap-3">
                   <div className="w-9 h-9 rounded-full bg-white border border-slate-100 shadow-[0_4px_12px_rgba(15,23,42,0.08)] flex items-center justify-center shrink-0">
-                    <Building2 className="w-4 h-4 text-[#FF6200]" aria-hidden="true" />
+                    <Building2 className="w-4 h-4 text-[#CF2514]" aria-hidden="true" />
                   </div>
                   <div className="min-w-0">
                     <p className="text-[11px] font-medium text-[#64748B] leading-tight">
@@ -473,7 +473,7 @@ export function AboutSection({
 
                 <div className="flex items-center gap-3">
                   <div className="w-9 h-9 rounded-full bg-white border border-slate-100 shadow-[0_4px_12px_rgba(15,23,42,0.08)] flex items-center justify-center shrink-0">
-                    <UserCheck className="w-4 h-4 text-[#FF6200]" aria-hidden="true" />
+                    <UserCheck className="w-4 h-4 text-[#CF2514]" aria-hidden="true" />
                   </div>
                   <div className="min-w-0">
                     <p className="text-[11px] font-medium text-[#64748B] leading-tight">
@@ -487,7 +487,7 @@ export function AboutSection({
 
                 <div className="flex items-center gap-3">
                   <div className="w-9 h-9 rounded-full bg-white border border-slate-100 shadow-[0_4px_12px_rgba(15,23,42,0.08)] flex items-center justify-center shrink-0">
-                    <MapPin className="w-4 h-4 text-[#FF6200]" aria-hidden="true" />
+                    <MapPin className="w-4 h-4 text-[#CF2514]" aria-hidden="true" />
                   </div>
                   <div className="min-w-0">
                     <p className="text-[11px] font-medium text-[#64748B] leading-tight">
@@ -513,7 +513,7 @@ export function AboutSection({
                 {/* Curved Orange & Navy Accent Backdrop */}
                 <div
                   aria-hidden="true"
-                  className="absolute inset-1 sm:inset-1.5 rounded-3xl border-2 border-[#FF6200]/75 -rotate-2 pointer-events-none"
+                  className="absolute inset-1 sm:inset-1.5 rounded-3xl border-2 border-[#CF2514]/75 -rotate-2 pointer-events-none"
                 />
                 <div
                   aria-hidden="true"
@@ -577,13 +577,13 @@ export function AboutSection({
             />
             <div className="relative z-10 flex items-center justify-between gap-3 mb-4">
               <div className="inline-flex items-center gap-2">
-                <span className="w-6 h-1 rounded-full bg-[#FF6200]" />
-                <p className="text-xs font-bold tracking-[0.14em] uppercase text-[#C8530A]">
+                <span className="w-6 h-1 rounded-full bg-[#CF2514]" />
+                <p className="text-xs font-bold tracking-[0.14em] uppercase text-[#CF2514]">
                   Our Vision
                 </p>
               </div>
               <div className="w-10 h-10 rounded-xl bg-[#FFF0E5] border border-[#FFE0C7] flex items-center justify-center shrink-0">
-                <Compass className="w-5 h-5 text-[#FF6200]" aria-hidden="true" />
+                <Compass className="w-5 h-5 text-[#CF2514]" aria-hidden="true" />
               </div>
             </div>
             <p className="relative z-10 font-display text-lg sm:text-xl lg:text-[22px] font-bold tracking-tight text-[#0F223A] leading-snug">
@@ -601,17 +601,17 @@ export function AboutSection({
           >
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute -right-14 -bottom-14 w-52 h-52 rounded-full bg-[#FF6200]/16 blur-3xl"
+              className="pointer-events-none absolute -right-14 -bottom-14 w-52 h-52 rounded-full bg-[#CF2514]/16 blur-3xl"
             />
             <div className="relative z-10 flex items-center justify-between gap-3 mb-4">
               <div className="inline-flex items-center gap-2">
-                <span className="w-6 h-1 rounded-full bg-[#FF6200]" />
-                <p className="text-xs font-bold tracking-[0.14em] uppercase text-[#FF8A3D]">
+                <span className="w-6 h-1 rounded-full bg-[#CF2514]" />
+                <p className="text-xs font-bold tracking-[0.14em] uppercase text-[#E64838]">
                   Our Mission
                 </p>
               </div>
-              <div className="w-10 h-10 rounded-xl bg-[#FF6200]/15 border border-[#FF6200]/35 flex items-center justify-center shrink-0">
-                <Target className="w-5 h-5 text-[#FF8A3D]" aria-hidden="true" />
+              <div className="w-10 h-10 rounded-xl bg-[#CF2514]/15 border border-[#CF2514]/35 flex items-center justify-center shrink-0">
+                <Target className="w-5 h-5 text-[#E64838]" aria-hidden="true" />
               </div>
             </div>
             <p className="relative z-10 font-display text-lg sm:text-xl lg:text-[22px] font-bold tracking-tight text-white leading-snug">
@@ -629,14 +629,14 @@ export function AboutSection({
 
           <div className="relative z-10 mb-5">
             <div className="inline-flex items-center gap-2 mb-1">
-              <span className="w-6 h-1 rounded-full bg-[#FF6200]" />
-              <p className="text-xs font-bold tracking-[0.14em] uppercase text-[#C8530A]">
+              <span className="w-6 h-1 rounded-full bg-[#CF2514]" />
+              <p className="text-xs font-bold tracking-[0.14em] uppercase text-[#CF2514]">
                 Infrastructure
               </p>
             </div>
             <h2 className="font-display text-lg sm:text-xl xl:text-[24px] font-bold tracking-tight leading-tight text-[#0F223A]">
               Our works{' '}
-              <span className="text-[#FF6200]">and facilities</span>
+              <span className="text-[#CF2514]">and facilities</span>
             </h2>
           </div>
 
@@ -702,7 +702,7 @@ export function AboutSection({
                     className="absolute inset-0 bg-gradient-to-t from-[#0B1726]/70 via-transparent to-transparent"
                   />
                   <span className="absolute bottom-2.5 left-2.5 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#0B1726]/80 backdrop-blur-md border border-white/15 text-[11px] font-medium text-white">
-                    <Camera className="w-3 h-3 text-[#FF8A3D]" aria-hidden="true" />
+                    <Camera className="w-3 h-3 text-[#E64838]" aria-hidden="true" />
                     <span>{photo.label}</span>
                   </span>
                 </div>
@@ -721,12 +721,12 @@ export function AboutSection({
         >
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute -right-16 -bottom-16 w-64 h-64 rounded-full bg-[#FF6200]/14 blur-3xl"
+            className="pointer-events-none absolute -right-16 -bottom-16 w-64 h-64 rounded-full bg-[#CF2514]/14 blur-3xl"
           />
           <div className="relative z-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {CAPACITY_METRICS.map((metric) => (
               <div key={metric.value} className="flex flex-col">
-                <span className="w-full h-[2px] rounded-full bg-gradient-to-r from-[#FF6200] to-[#FF8A3D]/40 mb-4" />
+                <span className="w-full h-[2px] rounded-full bg-gradient-to-r from-[#CF2514] to-[#E64838]/40 mb-4" />
                 <p className="font-display text-2xl sm:text-[28px] font-bold tracking-tight text-white tabular-nums mb-1.5">
                   {metric.value}
                 </p>
@@ -759,19 +759,19 @@ export function AboutSection({
               className="lg:col-span-6"
             >
               <div className="inline-flex items-center gap-2 mb-1">
-                <span className="w-6 h-1 rounded-full bg-[#FF6200]" />
-                <p className="text-xs font-bold tracking-[0.14em] uppercase text-[#C8530A]">
+                <span className="w-6 h-1 rounded-full bg-[#CF2514]" />
+                <p className="text-xs font-bold tracking-[0.14em] uppercase text-[#CF2514]">
                   Industries Served
                 </p>
               </div>
               <h2 className="font-display text-lg sm:text-xl xl:text-[24px] font-bold tracking-tight leading-tight text-[#0F223A] mb-4">
-                Who we <span className="text-[#FF6200]">work for</span>
+                Who we <span className="text-[#CF2514]">work for</span>
               </h2>
 
               <ul className="space-y-3">
                 {INDUSTRIES_SERVED.map((item) => (
                   <li key={item} className="flex items-start gap-3">
-                    <span className="w-5 h-5 rounded-full bg-[#FF6200] text-white flex items-center justify-center shrink-0 mt-0.5 shadow-xs">
+                    <span className="w-5 h-5 rounded-full bg-[#CF2514] text-white flex items-center justify-center shrink-0 mt-0.5 shadow-xs">
                       <Check className="w-3 h-3" strokeWidth={3} aria-hidden="true" />
                     </span>
                     <span className="text-xs sm:text-sm font-medium text-[#1E293B] leading-relaxed">
@@ -791,13 +791,13 @@ export function AboutSection({
               className="lg:col-span-6"
             >
               <div className="inline-flex items-center gap-2 mb-1">
-                <span className="w-6 h-1 rounded-full bg-[#FF6200]" />
-                <p className="text-xs font-bold tracking-[0.14em] uppercase text-[#C8530A]">
+                <span className="w-6 h-1 rounded-full bg-[#CF2514]" />
+                <p className="text-xs font-bold tracking-[0.14em] uppercase text-[#CF2514]">
                   Achievements
                 </p>
               </div>
               <h2 className="font-display text-lg sm:text-xl xl:text-[24px] font-bold tracking-tight leading-tight text-[#0F223A] mb-4">
-                Track <span className="text-[#FF6200]">record</span>
+                Track <span className="text-[#CF2514]">record</span>
               </h2>
 
               <div className="overflow-hidden rounded-2xl bg-white/85 border border-slate-200/80">

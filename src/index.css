@@ -1,8 +1,8 @@
 @import "tailwindcss";
 
 @theme {
-  --color-brand-orange: #D9570B;
-  --color-brand-orange-hover: #BF4A07;
+  --color-brand-orange: #CF2514;
+  --color-brand-orange-hover: #B01E10;
   --color-brand-navy: #142331;
   --color-brand-navy-light: #1E3347;
   --font-display: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
@@ -37,6 +37,21 @@
 
 .tabular-nums {
   font-variant-numeric: tabular-nums;
+}
+
+/* Brand Hover Glow for Primary & Secondary Buttons */
+button[class*="bg-[#CF2514]"]:hover,
+a[class*="bg-[#CF2514]"]:hover,
+button[class*="from-[#CF2514]"]:hover,
+a[class*="from-[#CF2514]"]:hover {
+  box-shadow: 0 0 22px rgba(207, 37, 20, 0.58), 0 8px 24px rgba(207, 37, 20, 0.34);
+}
+
+button[class*="hover:border-[#CF2514]"]:hover,
+a[class*="hover:border-[#CF2514]"]:hover,
+button[class*="hover:bg-[#CF2514]"]:hover,
+a[class*="hover:bg-[#CF2514]"]:hover {
+  box-shadow: 0 0 18px rgba(207, 37, 20, 0.38), 0 6px 18px rgba(207, 37, 20, 0.18);
 }
 
 @keyframes halftoneScaleIn {

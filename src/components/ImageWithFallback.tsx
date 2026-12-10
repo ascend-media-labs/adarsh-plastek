@@ -25,7 +25,7 @@ export function ImageWithFallback({
         aria-label={alt}
         className={`flex flex-col items-center justify-center bg-slate-100 text-[#142331] p-6 text-center ${className}`}
       >
-        <Factory className="w-8 h-8 text-[#D9570B] mb-2" aria-hidden="true" />
+        <Factory className="w-8 h-8 text-[#CF2514] mb-2" aria-hidden="true" />
         <span className="text-sm font-semibold tracking-tight">
           {fallbackTitle || alt}
         </span>

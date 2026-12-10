@@ -64,7 +64,7 @@ export function MouldingOverviewSection() {
             <path
               d="M 110 210 C 175 110, 290 35, 470 0"
               fill="none"
-              stroke="#FF6200"
+              stroke="#CF2514"
               strokeWidth="2.5"
               strokeOpacity="0.45"
             />
@@ -76,8 +76,8 @@ export function MouldingOverviewSection() {
         {/* Section Header */}
         <div className="mb-5 sm:mb-6">
           <div className="inline-flex items-center gap-2 mb-1">
-            <span className="w-[3px] h-3.5 rounded-full bg-[#FF6200]" />
-            <p className="text-xs font-semibold tracking-[0.14em] uppercase text-[#C8530A]">
+            <span className="w-[3px] h-3.5 rounded-full bg-[#CF2514]" />
+            <p className="text-xs font-semibold tracking-[0.14em] uppercase text-[#CF2514]">
               Capabilities
             </p>
           </div>
@@ -104,14 +104,14 @@ export function MouldingOverviewSection() {
                   delay: Math.min(index * 0.05, 0.2),
                   ease: [0.22, 1, 0.36, 1],
                 }}
-                className="group bg-white rounded-2xl border border-slate-200/75 p-5 shadow-[0_8px_28px_rgba(15,23,42,0.06)] hover:shadow-[0_14px_36px_rgba(15,23,42,0.11)] hover:border-[#FF6200]/45 transition-all duration-300 flex items-start gap-4"
+                className="group bg-white rounded-2xl border border-slate-200/75 p-5 shadow-[0_8px_28px_rgba(15,23,42,0.06)] hover:shadow-[0_14px_36px_rgba(15,23,42,0.11)] hover:border-[#CF2514]/45 transition-all duration-300 flex items-start gap-4"
               >
                 <div className="w-12 h-12 rounded-xl bg-[#FFF0E5] border border-[#FFE0C7] group-hover:bg-[#FFE4D1] group-hover:scale-105 transition-all duration-300 flex items-center justify-center shrink-0">
                   <Icon className="w-6 h-6 text-[#1E293B]" strokeWidth={1.75} aria-hidden="true" />
                 </div>
 
                 <div className="min-w-0 flex-1">
-                  <span className="block font-mono text-xs font-bold text-[#FF6200] tabular-nums">
+                  <span className="block font-mono text-xs font-bold text-[#CF2514] tabular-nums">
                     {item.number}
                   </span>
                   <h3 className="font-display text-[15px] sm:text-base font-bold text-[#0F223A] mt-0.5 mb-1 leading-snug">
