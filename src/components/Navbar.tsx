@@ -75,7 +75,7 @@ export function Navbar({
           <svg
             viewBox="0 0 320 72"
             preserveAspectRatio="none"
-            className="hidden sm:block absolute right-0 top-0 h-full w-[240px] lg:w-[275px]"
+            className="hidden sm:block absolute right-0 top-0 h-full w-[195px] xl:w-[235px]"
           >
             <path
               d="M52 72 C 90 72, 92 0, 146 0 L 320 0 L 320 72 Z"
@@ -84,7 +84,7 @@ export function Navbar({
           </svg>
         </div>
 
-        <div className="relative z-10 px-4 sm:px-6 lg:px-7 h-16 lg:h-[68px] flex items-center justify-between gap-4">
+        <div className="relative z-10 px-4 sm:px-5 lg:px-6 h-16 lg:h-[68px] flex items-center justify-between gap-4 lg:gap-6">
           {/* Zone 1: Original Brand Mark */}
           <a
             href="#hero"
@@ -92,7 +92,7 @@ export function Navbar({
               e.preventDefault();
               handleNavClick('hero');
             }}
-            className="focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#CF2514] rounded-sm shrink-0"
+            className="inline-flex items-center h-10 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#CF2514] rounded-sm shrink-0"
             aria-label="ADARSH PLASTEK Home"
           >
             <AdarshPlastekLogo variant="navbar" />
@@ -101,7 +101,7 @@ export function Navbar({
           {/* Zone 2: Primary Desktop Navigation */}
           <nav
             aria-label="Primary Navigation"
-            className="hidden lg:flex items-center gap-1.5 xl:gap-3"
+            className="hidden lg:flex flex-1 items-center justify-evenly max-w-3xl mx-auto min-w-0"
           >
             {NAV_LINKS.map((link) => {
               const isActive = activeSection === link.id;
@@ -113,10 +113,10 @@ export function Navbar({
                     e.preventDefault();
                     handleNavClick(link.id);
                   }}
-                  className={`relative z-10 inline-flex items-center justify-center rounded-full text-sm transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#CF2514] ${
+                  className={`relative z-10 h-9 inline-flex items-center justify-center rounded-full text-[13px] xl:text-sm transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#CF2514] ${
                     isActive
-                      ? 'text-[#CF2514] font-semibold px-5 py-2'
-                      : 'text-[#142331] hover:text-[#CF2514] font-medium px-3.5 py-2'
+                      ? 'text-[#CF2514] font-semibold px-4'
+                      : 'text-[#142331] hover:text-[#CF2514] font-medium px-3'
                   }`}
                 >
                   {isActive && (
@@ -140,7 +140,7 @@ export function Navbar({
                 e.preventDefault();
                 handleNavClick('contact');
               }}
-              className="hidden sm:inline-flex items-center justify-center gap-2 px-6 py-2.5 text-sm font-semibold text-white bg-[#CF2514] hover:bg-[#B01E10] rounded-full shadow-[0_4px_14px_rgba(207, 37, 20,0.25)] transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#142331]"
+              className="hidden sm:inline-flex items-center justify-center gap-2 h-10 px-5 text-[13px] xl:text-sm font-semibold text-white bg-[#CF2514] hover:bg-[#B01E10] rounded-full shadow-[0_4px_14px_rgba(207,37,20,0.28)] transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#142331]"
             >
               <span>Get a Quote</span>
               <ArrowRight className="w-4 h-4" aria-hidden="true" />

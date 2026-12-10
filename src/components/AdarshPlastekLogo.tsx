@@ -29,7 +29,7 @@ export const AdarshPlastekLogo: React.FC<AdarshPlastekLogoProps> = ({
         className={
           isFooter
             ? 'h-24 sm:h-28 w-auto object-contain'
-            : 'h-9 sm:h-11 w-auto object-contain'
+            : 'h-10 sm:h-11 xl:h-12 w-auto object-contain'
         }
       />
     </div>
