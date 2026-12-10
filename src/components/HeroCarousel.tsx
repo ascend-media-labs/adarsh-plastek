@@ -55,20 +55,31 @@ export function HeroCarousel({ onNavigate }: HeroCarouselProps) {
       aria-label="ADARSH PLASTEK Manufacturing Showcase"
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
-      className="relative w-full h-[calc(100svh-5.375rem)] lg:h-[calc(100svh-5.625rem)] min-h-[440px] bg-[#EEF4FB] overflow-hidden"
+      className="relative w-full h-auto lg:h-[calc(100svh-5.625rem)] lg:min-h-[440px] bg-[#EEF4FB] overflow-hidden"
     >
-      {/* Right Side: Full-Bleed Animated Image Carousel */}
-      <div className="absolute inset-0 lg:left-[44%] overflow-hidden bg-[#0F223A]">
+      {/* Right Side: Full-Bleed Animated Image Carousel (Diagonal Wipe + Zoom) */}
+      <div className="absolute inset-0 lg:left-[38%] overflow-hidden bg-[#0F223A]">
         <AnimatePresence initial={false} custom={direction} mode="sync">
           <motion.div
             key={currentSlide.id}
             custom={direction}
-            initial={{ opacity: 0, scale: 1.07, x: direction * 24 }}
-            animate={{ opacity: 1, scale: 1.01, x: 0 }}
-            exit={{ opacity: 0, scale: 1, x: direction * -16 }}
+            initial={{
+              clipPath: 'polygon(100% 0%, 100% 0%, 72% 100%, 72% 100%)',
+              scale: 1.12,
+              opacity: 0.85,
+            }}
+            animate={{
+              clipPath: 'polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%)',
+              scale: 1.01,
+              opacity: 1,
+            }}
+            exit={{
+              opacity: 0,
+              transition: { duration: 0.45, ease: EASE_PREMIUM },
+            }}
             transition={{
-              opacity: { duration: 0.9, ease: EASE_PREMIUM },
-              x: { duration: 1, ease: EASE_PREMIUM },
+              clipPath: { duration: 0.85, ease: EASE_PREMIUM },
+              opacity: { duration: 0.6, ease: EASE_PREMIUM },
               scale: { duration: 6.2, ease: 'easeOut' },
             }}
             className="absolute inset-0"
@@ -142,17 +153,24 @@ export function HeroCarousel({ onNavigate }: HeroCarouselProps) {
             </clipPath>
           </defs>
 
-          {/* Dark Navy Outer Accent Curve */}
-          <path
-            d="M 0 0 L 792 0 C 742 225, 705 425, 618 600 L 0 600 Z"
-            fill="#142B47"
-          />
+          {/* Dark Navy + Vibrant Orange Curved Divider (Smooth Diagonal Reveal) */}
+          <motion.g
+            initial={{ clipPath: 'polygon(20% 0%, 100% 0%, 100% 0%, 0% 0%)', opacity: 0 }}
+            animate={{ clipPath: 'polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%)', opacity: 1 }}
+            transition={{ duration: 0.85, delay: 0.08, ease: EASE_PREMIUM }}
+          >
+            {/* Dark Navy Outer Accent Curve */}
+            <path
+              d="M 0 0 L 792 0 C 742 225, 705 425, 618 600 L 0 600 Z"
+              fill="#142B47"
+            />
 
-          {/* Vibrant Orange Curved Ribbon */}
-          <path
-            d="M 0 0 L 784 0 C 734 225, 696 425, 608 600 L 0 600 Z"
-            fill="#FF6200"
-          />
+            {/* Vibrant Orange Curved Ribbon */}
+            <path
+              d="M 0 0 L 784 0 C 734 225, 696 425, 608 600 L 0 600 Z"
+              fill="#FF6200"
+            />
+          </motion.g>
 
           {/* Main Light Left Panel */}
           <path
@@ -207,7 +225,7 @@ export function HeroCarousel({ onNavigate }: HeroCarouselProps) {
       </div>
 
       {/* Foreground Content Container */}
-      <div className="relative z-20 h-full w-full px-4 sm:px-6 lg:px-8 xl:px-10 flex flex-col justify-between py-6 sm:py-8 lg:py-10">
+      <div className="relative z-20 lg:h-full w-full px-4 sm:px-6 lg:px-8 xl:px-10 flex flex-col justify-between gap-5 lg:gap-0 py-6 sm:py-8 lg:py-10">
         <div className="flex-1 flex items-center">
           <div className="w-full lg:max-w-[54%] xl:max-w-[52%]">
             <AnimatePresence mode="wait">
@@ -216,13 +234,13 @@ export function HeroCarousel({ onNavigate }: HeroCarouselProps) {
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
-                transition={{ duration: 0.3 }}
+                transition={{ duration: 0.25 }}
               >
-                {/* Eyebrow Tagline + Accent Line */}
+                {/* 1. Small Subtitle First Fade-In */}
                 <motion.div
-                  initial={{ opacity: 0, y: 12 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.45, ease: EASE_PREMIUM }}
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  transition={{ duration: 0.35, delay: 0, ease: EASE_PREMIUM }}
                   className="inline-flex items-center gap-3 mb-3.5 sm:mb-4"
                 >
                   <span className="text-[11px] sm:text-xs font-semibold tracking-[0.18em] text-[#2A3F57] uppercase">
@@ -231,67 +249,85 @@ export function HeroCarousel({ onNavigate }: HeroCarouselProps) {
                   <span className="hidden sm:inline-block w-10 h-[2px] bg-[#FF6200] rounded-full" />
                 </motion.div>
 
-                {/* Two-Tone Bold Headline */}
-                <motion.h1
-                  initial={{ opacity: 0, y: 20, filter: 'blur(4px)' }}
-                  animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-                  transition={{ duration: 0.6, delay: 0.05, ease: EASE_PREMIUM }}
+                {/* 2. Main Heading Line-by-Line Slide-Up */}
+                <h1
                   className="font-display font-bold tracking-tight leading-[1.08] mb-4 sm:mb-5"
                   style={{ fontSize: 'clamp(1.85rem, 3.6vw, 3.35rem)' }}
                 >
-                  <span className="block text-[#0F223A]">{headlineFirst}</span>
+                  <span className="block overflow-hidden">
+                    <motion.span
+                      initial={{ opacity: 0, y: '100%' }}
+                      animate={{ opacity: 1, y: '0%' }}
+                      transition={{ duration: 0.45, delay: 0.14, ease: EASE_PREMIUM }}
+                      className="block text-[#0F223A]"
+                    >
+                      {headlineFirst}
+                    </motion.span>
+                  </span>
                   {headlineSecond && (
-                    <span className="block text-[#FF6200] mt-0.5">
-                      {headlineSecond}
+                    <span className="block overflow-hidden mt-0.5">
+                      <motion.span
+                        initial={{ opacity: 0, y: '100%' }}
+                        animate={{ opacity: 1, y: '0%' }}
+                        transition={{ duration: 0.45, delay: 0.28, ease: EASE_PREMIUM }}
+                        className="block text-[#FF6200]"
+                      >
+                        {headlineSecond}
+                      </motion.span>
                     </span>
                   )}
-                </motion.h1>
+                </h1>
 
-                {/* Description */}
+                {/* 3. Description Fade-Up */}
                 <motion.p
-                  initial={{ opacity: 0, y: 14 }}
+                  initial={{ opacity: 0, y: 18 }}
                   animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.55, delay: 0.12, ease: EASE_PREMIUM }}
+                  transition={{ duration: 0.45, delay: 0.42, ease: EASE_PREMIUM }}
                   className="text-sm sm:text-base text-[#475569] leading-relaxed max-w-lg mb-6 sm:mb-7"
                 >
                   {currentSlide.description}
                 </motion.p>
+
+                {/* 4. Buttons Appear Last (completes at 1000ms) */}
+                <motion.div
+                  initial={{ opacity: 0, y: 16 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.42, delay: 0.58, ease: EASE_PREMIUM }}
+                  className="flex flex-wrap items-center gap-3.5 sm:gap-5"
+                >
+                  <a
+                    href="#capabilities"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      onNavigate('capabilities');
+                    }}
+                    className="group inline-flex items-center gap-2.5 px-6 py-3 sm:px-7 sm:py-3.5 text-sm sm:text-base font-semibold text-white bg-[#FF6200] hover:bg-[#E55800] rounded-full shadow-[0_8px_22px_rgba(255,98,0,0.28)] transition-all duration-200 hover:-translate-y-0.5 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0F223A]"
+                  >
+                    <span>Explore Our Capabilities</span>
+                    <ArrowRight
+                      className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1"
+                      aria-hidden="true"
+                    />
+                  </a>
+
+                  <a
+                    href="#contact"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      onNavigate('contact');
+                    }}
+                    className="inline-flex items-center justify-center px-6 py-3 sm:px-7 sm:py-3.5 text-sm sm:text-base font-semibold text-[#0F223A] bg-white/80 hover:bg-white border border-slate-300/80 hover:border-[#0F223A]/40 rounded-full shadow-xs transition-all duration-200 hover:-translate-y-0.5 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF6200]"
+                  >
+                    Get a Quote
+                  </a>
+                </motion.div>
               </motion.div>
             </AnimatePresence>
-
-            {/* Primary & Secondary CTAs */}
-            <div className="flex flex-wrap items-center gap-3.5 sm:gap-5">
-              <a
-                href="#capabilities"
-                onClick={(e) => {
-                  e.preventDefault();
-                  onNavigate('capabilities');
-                }}
-                className="group inline-flex items-center gap-2.5 px-6 py-3 sm:px-7 sm:py-3.5 text-sm sm:text-base font-semibold text-white bg-[#FF6200] hover:bg-[#E55800] rounded-full shadow-[0_8px_22px_rgba(255,98,0,0.28)] transition-all duration-200 hover:-translate-y-0.5 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0F223A]"
-              >
-                <span>Explore Our Capabilities</span>
-                <ArrowRight
-                  className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1"
-                  aria-hidden="true"
-                />
-              </a>
-
-              <a
-                href="#contact"
-                onClick={(e) => {
-                  e.preventDefault();
-                  onNavigate('contact');
-                }}
-                className="inline-flex items-center justify-center px-6 py-3 sm:px-7 sm:py-3.5 text-sm sm:text-base font-semibold text-[#0F223A] bg-white/80 hover:bg-white border border-slate-300/80 hover:border-[#0F223A]/40 rounded-full shadow-xs transition-all duration-200 hover:-translate-y-0.5 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF6200]"
-              >
-                Get a Quote
-              </a>
-            </div>
           </div>
         </div>
 
         {/* Minimal Bottom Carousel Controls (Left-Aligned) */}
-        <div className="flex items-center justify-between lg:justify-start gap-5 pt-3">
+        <div className="flex items-center justify-start gap-4 sm:gap-5 pt-1 lg:pt-3 pr-14 sm:pr-0">
           <div className="flex items-center gap-2" role="tablist" aria-label="Hero slide controls">
             {HERO_SLIDES.map((slide, index) => {
               const isActive = index === currentIndex;
@@ -303,20 +339,19 @@ export function HeroCarousel({ onNavigate }: HeroCarouselProps) {
                   aria-selected={isActive}
                   aria-label={`View slide ${index + 1}: ${slide.captionLabel}`}
                   onClick={() => goToSlide(index)}
-                  className={`relative h-2 rounded-full overflow-hidden transition-all duration-300 focus-visible:outline-2 focus-visible:outline-[#FF6200] ${
-                    isActive ? 'w-10 bg-slate-300' : 'w-2.5 bg-slate-300/80 hover:bg-slate-400'
-                  }`}
+                  className={`relative h-2 rounded-full overflow-hidden transition-all duration-300 focus-visible:outline-2 focus-visible:outline-[#FF6200] ${isActive ? 'w-10 bg-slate-300' : 'w-2.5 bg-slate-300/80 hover:bg-slate-400'
+                    }`}
                 >
                   {isActive && (
                     <motion.span
                       key={`${slide.id}-dot-${isPaused ? 'paused' : 'playing'}`}
-                      initial={{ scaleX: 0 }}
-                      animate={{ scaleX: isPaused ? 0.35 : 1 }}
+                      initial={{ width: '0%' }}
+                      animate={{ width: isPaused ? '35%' : '100%' }}
                       transition={{
                         duration: isPaused ? 0.3 : SLIDE_DURATION_MS / 1000,
                         ease: 'linear',
                       }}
-                      className="absolute inset-0 origin-left bg-[#FF6200] rounded-full"
+                      className="absolute inset-y-0 left-0 bg-[#FF6200] rounded-full"
                     />
                   )}
                 </button>

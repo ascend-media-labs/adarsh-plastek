@@ -258,27 +258,23 @@ export function CapabilitiesSection({
               </p>
             </div>
 
-            {/* Right Injection Moulding Machine Blueprint Line-Art SVG */}
-            <div className="hidden md:block shrink-0" aria-hidden="true">
-              <svg
-                width="320"
-                height="118"
-                viewBox="0 0 320 118"
-                fill="none"
-                xmlns="http://www.w3.org/2000/svg"
-                className="opacity-90"
-              >
-                <rect x="234" y="12" width="32" height="24" rx="2" stroke="#475569" strokeWidth="1.2" />
-                <rect x="44" y="28" width="90" height="18" rx="2" stroke="#475569" strokeWidth="1.2" />
-                <rect x="152" y="34" width="54" height="12" rx="1.5" stroke="#475569" strokeWidth="1.2" />
-                <line x1="250" y1="36" x2="250" y2="48" stroke="#475569" strokeWidth="1.2" />
-                <line x1="206" y1="40" x2="292" y2="40" stroke="#475569" strokeWidth="1.2" />
-                <rect x="22" y="48" width="280" height="44" rx="4" stroke="#475569" strokeWidth="1.2" />
-                <circle cx="78" cy="70" r="8" stroke="#FF6200" strokeWidth="1.6" fill="#FF6200" fillOpacity="0.1" />
-                <rect x="114" y="60" width="98" height="20" rx="2" stroke="#475569" strokeWidth="1.2" />
-                <line x1="36" y1="92" x2="36" y2="108" stroke="#475569" strokeWidth="1.2" />
-                <line x1="286" y1="92" x2="286" y2="108" stroke="#475569" strokeWidth="1.2" />
-              </svg>
+            {/* Right-Side Faded Realistic Mould Tooling Photo */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none hidden md:block absolute inset-y-0 right-0 w-[45%] max-w-[560px] overflow-hidden"
+              style={{
+                WebkitMaskImage:
+                  'linear-gradient(to right, transparent 0%, rgba(0,0,0,0.45) 40%, rgba(0,0,0,0.92) 100%)',
+                maskImage:
+                  'linear-gradient(to right, transparent 0%, rgba(0,0,0,0.45) 40%, rgba(0,0,0,0.92) 100%)',
+              }}
+            >
+              <img
+                src="/src/assets/images/hero_mould_tooling_1796705662293.jpg"
+                alt=""
+                className="w-full h-full object-cover object-center opacity-35"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#091422]/80 via-transparent to-[#0D1B2E]/55" />
             </div>
           </div>
         </motion.div>

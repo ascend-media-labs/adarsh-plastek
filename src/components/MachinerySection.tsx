@@ -186,7 +186,16 @@ export function MachinerySection({
   const [transitionTick, setTransitionTick] = useState(0);
   const [fleetModalOpen, setFleetModalOpen] = useState(false);
   const [selectedMachine, setSelectedMachine] = useState<MachineryItem | null>(null);
+  const [returnToFleet, setReturnToFleet] = useState(false);
   const halftoneMaskBaseId = useId().replace(/:/g, '');
+
+  const handleCloseMachineSpecs = () => {
+    setSelectedMachine(null);
+    if (returnToFleet) {
+      setFleetModalOpen(true);
+      setReturnToFleet(false);
+    }
+  };
 
   const activeFleet = MACHINE_FLEET_ROWS[activeFleetIndex] || MACHINE_FLEET_ROWS[0];
   const prevFleet = MACHINE_FLEET_ROWS[prevFleetIndex] || activeFleet;
@@ -268,27 +277,23 @@ export function MachinerySection({
                 </p>
               </div>
 
-              {/* Right Injection Moulding Machine Blueprint Line-Art SVG */}
-              <div className="hidden md:block shrink-0" aria-hidden="true">
-                <svg
-                  width="320"
-                  height="118"
-                  viewBox="0 0 320 118"
-                  fill="none"
-                  xmlns="http://www.w3.org/2000/svg"
-                  className="opacity-90"
-                >
-                  <rect x="234" y="12" width="32" height="24" rx="2" stroke="#475569" strokeWidth="1.2" />
-                  <rect x="44" y="28" width="90" height="18" rx="2" stroke="#475569" strokeWidth="1.2" />
-                  <rect x="152" y="34" width="54" height="12" rx="1.5" stroke="#475569" strokeWidth="1.2" />
-                  <line x1="250" y1="36" x2="250" y2="48" stroke="#475569" strokeWidth="1.2" />
-                  <line x1="206" y1="40" x2="292" y2="40" stroke="#475569" strokeWidth="1.2" />
-                  <rect x="22" y="48" width="280" height="44" rx="4" stroke="#475569" strokeWidth="1.2" />
-                  <circle cx="78" cy="70" r="8" stroke="#FF6200" strokeWidth="1.6" fill="#FF6200" fillOpacity="0.1" />
-                  <rect x="114" y="60" width="98" height="20" rx="2" stroke="#475569" strokeWidth="1.2" />
-                  <line x1="36" y1="92" x2="36" y2="108" stroke="#475569" strokeWidth="1.2" />
-                  <line x1="286" y1="92" x2="286" y2="108" stroke="#475569" strokeWidth="1.2" />
-                </svg>
+              {/* Right-Side Faded Realistic Machinery Press Photo */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none hidden md:block absolute inset-y-0 right-0 w-[45%] max-w-[560px] overflow-hidden"
+                style={{
+                  WebkitMaskImage:
+                    'linear-gradient(to right, transparent 0%, rgba(0,0,0,0.45) 40%, rgba(0,0,0,0.92) 100%)',
+                  maskImage:
+                    'linear-gradient(to right, transparent 0%, rgba(0,0,0,0.45) 40%, rgba(0,0,0,0.92) 100%)',
+                }}
+              >
+                <img
+                  src="/src/assets/images/machinery_moulding_press_1796705663872.jpg"
+                  alt=""
+                  className="w-full h-full object-cover object-center opacity-35"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#091422]/80 via-transparent to-[#0D1B2E]/55" />
               </div>
             </div>
           </motion.div>
@@ -681,76 +686,76 @@ export function MachinerySection({
         </div>
       </div>
 
-      {/* Full Machinery & Auxiliary Equipment Overview Modal */}
+      {/* Full-Screen Machinery & Auxiliary Equipment Overview */}
       {fleetModalOpen && (
         <div
           role="dialog"
           aria-modal="true"
           aria-labelledby="machinery-fleet-modal-title"
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#0D1822]/80 backdrop-blur-[2px]"
-          onClick={() => setFleetModalOpen(false)}
+          className="fixed inset-0 z-50 w-full h-[100dvh] bg-[#F8FAFC] text-[#0F223A] overflow-hidden flex flex-col"
         >
-          <div
-            className="bg-white text-[#142331] border border-slate-200 rounded-md max-w-4xl w-full max-h-[90vh] overflow-y-auto shadow-2xl"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div className="sticky top-0 z-10 bg-white border-b border-slate-200 px-6 py-4 flex items-center justify-between gap-4">
-              <div>
-                <p className="text-xs font-semibold text-[#D9570B]">
-                  Machinery &amp; Equipment
-                </p>
-                <h3
-                  id="machinery-fleet-modal-title"
-                  className="font-display text-xl font-bold text-[#142331]"
-                >
-                  Production Fleet &amp; Auxiliary Systems
-                </h3>
-              </div>
-              <button
-                type="button"
-                onClick={() => setFleetModalOpen(false)}
-                aria-label="Close machinery overview"
-                className="w-10 h-10 rounded border border-slate-200 text-[#142331] hover:bg-[#D9570B] hover:text-white hover:border-[#D9570B] inline-flex items-center justify-center transition-colors"
+          {/* Full-Width Top Bar */}
+          <div className="shrink-0 w-full bg-[#0D1B2E] text-white border-b border-white/10 px-4 sm:px-6 lg:px-10 py-3 flex items-center justify-between gap-4">
+            <div className="min-w-0">
+              <p className="text-[11px] font-bold tracking-[0.14em] uppercase text-[#FF8A3D]">
+                Machinery &amp; Equipment
+              </p>
+              <h3
+                id="machinery-fleet-modal-title"
+                className="font-display text-base sm:text-xl font-bold text-white truncate"
               >
-                <X className="w-5 h-5" aria-hidden="true" />
-              </button>
+                Production Fleet &amp; Auxiliary Systems
+              </h3>
             </div>
+            <button
+              type="button"
+              onClick={() => setFleetModalOpen(false)}
+              aria-label="Close machinery overview"
+              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/10 hover:bg-[#FF6200] border border-white/20 hover:border-[#FF6200] text-xs font-semibold text-white transition-colors shrink-0 focus-visible:outline-2 focus-visible:outline-white"
+            >
+              <X className="w-3.5 h-3.5" aria-hidden="true" />
+              <span>Close</span>
+            </button>
+          </div>
 
-            <div className="p-6 grid grid-cols-1 sm:grid-cols-2 gap-5">
+          {/* Full-Width Scrollable Fleet Grid */}
+          <div className="flex-1 min-h-0 w-full overflow-y-auto px-4 sm:px-6 lg:px-10 py-5 sm:py-6">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
               {MACHINERY_LIST.map((machine) => (
                 <div
                   key={machine.id}
-                  className="border border-slate-200 rounded-md overflow-hidden flex flex-col justify-between bg-white"
+                  className="group border border-slate-200/90 rounded-2xl overflow-hidden flex flex-col justify-between bg-white shadow-xs hover:shadow-[0_12px_28px_rgba(15,23,42,0.10)] hover:border-[#FF6200]/50 transition-all duration-200"
                 >
                   <div>
                     <div className="aspect-[16/10] bg-slate-100 overflow-hidden">
                       <ImageWithFallback
                         src={machine.image}
                         alt={machine.alt}
-                        className="w-full h-full object-cover"
+                        className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
                         fallbackTitle={machine.name}
                       />
                     </div>
-                    <div className="p-4">
-                      <p className="text-xs font-medium text-[#D9570B] mb-1">
+                    <div className="p-4 sm:p-5">
+                      <p className="text-[11px] font-bold tracking-[0.1em] uppercase text-[#C8530A] mb-1">
                         {machine.category}
                       </p>
-                      <h4 className="font-display text-base font-bold text-[#142331] mb-1.5">
+                      <h4 className="font-display text-base font-bold text-[#0F223A] mb-1.5">
                         {machine.name}
                       </h4>
-                      <p className="text-xs text-slate-600 leading-relaxed">
+                      <p className="text-xs text-[#475569] leading-relaxed">
                         {machine.shortDescription}
                       </p>
                     </div>
                   </div>
-                  <div className="px-4 pb-4 pt-2 border-t border-slate-100 flex items-center justify-between">
+                  <div className="px-4 sm:px-5 pb-4 pt-3 border-t border-slate-100 flex items-center justify-between">
                     <button
                       type="button"
                       onClick={() => {
+                        setReturnToFleet(true);
                         setFleetModalOpen(false);
                         setSelectedMachine(machine);
                       }}
-                      className="inline-flex items-center gap-1 text-xs font-semibold text-[#142331] hover:text-[#D9570B]"
+                      className="inline-flex items-center gap-1 text-xs font-semibold text-[#0F223A] hover:text-[#FF6200] transition-colors"
                     >
                       View Specifications
                       <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
@@ -761,7 +766,7 @@ export function MachinerySection({
                         setFleetModalOpen(false);
                         onRequestQuote?.(`Enquiry regarding ${machine.name}`);
                       }}
-                      className="text-xs font-semibold text-[#D9570B] hover:text-[#BF4A07]"
+                      className="text-xs font-semibold text-[#FF6200] hover:text-[#E55800] transition-colors"
                     >
                       Enquire
                     </button>
@@ -773,83 +778,110 @@ export function MachinerySection({
         </div>
       )}
 
-      {/* Individual Machine Specification Modal */}
+      {/* Full-Screen Individual Machine Specification View */}
       {selectedMachine && (
         <div
           role="dialog"
           aria-modal="true"
           aria-labelledby="machine-modal-title"
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#142331]/75 backdrop-blur-[2px]"
-          onClick={() => setSelectedMachine(null)}
+          className="fixed inset-0 z-50 w-full h-[100dvh] bg-white text-[#0F223A] overflow-hidden flex flex-col"
         >
-          <div
-            className="bg-white text-[#142331] border border-slate-200 rounded-md max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-xl"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div className="relative aspect-[16/9] bg-slate-100 overflow-hidden">
+          {/* Full-Width Top Bar */}
+          <div className="shrink-0 w-full bg-[#0D1B2E] text-white border-b border-white/10 px-4 sm:px-6 lg:px-10 py-2.5 flex items-center justify-between gap-4">
+            <div className="flex items-center gap-2.5 min-w-0">
+              <span className="w-2 h-2 rounded-full bg-[#FF6200] shrink-0" />
+              <span className="text-[11px] sm:text-xs font-bold tracking-[0.14em] uppercase text-[#FF8A3D] truncate">
+                {selectedMachine.category}
+              </span>
+            </div>
+            <button
+              type="button"
+              onClick={handleCloseMachineSpecs}
+              aria-label="Close machine details"
+              className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 hover:bg-[#FF6200] border border-white/20 hover:border-[#FF6200] text-xs font-semibold text-white transition-colors shrink-0 focus-visible:outline-2 focus-visible:outline-white"
+            >
+              <X className="w-3.5 h-3.5" aria-hidden="true" />
+              <span>Close</span>
+            </button>
+          </div>
+
+          {/* Full-Width Two-Column Content */}
+          <div className="flex-1 min-h-0 w-full flex flex-col lg:grid lg:grid-cols-12 overflow-y-auto lg:overflow-hidden">
+            {/* Left Full-Width / Full-Height Machine Image */}
+            <div className="lg:col-span-6 relative h-44 sm:h-60 lg:h-full shrink-0 bg-[#0F223A] overflow-hidden">
               <ImageWithFallback
                 src={selectedMachine.image}
                 alt={selectedMachine.alt}
                 className="w-full h-full object-cover"
               />
-              <button
-                type="button"
-                onClick={() => setSelectedMachine(null)}
-                aria-label="Close machine details"
-                className="absolute top-3 right-3 w-10 h-10 rounded bg-white/90 text-[#142331] hover:bg-[#D9570B] hover:text-white inline-flex items-center justify-center transition-colors focus-visible:outline-2 focus-visible:outline-white"
-              >
-                <X className="w-5 h-5" aria-hidden="true" />
-              </button>
+              <div
+                aria-hidden="true"
+                className="absolute inset-0 bg-gradient-to-t from-[#0B1726]/65 via-transparent to-transparent"
+              />
+              <span className="absolute bottom-3 left-3 sm:bottom-5 sm:left-6 px-3 py-1 rounded-full bg-[#0B1726]/80 backdrop-blur-md border border-white/15 text-[11px] sm:text-xs font-semibold text-white">
+                {selectedMachine.category}
+              </span>
             </div>
 
-            <div className="p-6 sm:p-8">
-              <p className="text-xs font-semibold text-[#D9570B] mb-1">
-                {selectedMachine.category}
-              </p>
-              <h3
-                id="machine-modal-title"
-                className="font-display text-2xl font-bold text-[#142331] mb-3"
-              >
-                {selectedMachine.name}
-              </h3>
-              <p className="text-sm sm:text-base text-slate-600 leading-relaxed mb-6">
-                {selectedMachine.shortDescription}
-              </p>
+            {/* Right Full-Width Specifications Panel */}
+            <div className="lg:col-span-6 flex-1 bg-gradient-to-br from-[#FFFFFF] via-[#F9FBFE] to-[#EFF5FC] p-4 sm:p-6 lg:px-10 lg:py-6 flex flex-col justify-between lg:justify-center lg:overflow-y-auto">
+              <div>
+                <div className="inline-flex items-center gap-2 mb-1">
+                  <span className="w-5 h-1 rounded-full bg-[#FF6200]" />
+                  <p className="text-[11px] sm:text-xs font-bold tracking-[0.14em] uppercase text-[#C8530A]">
+                    {selectedMachine.category}
+                  </p>
+                </div>
 
-              <div className="border border-slate-200 rounded divide-y divide-slate-200 mb-5">
-                {selectedMachine.specs.map((spec) => (
-                  <div
-                    key={spec.label}
-                    className="px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-1 text-sm"
-                  >
-                    <span className="font-medium text-slate-600">{spec.label}</span>
-                    <span className="font-mono text-xs sm:text-sm text-[#142331] tabular-nums">
-                      {spec.value}
-                    </span>
-                  </div>
-                ))}
+                <h3
+                  id="machine-modal-title"
+                  className="font-display text-xl sm:text-[26px] lg:text-3xl font-bold text-[#0F223A] tracking-tight mb-2"
+                >
+                  {selectedMachine.name}
+                </h3>
+
+                <p className="text-xs sm:text-sm text-[#475569] leading-relaxed mb-3.5 sm:mb-4">
+                  {selectedMachine.shortDescription}
+                </p>
+
+                <div className="bg-white border border-slate-200/90 rounded-xl divide-y divide-slate-200/80 shadow-xs mb-3.5">
+                  {selectedMachine.specs.map((spec) => (
+                    <div
+                      key={spec.label}
+                      className="px-3.5 py-2 sm:px-4 sm:py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-0.5 sm:gap-2 text-xs sm:text-sm"
+                    >
+                      <span className="font-medium text-[#475569]">{spec.label}</span>
+                      <span className="font-mono text-xs sm:text-sm font-semibold text-[#0F223A] tabular-nums">
+                        {spec.value}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+
+                <p className="text-[11px] sm:text-xs text-[#64748B] mb-4 sm:mb-5">
+                  {selectedMachine.notes}
+                </p>
               </div>
 
-              <p className="text-xs text-slate-500 mb-6">{selectedMachine.notes}</p>
-
-              <div className="flex flex-wrap items-center justify-end gap-3">
-                <button
-                  type="button"
-                  onClick={() => setSelectedMachine(null)}
-                  className="px-4 py-2.5 text-sm font-medium text-slate-700 hover:text-[#142331] border border-slate-300 rounded transition-colors"
-                >
-                  Close
-                </button>
+              <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 pt-1 pb-2 lg:pb-0">
                 <button
                   type="button"
                   onClick={() => {
                     const name = selectedMachine.name;
                     setSelectedMachine(null);
+                    setReturnToFleet(false);
                     onRequestQuote?.(`Enquiry regarding ${name}`);
                   }}
-                  className="px-5 py-2.5 text-sm font-semibold text-white bg-[#D9570B] hover:bg-[#BF4A07] rounded transition-colors"
+                  className="flex-1 sm:flex-initial px-4 sm:px-5 py-2.5 text-xs sm:text-sm font-semibold text-white bg-[#FF6200] hover:bg-[#E55800] rounded-full shadow-[0_6px_20px_rgba(255,98,0,0.3)] transition-colors text-center"
                 >
                   Enquire About Capacity
+                </button>
+                <button
+                  type="button"
+                  onClick={handleCloseMachineSpecs}
+                  className="px-4 sm:px-5 py-2.5 text-xs sm:text-sm font-semibold text-[#0F223A] bg-white hover:bg-slate-50 border border-slate-300 rounded-full transition-colors"
+                >
+                  Close
                 </button>
               </div>
             </div>

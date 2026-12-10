@@ -47,7 +47,7 @@ export function LiquidGlassCircleCarousel({
 
   return (
     <div
-      className="relative w-full bg-transparent overflow-hidden px-4 sm:px-6 lg:px-8 xl:px-10 pb-7 sm:pb-9"
+      className="relative w-full bg-transparent overflow-hidden px-4 sm:px-6 lg:px-8 xl:px-10 pb-5 sm:pb-6"
       onMouseEnter={() => setIsPlaying(false)}
       onMouseLeave={() => setIsPlaying(true)}
     >
@@ -62,7 +62,7 @@ export function LiquidGlassCircleCarousel({
       />
 
       {/* Orbital Stage */}
-      <div className="relative h-[340px] sm:h-[420px] lg:h-[480px] xl:h-[520px] flex items-center justify-center select-none overflow-hidden">
+      <div className="relative h-[240px] sm:h-[310px] lg:h-[360px] xl:h-[395px] flex items-center justify-center select-none overflow-hidden">
         {items.map((item, idx) => {
           const total = items.length;
           let delta = idx - safeIndex;
@@ -153,7 +153,7 @@ export function LiquidGlassCircleCarousel({
       </div>
 
       {/* Liquid-Glass Orbital Controls */}
-      <div className="relative z-40 mt-4 flex flex-wrap items-center justify-between gap-3 pt-3.5 border-t border-slate-200/80">
+      <div className="relative z-40 mt-2 flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-slate-200/80">
         <div className="min-w-0">
           <p className="text-xs sm:text-sm font-semibold text-[#0F223A] truncate">
             {activeItem.title}

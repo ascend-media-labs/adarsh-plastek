@@ -320,23 +320,23 @@ export function ContactQuoteSection({
               </p>
             </div>
 
-            {/* Right Blueprint Line-Art Illustration */}
-            <div className="hidden md:block shrink-0" aria-hidden="true">
-              <svg
-                width="320"
-                height="112"
-                viewBox="0 0 320 112"
-                fill="none"
-                xmlns="http://www.w3.org/2000/svg"
-                className="opacity-90"
-              >
-                <line x1="8" y1="100" x2="312" y2="100" stroke="#475569" strokeWidth="1.2" />
-                <rect x="34" y="64" width="28" height="20" stroke="#FF6200" strokeWidth="1.5" fill="#FF6200" fillOpacity="0.08" />
-                <rect x="92" y="64" width="28" height="20" stroke="#475569" strokeWidth="1.2" />
-                <rect x="148" y="64" width="24" height="36" stroke="#475569" strokeWidth="1.2" />
-                <rect x="196" y="16" width="20" height="84" stroke="#475569" strokeWidth="1.2" />
-                <rect x="234" y="52" width="66" height="48" stroke="#475569" strokeWidth="1.2" />
-              </svg>
+            {/* Right-Side Faded Realistic Quality Lab Photo */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none hidden md:block absolute inset-y-0 right-0 w-[45%] max-w-[560px] overflow-hidden"
+              style={{
+                WebkitMaskImage:
+                  'linear-gradient(to right, transparent 0%, rgba(0,0,0,0.45) 40%, rgba(0,0,0,0.92) 100%)',
+                maskImage:
+                  'linear-gradient(to right, transparent 0%, rgba(0,0,0,0.45) 40%, rgba(0,0,0,0.92) 100%)',
+              }}
+            >
+              <img
+                src="/src/assets/images/quality_inspection_lab_1796705663937.jpg"
+                alt=""
+                className="w-full h-full object-cover object-center opacity-35"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#091422]/80 via-transparent to-[#0D1B2E]/55" />
             </div>
           </div>
         </motion.div>
