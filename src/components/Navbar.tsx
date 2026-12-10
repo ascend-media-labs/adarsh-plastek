@@ -172,21 +172,13 @@ export function Navbar({
               transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
               className="lg:hidden overflow-hidden bg-white rounded-b-2xl border-t border-slate-200 px-4 py-4 space-y-1 max-h-[80vh] overflow-y-auto"
             >
-              {[
-                { id: 'hero', label: 'Home' },
-                { id: 'about', label: 'About Us' },
-                { id: 'machinery', label: 'Machinery' },
-                { id: 'products', label: 'Products' },
-                { id: 'capabilities', label: 'Capabilities' },
-                { id: 'gallery', label: 'Gallery' },
-                { id: 'why-choose', label: 'Why Adarsh Plastek' },
-                { id: 'contact', label: 'Contact Us' },
-              ].map((item) => (
+              {NAV_LINKS.map((item) => (
                 <button
                   key={item.id}
                   type="button"
                   onClick={() => handleNavClick(item.id)}
                   className={`w-full text-left px-4 py-3 text-base font-medium rounded-xl transition-colors ${
+                    (item.id === 'hero' && (activeSection === 'hero' || activeSection === 'home')) ||
                     activeSection === item.id
                       ? 'bg-orange-50 text-[#FF6200]'
                       : 'text-[#142331] hover:bg-slate-50'

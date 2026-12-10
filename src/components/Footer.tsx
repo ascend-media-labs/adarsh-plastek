@@ -157,6 +157,7 @@ export function Footer({ onNavigate, onSelectProductCategory }: FooterProps) {
                 { id: 'hero', label: 'Home' },
                 { id: 'about', label: 'About Us' },
                 { id: 'machinery', label: 'Machinery' },
+                { id: 'products', label: 'Products' },
                 { id: 'capabilities', label: 'Capabilities' },
                 { id: 'gallery', label: 'Gallery' },
                 { id: 'contact', label: 'Contact Us' },

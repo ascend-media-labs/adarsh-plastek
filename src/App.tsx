@@ -58,30 +58,41 @@ export default function App() {
   const [selectedProductId, setSelectedProductId] = useState<string | null>(null);
   const [quoteRequirement, setQuoteRequirement] = useState<string>('');
 
-  const navigateToSection = useCallback((sectionId: string) => {
-    if (sectionId === 'hero') {
-      setPageView('home');
-      setActiveSection('hero');
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-      return;
-    }
-
-    if (INDIVIDUAL_VIEWS.has(sectionId)) {
-      setPageView(sectionId as PageView);
-      setActiveSection(sectionId);
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-      return;
-    }
-
-    setPageView('home');
-    setActiveSection(sectionId);
-    window.setTimeout(() => {
-      const el = document.getElementById(sectionId);
-      if (el) {
-        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }
-    }, 60);
+  const scrollPageToTop = useCallback(() => {
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' as ScrollBehavior });
   }, []);
+
+  const navigateToSection = useCallback(
+    (sectionId: string) => {
+      if (sectionId === 'hero') {
+        setPageView('home');
+        setActiveSection('hero');
+        scrollPageToTop();
+        return;
+      }
+
+      if (INDIVIDUAL_VIEWS.has(sectionId)) {
+        setPageView(sectionId as PageView);
+        setActiveSection(sectionId);
+        scrollPageToTop();
+        return;
+      }
+
+      setPageView('home');
+      setActiveSection(sectionId);
+      window.setTimeout(() => {
+        const el = document.getElementById(sectionId);
+        if (el) {
+          el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }, 60);
+    },
+    [scrollPageToTop]
+  );
+
+  useEffect(() => {
+    scrollPageToTop();
+  }, [pageView, scrollPageToTop]);
 
   const handleRequestQuote = useCallback(
     (subject: string) => {
@@ -210,13 +221,13 @@ export default function App() {
         />
 
         <main className="flex-1 flex flex-col gap-0">
-          <AnimatePresence mode="wait">
+          <AnimatePresence mode="wait" onExitComplete={scrollPageToTop}>
             <motion.div
               key={pageView}
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -8 }}
-              transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+              transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
               className="flex-1 flex flex-col gap-0"
             >
               {pageView === 'home' ? (
