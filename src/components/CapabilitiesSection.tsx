@@ -189,6 +189,9 @@ export function CapabilitiesSection({
   showExtended = false,
   onBackHome,
 }: CapabilitiesSectionProps) {
+  const processRef = useRef<HTMLDivElement | null>(null);
+  const isProcessInView = useInView(processRef, { once: false, amount: 0.08 });
+
   return (
     <section
       id="capabilities"
@@ -281,7 +284,10 @@ export function CapabilitiesSection({
       )}
 
       {/* THE PROCESS — How injection moulding works (Warm Cream/Peach Full-Width Band) */}
-      <div className="relative w-full bg-gradient-to-r from-[#FFF5ED] via-[#FFF9F4] to-[#FDEADB] border-b border-[#F3D8C3]/80 overflow-hidden">
+      <div
+        ref={processRef}
+        className="relative w-full bg-gradient-to-r from-[#FFF5ED] via-[#FFF9F4] to-[#FDEADB] border-b border-[#F3D8C3]/80 overflow-hidden"
+      >
         {/* Bottom-left soft organic peach wave */}
         <svg
           aria-hidden="true"
@@ -399,17 +405,16 @@ export function CapabilitiesSection({
                   <motion.div
                     key={item.step}
                     initial={{ opacity: 0, y: -18 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: false, amount: 0.25 }}
+                    animate={isProcessInView ? { opacity: 1, y: 0 } : { opacity: 0, y: -18 }}
                     transition={{
                       duration: 0.24,
-                      delay: idx * 0.08,
+                      delay: isProcessInView ? idx * 0.08 : 0,
                       ease: [0.22, 1, 0.36, 1],
                     }}
-                    className="relative flex flex-col items-center"
+                    className="group relative flex flex-col items-center"
                   >
                     {/* 3D Raised Pedestal Block */}
-                    <div className="group relative w-full rounded-[22px] bg-gradient-to-b from-[#FFFDF9] via-[#FFF8F1] to-[#FFF1E4] border border-white/90 shadow-[0_18px_36px_-10px_rgba(166,85,30,0.18),0_4px_10px_rgba(166,85,30,0.06)] text-center flex flex-col items-center h-full transition-transform duration-300 hover:-translate-y-1">
+                    <div className="relative w-full rounded-[22px] bg-gradient-to-b from-[#FFFDF9] via-[#FFF8F1] to-[#FFF1E4] border border-white/90 shadow-[0_18px_36px_-10px_rgba(166,85,30,0.18),0_4px_10px_rgba(166,85,30,0.06)] text-center flex flex-col items-center h-full transition-transform duration-300 group-hover:-translate-y-1">
                       {/* 3D Top Bevel Platform */}
                       <div className="relative w-full h-11 rounded-t-[22px] bg-gradient-to-b from-[#FFFDFB] via-[#FCEEE0] to-[#F6DEC7] border-b border-[#EED0B5]/80 flex items-end justify-center">
                         {/* Subtle curved peach lip dip in center */}
@@ -423,14 +428,17 @@ export function CapabilitiesSection({
                             src={item.image}
                             alt={item.alt}
                             initial={{ opacity: 0, y: -52, scale: 0.86 }}
-                            whileInView={{ opacity: 1, y: 0, scale: 1 }}
-                            viewport={{ once: false, amount: 0.25 }}
+                            animate={
+                              isProcessInView
+                                ? { opacity: 1, y: 0, scale: 1 }
+                                : { opacity: 0, y: -52, scale: 0.86 }
+                            }
                             transition={{
                               type: 'spring',
                               stiffness: 420,
                               damping: 22,
                               mass: 0.65,
-                              delay: 0.06 + idx * 0.11,
+                              delay: isProcessInView ? 0.06 + idx * 0.11 : 0,
                             }}
                             className="w-22 h-22 object-contain drop-shadow-[0_8px_12px_rgba(120,60,20,0.18)] transition-transform duration-300 group-hover:scale-105"
                           />

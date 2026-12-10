@@ -352,7 +352,7 @@ export function MachinerySection({
                     delay: Math.min(index * 0.06, 0.2),
                     ease: [0.22, 1, 0.36, 1],
                   }}
-                  className="group bg-white rounded-2xl border border-slate-200/85 overflow-hidden shadow-[0_8px_26px_rgba(15,23,42,0.06)] hover:shadow-[0_14px_34px_rgba(15,23,42,0.10)] transition-all duration-200 hover:-translate-y-0.5"
+                  className="group bg-white rounded-2xl border border-slate-200/85 overflow-hidden shadow-[0_8px_26px_rgba(15,23,42,0.06)] hover:shadow-[0_14px_34px_rgba(15,23,42,0.10)] hover:border-[#FF6200]/50 transition-all duration-200"
                 >
                   <div className="relative h-44 sm:h-48 bg-[#0F223A] overflow-hidden">
                     <ImageWithFallback

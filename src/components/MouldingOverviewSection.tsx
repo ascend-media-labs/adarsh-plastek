@@ -104,7 +104,7 @@ export function MouldingOverviewSection() {
                   delay: Math.min(index * 0.05, 0.2),
                   ease: [0.22, 1, 0.36, 1],
                 }}
-                className="group bg-white rounded-2xl border border-slate-200/75 p-5 shadow-[0_8px_28px_rgba(15,23,42,0.06)] hover:shadow-[0_14px_36px_rgba(15,23,42,0.11)] hover:-translate-y-1 transition-all duration-300 flex items-start gap-4"
+                className="group bg-white rounded-2xl border border-slate-200/75 p-5 shadow-[0_8px_28px_rgba(15,23,42,0.06)] hover:shadow-[0_14px_36px_rgba(15,23,42,0.11)] hover:border-[#FF6200]/45 transition-all duration-300 flex items-start gap-4"
               >
                 <div className="w-12 h-12 rounded-xl bg-[#FFF0E5] border border-[#FFE0C7] group-hover:bg-[#FFE4D1] group-hover:scale-105 transition-all duration-300 flex items-center justify-center shrink-0">
                   <Icon className="w-6 h-6 text-[#1E293B]" strokeWidth={1.75} aria-hidden="true" />

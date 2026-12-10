@@ -229,7 +229,7 @@ export function ClientsSection() {
                 delay: Math.min(index * 0.06, 0.2),
                 ease: [0.22, 1, 0.36, 1],
               }}
-              className="group relative bg-white rounded-2xl border border-slate-200/85 p-5 shadow-[0_8px_24px_rgba(15,23,42,0.05)] hover:shadow-[0_14px_34px_rgba(15,23,42,0.10)] hover:border-[#FF6200]/55 hover:-translate-y-1 transition-all duration-200 flex flex-col justify-between"
+              className="group relative bg-white rounded-2xl border border-slate-200/85 p-5 shadow-[0_8px_24px_rgba(15,23,42,0.05)] hover:shadow-[0_14px_34px_rgba(15,23,42,0.10)] hover:border-[#FF6200]/55 transition-all duration-200 flex flex-col justify-between"
             >
               <div>
                 <div className="flex items-center justify-between gap-2 mb-3.5">
