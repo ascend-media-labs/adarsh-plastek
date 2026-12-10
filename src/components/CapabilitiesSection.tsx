@@ -1,5 +1,12 @@
 import { useEffect, useRef, useState } from 'react';
-import { motion, useInView } from 'motion/react';
+import {
+  motion,
+  useInView,
+  useMotionValueEvent,
+  useScroll,
+  useSpring,
+  useTransform,
+} from 'motion/react';
 import { ArrowLeft, Camera, Check, ChevronRight } from 'lucide-react';
 import { ImageWithFallback } from './ImageWithFallback';
 
@@ -191,6 +198,29 @@ export function CapabilitiesSection({
 }: CapabilitiesSectionProps) {
   const processRef = useRef<HTMLDivElement | null>(null);
   const isProcessInView = useInView(processRef, { once: false, amount: 0.08 });
+
+  const workflowRef = useRef<HTMLDivElement | null>(null);
+  const { scrollYProgress: workflowProgress } = useScroll({
+    target: workflowRef,
+    offset: ['start 78%', 'end 52%'],
+  });
+  const smoothWorkflowProgress = useSpring(workflowProgress, {
+    stiffness: 170,
+    damping: 26,
+    restDelta: 0.001,
+  });
+  const objectTop = useTransform(smoothWorkflowProgress, [0, 1], ['2%', '90%']);
+  const objectRotate = useTransform(smoothWorkflowProgress, [0, 1], [-15, 360]);
+  const objectScale = useTransform(smoothWorkflowProgress, [0, 0.5, 1], [0.92, 1.12, 0.96]);
+  const [activeWorkflowStep, setActiveWorkflowStep] = useState(0);
+
+  useMotionValueEvent(smoothWorkflowProgress, 'change', (latest) => {
+    const idx = Math.min(
+      WORKFLOW_STEPS.length - 1,
+      Math.max(0, Math.floor(latest * WORKFLOW_STEPS.length))
+    );
+    setActiveWorkflowStep(idx);
+  });
 
   return (
     <section
@@ -555,25 +585,68 @@ export function CapabilitiesSection({
               </h2>
             </div>
 
-            <div className="divide-y divide-slate-200/80 border-b border-slate-200/80 flex-1 flex flex-col justify-between">
-              {WORKFLOW_STEPS.map((step) => (
-                <div
-                  key={step.number}
-                  className="py-2 flex items-start gap-3"
-                >
-                  <span className="w-8 h-8 rounded-lg bg-[#0F223A] text-white font-mono text-[11px] font-bold flex items-center justify-center shrink-0 mt-0.5">
-                    {step.number}
-                  </span>
-                  <div className="min-w-0">
-                    <h3 className="font-display text-[13.5px] font-bold text-[#0F223A] leading-snug">
-                      {step.title}
-                    </h3>
-                    <p className="text-xs text-[#475569] leading-snug mt-0.5">
-                      {step.description}
-                    </p>
+            <div
+              ref={workflowRef}
+              className="relative pl-10 sm:pl-12 divide-y divide-slate-200/80 border-b border-slate-200/80 flex-1 flex flex-col justify-between"
+            >
+              {/* Left Vertical Scroll Rail + Travelling 3D Moulded Part */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute left-3.5 sm:left-4 top-3 bottom-3 w-[3px] rounded-full bg-slate-200/90"
+              >
+                <motion.div
+                  style={{ scaleY: smoothWorkflowProgress }}
+                  className="w-full h-full origin-top rounded-full bg-gradient-to-b from-[#FF6200] via-[#FF8A3D] to-[#FF6200] shadow-[0_0_10px_rgba(255,98,0,0.45)]"
+                />
+              </div>
+
+              {/* Scroll-Driven 3D Object Gliding Along the Workflow Rail */}
+              <motion.div
+                aria-hidden="true"
+                style={{
+                  top: objectTop,
+                  rotate: objectRotate,
+                  scale: objectScale,
+                }}
+                className="pointer-events-none absolute left-0 sm:left-0.5 z-20 -translate-y-1/2 w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-white/95 border border-[#FF6200]/50 shadow-[0_6px_18px_rgba(255,98,0,0.32)] flex items-center justify-center p-1"
+              >
+                <img
+                  src="/src/assets/images/process_step4_eject.png"
+                  alt=""
+                  className="w-full h-full object-contain drop-shadow-[0_2px_4px_rgba(15,34,58,0.25)]"
+                />
+              </motion.div>
+
+              {WORKFLOW_STEPS.map((step, index) => {
+                const isReached = index <= activeWorkflowStep;
+                const isCurrent = index === activeWorkflowStep;
+                return (
+                  <div
+                    key={step.number}
+                    className="py-2 flex items-start gap-3 transition-colors duration-200"
+                  >
+                    <span
+                      className={`w-8 h-8 rounded-lg font-mono text-[11px] font-bold flex items-center justify-center shrink-0 mt-0.5 transition-all duration-300 ${
+                        isCurrent
+                          ? 'bg-[#FF6200] text-white shadow-[0_4px_12px_rgba(255,98,0,0.35)] scale-105'
+                          : isReached
+                            ? 'bg-[#0F223A] text-[#FF8A3D] ring-1 ring-[#FF6200]/45'
+                            : 'bg-[#0F223A] text-white'
+                      }`}
+                    >
+                      {step.number}
+                    </span>
+                    <div className="min-w-0">
+                      <h3 className="font-display text-[13.5px] font-bold text-[#0F223A] leading-snug">
+                        {step.title}
+                      </h3>
+                      <p className="text-xs text-[#475569] leading-snug mt-0.5">
+                        {step.description}
+                      </p>
+                    </div>
                   </div>
-                </div>
-              ))}
+                );
+              })}
             </div>
           </motion.div>
 
