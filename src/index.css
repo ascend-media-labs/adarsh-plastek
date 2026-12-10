@@ -39,6 +39,15 @@
   font-variant-numeric: tabular-nums;
 }
 
+@keyframes halftoneScaleIn {
+  from {
+    transform: scale(0);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

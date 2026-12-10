@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useId, useState } from 'react';
 import { motion } from 'motion/react';
 import { ArrowLeft, ArrowRight, ArrowUpRight, Camera, X } from 'lucide-react';
 import { MACHINERY_LIST, MachineryItem } from '../data/companyData';
@@ -163,16 +163,40 @@ const MACHINE_FLEET_ROWS: MachineFleetRow[] = [
   },
 ];
 
+const HALFTONE_COLS = 40;
+const HALFTONE_ROWS = 25;
+const HALFTONE_CELL_W = 160 / HALFTONE_COLS;
+const HALFTONE_CELL_H = 100 / HALFTONE_ROWS;
+const HALFTONE_DOTS = Array.from({ length: HALFTONE_COLS * HALFTONE_ROWS }, (_, idx) => {
+  const col = idx % HALFTONE_COLS;
+  const row = Math.floor(idx / HALFTONE_COLS);
+  const cx = col * HALFTONE_CELL_W + HALFTONE_CELL_W / 2;
+  const cy = row * HALFTONE_CELL_H + HALFTONE_CELL_H / 2;
+  const distNorm = Math.hypot(cx - 80, cy - 50) / 94.34;
+  return { id: idx, cx, cy, delay: Number((distNorm * 0.30).toFixed(3)) };
+});
+
 export function MachinerySection({
   onRequestQuote,
   showExtended = false,
   onBackHome,
 }: MachinerySectionProps) {
   const [activeFleetIndex, setActiveFleetIndex] = useState(0);
+  const [prevFleetIndex, setPrevFleetIndex] = useState(0);
+  const [transitionTick, setTransitionTick] = useState(0);
   const [fleetModalOpen, setFleetModalOpen] = useState(false);
   const [selectedMachine, setSelectedMachine] = useState<MachineryItem | null>(null);
+  const halftoneMaskBaseId = useId().replace(/:/g, '');
 
   const activeFleet = MACHINE_FLEET_ROWS[activeFleetIndex] || MACHINE_FLEET_ROWS[0];
+  const prevFleet = MACHINE_FLEET_ROWS[prevFleetIndex] || activeFleet;
+
+  const handleSelectFleet = (index: number) => {
+    if (index === activeFleetIndex) return;
+    setPrevFleetIndex(activeFleetIndex);
+    setActiveFleetIndex(index);
+    setTransitionTick((t) => t + 1);
+  };
 
   return (
     <section
@@ -546,7 +570,7 @@ export function MachinerySection({
                     <button
                       key={row.id}
                       type="button"
-                      onClick={() => setActiveFleetIndex(index)}
+                      onClick={() => handleSelectFleet(index)}
                       className={`w-full grid grid-cols-12 gap-3 py-2.5 text-left text-xs sm:text-sm transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-[#FF6200] ${
                         isSelected
                           ? 'bg-[#FFF3EA] px-2 -mx-2 rounded-sm'
@@ -576,7 +600,7 @@ export function MachinerySection({
             </button>
           </motion.div>
 
-          {/* Right Column: Contained Machinery Image Frame */}
+          {/* Right Column: Contained Machinery Image Frame with Halftone Dot Circle Reveal */}
           <motion.div
             initial={{ opacity: 0, y: 12 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -585,20 +609,70 @@ export function MachinerySection({
             className="lg:col-span-6"
           >
             <div className="relative aspect-[16/10] lg:aspect-auto lg:h-[350px] xl:h-[380px] w-full rounded-xl overflow-hidden border border-slate-200/85 bg-[#0F223A] shadow-[0_14px_34px_rgba(15,23,42,0.12)]">
+              {/* Base previous image so there is zero flash during halftone reveal */}
               <ImageWithFallback
-                src={activeFleet.image}
+                src={transitionTick > 0 ? prevFleet.image : activeFleet.image}
                 alt={activeFleet.alt}
-                className="w-full h-full object-cover transition-transform duration-500 ease-out"
+                className="w-full h-full object-cover"
                 fallbackTitle={activeFleet.caption}
               />
+
+              {/* Halftone Dot Circle Reveal Overlay when switching machine types */}
+              {transitionTick > 0 && (
+                <motion.div
+                  key={`${activeFleet.id}-${transitionTick}`}
+                  initial={{ scale: 1.04 }}
+                  animate={{ scale: 1 }}
+                  transition={{ duration: 0.66, ease: [0.22, 1, 0.36, 1] }}
+                  className="absolute inset-0 z-10"
+                >
+                  <svg
+                    viewBox="0 0 160 100"
+                    preserveAspectRatio="xMidYMid slice"
+                    className="w-full h-full block"
+                    role="img"
+                    aria-label={activeFleet.alt}
+                  >
+                    <defs>
+                      <mask id={`${halftoneMaskBaseId}-${transitionTick}`}>
+                        <rect x="0" y="0" width="160" height="100" fill="black" />
+                        {HALFTONE_DOTS.map((dot) => (
+                          <circle
+                            key={dot.id}
+                            cx={dot.cx}
+                            cy={dot.cy}
+                            r={3.1}
+                            fill="white"
+                            style={{
+                              transformBox: 'fill-box',
+                              transformOrigin: 'center',
+                              transform: 'scale(0)',
+                              animation: `halftoneScaleIn 0.34s cubic-bezier(0.22, 1, 0.36, 1) ${dot.delay}s forwards`,
+                            }}
+                          />
+                        ))}
+                      </mask>
+                    </defs>
+                    <image
+                      href={activeFleet.image}
+                      x="0"
+                      y="0"
+                      width="160"
+                      height="100"
+                      preserveAspectRatio="xMidYMid slice"
+                      mask={`url(#${halftoneMaskBaseId}-${transitionTick})`}
+                    />
+                  </svg>
+                </motion.div>
+              )}
 
               {/* Subtle bottom scrim for caption legibility */}
               <div
                 aria-hidden="true"
-                className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#142331]/80 to-transparent pointer-events-none"
+                className="absolute inset-x-0 bottom-0 h-20 z-20 bg-gradient-to-t from-[#142331]/80 to-transparent pointer-events-none"
               />
 
-              <div className="absolute bottom-3.5 left-3.5 inline-flex items-center gap-2 px-3 py-1.5 rounded bg-[#142331]/90 border border-white/15 text-xs font-medium text-slate-200 backdrop-blur-xs">
+              <div className="absolute bottom-3.5 left-3.5 z-20 inline-flex items-center gap-2 px-3 py-1.5 rounded bg-[#142331]/90 border border-white/15 text-xs font-medium text-slate-200 backdrop-blur-xs">
                 <Camera className="w-3.5 h-3.5 text-[#F59E6C] shrink-0" aria-hidden="true" />
                 <span>{activeFleet.caption}</span>
               </div>

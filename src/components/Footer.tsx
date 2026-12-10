@@ -19,15 +19,20 @@ export function Footer({ onNavigate, onSelectProductCategory }: FooterProps) {
       {/* Right-Side Faded Machinery / Moulding Background Image */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-y-0 right-0 w-72 sm:w-96 lg:w-[420px] overflow-hidden"
+        className="pointer-events-none absolute inset-y-0 right-0 w-72 sm:w-96 lg:w-[460px] overflow-hidden"
+        style={{
+          WebkitMaskImage:
+            'linear-gradient(to right, transparent 0%, rgba(0,0,0,0.35) 38%, rgba(0,0,0,0.9) 100%)',
+          maskImage:
+            'linear-gradient(to right, transparent 0%, rgba(0,0,0,0.35) 38%, rgba(0,0,0,0.9) 100%)',
+        }}
       >
         <img
           src="/src/assets/images/hero_mould_tooling_1796705662293.jpg"
           alt=""
-          className="w-full h-full object-cover object-center opacity-30"
+          className="w-full h-full object-cover object-center opacity-22 grayscale contrast-110"
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#0B192B] via-[#0B192B]/75 to-[#0B192B]/25" />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#081321]/85 via-transparent to-[#081321]/60" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#081321]/90 via-transparent to-[#081321]/75" />
       </div>
 
       {/* Main Content */}
